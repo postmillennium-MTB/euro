@@ -7,7 +7,7 @@ Last update: 12 December 2026. First edition.
 
 ## What this tool does
 
-A single-file interactive guide to mountain bike parks in Europe where a lift carries your bike up. It is built from the [New Zealand guide](https://github.com/postmillennium-MTB/kiwi), itself built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks), and shares their layout, themes and code, so a fix in one can be copied to the others.
+A single-file interactive guide to mountain bike parks in Europe where a lift carries your bike up. It is built from the [New Zealand guide](https://github.com/postmillennium-MTB/kiwi), itself built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks), and shares their layout, themes and much of their code (see Sister guides below).
 
 - Country-by-country park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, what couldn't be confirmed, when it was last checked and the sources behind it
 - Map of Europe with country-coloured park pins and shaded terrain, built into the file (no tile server)
@@ -16,7 +16,8 @@ A single-file interactive guide to mountain bike parks in Europe where a lift ca
   - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. Alps close-up or all of Europe, with a tilt slider.
   - **Summit crown**: a ring of peaks, one per park, grouped by country from west to east, or sorted tallest first.
   - **Classic**: pick parks and see their vertical drop as a skyline (the shared peak chart, same as the Canada, USA and New Zealand guides).
-  Spike map and Summit crown follow the search and country filter, and draw every park on one shared scale.
+  Spike map and Summit crown follow the search and country filter, and draw every park on one shared scale. Their code is the same block in all four PMR park guides; only the `MV` settings object above it differs.
+- "Other bike parks:" row under the title, with flag links to the USA, Canada and New Zealand guides
 - Metric / Imperial / Both units, search (accent-insensitive: "chatel" finds Châtel), country filter, share button
 - Four colour schemes: Mont Blanc (light, the default), Matterhorn (blue), Dolomites (red-brown) and Black Forest (green)
 
@@ -158,14 +159,58 @@ Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow
 - **Countries** are in `PROVINCES`. The name is kept from the Canada guide on purpose (also `park.province`, `provColor`…) so fixes port between the files without a rename. Read "province" as "country". A new country needs a colour that holds 3:1 against every theme surface: check with `python3 -I tools/check_colors.py index.html`.
 - **Map outlines** (`EU_LAND_GEO`) are Natural Earth 1:50m countries and lakes, cut to `LAND_BOUNDS` (lon -30..62, lat 26..75). The map can't pan or zoom out past that box, so its cut edge never shows; the box in `tools/build_land.py` must match; **place labels** (`EU_CITIES`) are Natural Earth 1:10m populated places. Rebuild with `tools/build_land.py` and `tools/build_cities.py`; download commands and arguments are in `tools/MAP-DATA.md`.
 - **Terrain shading** (`EU_RELIEF`) is a 1500 px grey WebP embedded as base64 (about 200 KB of the file), placed over `RELIEF_BOUNDS` and blended with CSS `mix-blend-mode: hard-light`. Rebuild: `python3 -I tools/build_relief.py --list 6` lists the 80 Terrarium tiles to fetch from `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png` into a folder named as `z-x-y.png`, then `Z_EXAG=6 python3 -I tools/build_relief.py <folder> relief.webp 6 1500 50`, and paste the base64 of `relief.webp` into `EU_RELIEF`. Strength is set by zoom in the script: `RELIEF_MAX_OPACITY` for the whole of Europe, fading to `RELIEF_MIN_OPACITY` between zoom `RELIEF_FADE_FROM` and `RELIEF_FADE_TO`, so the ridges don't bury the pins at country zoom.
-- **The peak chart** (`renderPeakChart`) is byte-identical with the Canada, USA and New Zealand guides. Change it in all of them or none.
+- **The peak chart** (`renderPeakChart`) is byte-identical in all four PMR park guides. Change it in all four or none.
+- **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in all four guides. What is Europe's own sits in the `MV` settings object just above it: the map frames (Alps and all of Europe, in degrees), the land shapes, country colours, the "~" before estimated verticals and how a park card opens. Change the shared block in all four guides or none, then run `tools/check-shared.py` (see Sister guides). `CLAUDE.md` has the same rules for Claude.
 - **Clustering:** nearby parks share a numbered bubble until zoom 9, because Alpine parks sit a few pixels apart at the whole-Europe view. Tap a bubble or a country button to separate them. A map popup links to the park's card.
 - Park text is injected without escaping. That's fine while this file is the only source; escape it if data ever comes from a form or feed.
+
+## Sister guides
+
+This guide is one of four PMR lift-served bike park guides. Each one is its own repo
+with its own single `index.html`, and each links to the other three from the
+"Other bike parks:" flag row under its title.
+
+| Guide | Repo | Live page |
+|---|---|---|
+| USA | `postmillennium-MTB/USA-bike-parks` | postmillenniumrenaissance.com/parks-us/ |
+| Canada | `postmillennium-MTB/Canada-mtb-parks` | postmillenniumrenaissance.com/parks-ca/ |
+| New Zealand | `postmillennium-MTB/kiwi` | postmillenniumrenaissance.com/kiwi/ |
+| Europe | `postmillennium-MTB/euro` | postmillenniumrenaissance.com/euro/ |
+
+Nothing is shared at runtime. These blocks are copied into every guide and must stay
+identical:
+
+- **Mountain tab, Spike map and Summit crown:** everything between
+  `MOUNTAIN TAB STYLES (shared)` and `END MOUNTAIN TAB STYLES`. Each guide sets its own
+  frames, colours, groups and data hooks in the `var MV = {...}` object just above the
+  block, never inside it.
+- **Classic peak chart:** `function renderPeakChart`. Each guide only supplies the items.
+- **"Other bike parks:" flag row:** the styles between `SISTER GUIDES ROW STYLES (shared)`
+  and `END SISTER GUIDES ROW STYLES`, and the markup between `SISTER GUIDES ROW (shared)`
+  and `END SISTER GUIDES ROW`. Each guide sets the five `--sg-*` colours and hides its own
+  flag outside the block. The flags are drawn inline, so they need no image files.
+- **`tools/check-shared.py`**, the script that compares all of the above.
+
+The rule: change a shared block in all four guides or in none. After a change, run
+`python3 -I tools/check-shared.py` from any one repo with the other three cloned next to
+it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
+the lines that drifted. A new feature that every guide should get belongs in a shared
+block, with the per-guide settings kept outside it.
+
+The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
+folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
+into both pages, and `sync-other-parks.js` copies each country's parks into the other
+guide's road trips.
+
+**Possible later move:** keep one master copy of each shared block and have a small
+script copy it into the four pages before upload. That ends the hand copying, but it adds
+a build step to a workflow that today is "replace `index.html` in GitHub's web UI". Not
+done yet; until then the drift check is the safeguard.
 
 ## To do
 
 - **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
-- **PMR site page.** postmillenniumrenaissance.com/euro and its homepage card are in pmr-website PR 141, the same setup as `/kiwi`. The canonical link, link preview and Share button here point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`), as the New Zealand guide's do; change `canonical`, `og:url` and `SHARE_URL` together if that should move.
+- **Canonical link.** The PMR site page is live at postmillenniumrenaissance.com/euro/ (pmr-website PR 141, merged). The canonical link, link preview and Share button here still point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`), as the New Zealand guide's do; change `canonical`, `og:url` and `SHARE_URL` together if that should move.
 - **Second research pass** for Austria, Italy, Slovenia, Norway, Andorra, Finland, Czechia, Slovakia and Sweden, starting with the "Not yet checked" list, and lift-base coordinates for their pins.
 
 ## Credits
