@@ -89,7 +89,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 
 ## What this tool does not do
 
-- **Shuttle-only riding is excluded**, however good the descent, and so are pump tracks and trail centres without a bike lift. The test is "does a lift carry bikes to built or signed downhill trails", never "does the operator call it a bike park". A drag lift counts and carries the Surface Lift badge, as in the Canada guide. Lifts that carry bikes only for touring (no built or signed descents) are left out.
+- **Shuttle-only riding is excluded**, however good the descent, and so are pump tracks and trail centres without a bike lift. The test is "does a lift carry bikes to built or signed downhill trails", never "does the operator call it a bike park". Chairlifts, gondolas, cable cars and funiculars all count, as long as dedicated downhill trails start at the top. A drag lift counts and carries the Surface Lift badge, as in the Canada guide. Lifts that carry bikes only for touring (no built or signed descents) are left out.
 - **Thirteen countries only.** Spain, the United Kingdom, Bulgaria and the rest of Europe are not covered yet.
 - **No road-trip planner.** The Canada guide's road-trip mode is not in this edition. The Europe road network it needs is built and reproducible (`tools/build_road_network_eu.py`), so it can be added later.
 - **No prices.** Lift prices change every season; the Canada guide shows none either.
@@ -196,6 +196,13 @@ The rule: change a shared block in all four guides or in none. After a change, r
 it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
+
+**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
+dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
+also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
+pump tracks and skills parks are out, whatever the operator calls them. Each guide states
+the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+and Europe in the note above the map), so a change to the rule goes into all four.
 
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
 folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
