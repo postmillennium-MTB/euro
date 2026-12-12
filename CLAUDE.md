@@ -53,3 +53,10 @@ guide's settings outside it. A structural or dependency bug found in one guide s
 attached to your session by default; use `add_repo` (or ask Jon) before assuming their
 current state. The README's "Sister guides" section says the same for humans, including the
 possible later move to one master copy plus a copy script (not done yet).
+
+**Same inclusion rule in all four guides:** a lift (chairlift, gondola, cable car or
+funicular) carries bikes up to dedicated downhill trails; drag lifts count with the Surface
+Lift badge; shuttle-only riding, pump tracks and skills parks are out. Funiculars were
+added to the stated rule in December 2026 at Jon's request (they always counted in
+practice: Johnstown in the USA guide, Pic du Jer, Góra Żar, Beatenberg and Magglingen in
+Europe). Change the wording in all four pages, READMEs and CLAUDE.md files together.
