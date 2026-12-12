@@ -155,7 +155,7 @@ Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow
 ## To do
 
 - **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
-- **PMR site page.** The canonical link, link preview and Share button point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`). When a site page exists (the New Zealand guide lives at `/kiwi`, so `/euro` would match), change `canonical`, `og:url` and `SHARE_URL` together.
+- **PMR site page.** postmillenniumrenaissance.com/euro and its homepage card are in pmr-website PR 141, the same setup as `/kiwi`. The canonical link, link preview and Share button here point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`), as the New Zealand guide's do; change `canonical`, `og:url` and `SHARE_URL` together if that should move.
 - **Second research pass** for Austria, Italy, Slovenia, Norway, Andorra, Finland, Czechia and Slovakia, starting with the "Not yet checked" list, and lift-base coordinates for their pins.
 
 ## Credits
