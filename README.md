@@ -16,9 +16,10 @@ A single-file interactive guide to mountain bike parks in Europe where a lift ca
   - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. Alps close-up or all of Europe, with a tilt slider.
   - **Summit crown**: a ring of peaks, one per park, grouped by country from west to east, or sorted tallest first.
   - **Classic**: pick parks and see their vertical drop as a skyline (the shared peak chart, same as the Canada, USA and New Zealand guides).
-  Spike map and Summit crown follow the search and country filter, and draw every park on one shared scale. Their code is the same block in all four PMR park guides; only the `MV` settings object above it differs.
+  Spike map and Summit crown follow the search, country and lift-pass filters, and draw every park on one shared scale. Their code is the same block in all four PMR park guides; only the `MV` settings object above it differs.
 - "Other bike parks:" row under the title, with flag links to the USA, Canada and New Zealand guides
 - Metric / Imperial / Both units, search (accent-insensitive: "chatel" finds Châtel), country filter, share button
+- **Lift-pass filter** next to the country filter: Gravity Card, Magic Pass or Portes du Soleil. It narrows the park cards, the map pins, Stats and the Mountain view to that pass's parks, and `?pass=gravitycard` (or `magic`, `pds`) opens the guide already filtered, for sharing
 - Four colour schemes: Mont Blanc (light, the default), Matterhorn (blue), Dolomites (red-brown) and Black Forest (green)
 
 Open `index.html` in any modern browser. No server, build step or install. For GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
@@ -66,7 +67,7 @@ Three passes reach across parks and borders, and each has a badge:
 
 | Badge | Parks here | Checked against |
 |---|---|---|
-| 🎟 Gravity Card | 34 | The 2026 partner list (MTB-News announcement and gravity-card.com); parks joining only for 2027 (Bikepark Arber, Pontedilegno-Tonale, San Martino, Schneeberg, Wurbauerkogel) are not badged |
+| 🎟 Gravity Card | 38 | The 2027 list of 36 destinations on gravity-card.com's bike parks page (read 12 December 2026). Silvretta Bike Arena (Ischgl and Samnaun) and 3 Länder Enduro Trails (Nauders and Schöneben) are one destination each there but two entries here, one per country. Bike Beats Alta Badia took the card in 2026 but is not on the 2027 list, so it is no longer badged; Wurbauerkogel is badged though its lift was paused, since it returns to the card for 2027 |
 | 🎟 Magic Pass | 8 | Magic Pass's own list of resorts with free bike transport on the lifts (read December 2026; the page carries no season year) |
 | 🎟 Portes du Soleil | 6 | The Portes du Soleil's five listed bike parks: Les Gets, Morzine, Avoriaz, Châtel and Champéry – Les Crosets – Morgins |
 
