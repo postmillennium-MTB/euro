@@ -1,2 +1,169 @@
-# euro
-lift access bike parks in Europe 
+# Europe Lift-Served MTB Parks
+
+**207 parks · 12 countries · Andorra, Austria, Czechia, Finland, France, Germany, Italy, Norway, Poland, Slovakia, Slovenia, Switzerland**
+Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
+
+Last update: 12 December 2026. First edition.
+
+## What this tool does
+
+A single-file interactive guide to mountain bike parks in Europe where a lift carries your bike up. It is built from the [New Zealand guide](https://github.com/postmillennium-MTB/kiwi), itself built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks), and shares their layout, themes and code, so a fix in one can be copied to the others.
+
+- Country-by-country park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, what couldn't be confirmed, when it was last checked and the sources behind it
+- Map of Europe with country-coloured park pins and shaded terrain, built into the file (no tile server)
+- **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge (World Cup venues, lift passes, drag lifts…)
+- **Mountain** view: pick parks and see their vertical drop as a skyline
+- Metric / Imperial / Both units, search (accent-insensitive: "chatel" finds Châtel), country filter, share button
+- Four colour schemes: Mont Blanc (light, the default), Matterhorn (blue), Dolomites (red-brown) and Black Forest (green)
+
+Open `index.html` in any modern browser. No server, build step or install. For GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+
+## Parks by country
+
+| Country | Parks | ✓ Verified | ◐ Partly verified | ○ Draft | Research passes |
+|---|---|---|---|---|---|
+| Switzerland | 29 | 17 | 12 | 0 | twice |
+| Germany | 26 | 13 | 13 | 0 | twice |
+| Poland | 16 | 10 | 5 | 1 | twice |
+| France | 48 | 21 | 26 | 1 | twice |
+| Austria | 24 | 15 | 9 | 0 | once |
+| Italy | 28 | 13 | 13 | 2 | once |
+| Slovenia | 4 | 3 | 1 | 0 | once |
+| Norway | 5 | 4 | 0 | 1 | once |
+| Andorra | 1 | 1 | 0 | 0 | once |
+| Finland | 7 | 4 | 2 | 1 | once |
+| Czechia | 13 | 3 | 10 | 0 | once |
+| Slovakia | 6 | 3 | 3 | 0 | once |
+| **Total** | **207** | **107** | **94** | **6** | |
+
+Switzerland, Germany, Poland and France were researched first and checked twice. The other eight countries had one pass, so their lists are more likely to miss a smaller park (see "Not yet checked" below).
+
+## Data source and confidence
+
+Every park was checked on 12 December 2026 against its own website where it could be loaded, then against race reports (UCI, Cyclingnews, MTB-News, BIKE), regional tourism sites and Trailforks where the park doesn't publish a figure. Each card names its sources and lists what couldn't be confirmed.
+
+| Tier | Shown as | Meaning |
+|---|---|---|
+| `v` | ✓ Verified | The main figures on the card are from the park's own website; anything it doesn't publish is listed on the card as not yet confirmed |
+| `m` | ◐ Partly verified | Some figures come from secondary sources or conflict between the park's own pages; the card says which |
+| `l` | ○ Draft | The park exists and has a lift for bikes; figures still being researched |
+
+- **Vertical** is shown only where the park or its resort publishes one (81 of 207 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
+- **Trail distance** is shown only where a park publishes it. Many Alpine resorts publish a network length for the whole region, shared with neighbours; those are left out rather than shown as the park's own.
+- **Park pins are placed approximately.** Most pins in Austria, Italy, Norway, Finland, Czechia and Slovakia sit on the village or resort centre, not the lift base. Switzerland, Germany, Poland and France pins were checked against official access pages, OpenStreetMap or Wikipedia where possible.
+- Eight parks have no official website the check could load (Bikepark Innsbruck, Kesselmann Bike Park, Kouty Bike Park, Colbricon Bike Park, FolgaRide Bike Park, Bike Park Stożek, Koninki Gravity Park, Bikepark Kálnica). Their cards show no website button and rest on secondary sources.
+- The guide never guesses a figure.
+
+## Lift passes
+
+Three passes reach across parks and borders, and each has a badge:
+
+| Badge | Parks here | Checked against |
+|---|---|---|
+| 🎟 Gravity Card | 34 | The 2026 partner list (MTB-News announcement and gravity-card.com); parks joining only for 2027 (Bikepark Arber, Pontedilegno-Tonale, San Martino, Schneeberg, Wurbauerkogel) are not badged |
+| 🎟 Magic Pass | 8 | Magic Pass's own list of resorts with free bike transport on the lifts (read December 2026; the page carries no season year) |
+| 🎟 Portes du Soleil | 6 | The Portes du Soleil's five listed bike parks: Les Gets, Morzine, Avoriaz, Châtel and Champéry – Les Crosets – Morgins |
+
+Not checked: whether any French park takes the Gravity Card or Magic Pass. Single-operator tickets (PKL's shared ticket for Góra Żar, Palenica and Mosorny Groń in Poland, the Val di Sole Bike Pass, Livigno, the 3 Länder Bike Card) are mentioned in park notes, not badged. Loam Pass is North America only and doesn't appear.
+
+## Badges
+
+| Badge | Meaning | Parks |
+|---|---|---|
+| 🚫 Closed | Not operating, temporarily or for good | 1 |
+| ⚡ New | Opened or added a major new section in 2025 or 2026 | 5 |
+| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 14 |
+| 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 7 |
+| 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 3 |
+| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 15 |
+| ⏱ Limited Uplift | Specific days, times or ride counts only | 14 |
+| 🎟 Gravity Card / Magic Pass / Portes du Soleil | See "Lift passes" | |
+
+The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.badges` / `T.en.badgeDesc`.
+
+## What this tool does not do
+
+- **Shuttle-only riding is excluded**, however good the descent, and so are pump tracks and trail centres without a bike lift. The test is "does a lift carry bikes to built or signed downhill trails", never "does the operator call it a bike park". A drag lift counts and carries the Surface Lift badge, as in the Canada guide. Lifts that carry bikes only for touring (no built or signed descents) are left out.
+- **Twelve countries only.** Spain, the United Kingdom, Sweden, Bulgaria and the rest of Europe are not covered yet.
+- **No road-trip planner.** The Canada guide's road-trip mode is not in this edition. The Europe road network it needs is built and reproducible (`tools/build_road_network_eu.py`), so it can be added later.
+- **No prices.** Lift prices change every season; the Canada guide shows none either.
+- **English only.** Every text field keeps the `{en: …}` shape of the Canada guide, so French, German or Italian can be added later without rewriting the data.
+
+## Set aside
+
+Checked and left out, with the reason:
+
+- **Adventure Bikepark Bad Wildbad** (Germany): Closed permanently at the end of 2025 (town site: 'permanently closed'); uplift was mainly shuttle buses anyway.
+- **Bikepark Burladingen** (Germany): Listed as closed until further notice in 2026 due to internal problems (possible new operator); lift status not verified, so not listed.
+- **MTB Park Rureifel (formerly Hürtgenwald)** (Germany): Not lift-served (pedal-up trailpark; no shuttle).
+- **Flowtrail Stromberg** (Germany): Not lift-served (trailpark).
+- **Wald.Weit Trailpark Kiedrich** (Germany): Not lift-served (pedal-up flow trails).
+- **Trailground Brilon** (Germany): Not lift-served (self-propelled singletrack loops).
+- **Söllereck / Oberstdorf lifts** (Germany): No lift-served bike park found; Oberstdorf-Kleinwalsertal lifts only carry bikes for tours (and the Heuberg route is in Austria).
+- **Flowtrail Kreuzberg (Bischofsheim, Rhön)** (Germany): Not lift-served: about 2 km flow trail (180 m drop) owned by the town and maintained by RWV Haselbach; riders pedal back up (2019 press article). No current bike lift found.
+- **Enduro Trails Bielsko-Biała** (Poland): Out of scope as far as could be verified: well-known singletrack network with its own uphill trail; I could not find any source confirming that the Szyndzielnia gondola carries bikes. Trailforks lists gondola uplift for a wider Bielsko–Szczyrk region, which likely reflects the Szczyrk gondola.
+- **Bike Park Palenica (Ustroń)** (Poland): Status unclear: Trailforks lists a 3-trail chairlift park but also marks the region closed/decommissioned and a trail permanently closed; no official page found.
+- **Czantoria (Ustroń)** (Poland): Chairlift carries bikes, but no lift-served bike park or designated downhill trails are listed.
+- **Wierchomla** (Poland): Summer chairlift carries bikes (bike fare listed) but no bike park or gravity trails are listed by the resort.
+- **Świeradów-Zdrój (Ski & Sun gondola, Stóg Izerski)** (Poland): Gondola carries bikes, but the riding is the pedal-access Single Track pod Smrekiem network; no lift-served gravity trails found.
+- **Karpacz (Kopa, Karpacz Ski Arena)** (Poland): Operator's summer lift page (Zbyszek chairlift) describes hiking only, no bike transport or trails.
+- **Jaworzyna Krynicka / Zakopane (Kasprowy Wierch, Gubałówka)** (Poland): PKL lists these resorts without bike parks; its bike parks are only Góra Żar, Palenica and Mosorny Groń.
+- **Wadowice Trails (Jaroszowicka Góra)** (Poland): New 2026 trail network, but pedal-up only (uphill trail), no lift.
+- **Saint-Jean d'Aulps, Montriond, Abondance, La Chapelle d'Abondance (Portes du Soleil villages)** (France): Lifts give access to the Portes du Soleil cross-country/enduro network, but the Portes du Soleil lists only five bike parks (four in France: Les Gets, Morzine, Avoriaz, Châtel); no dedicated lift-served bike park found in these villages. Les Lindarets (Montriond) is part of the Avoriaz bike park.
+- **Golm (Montafon)** (Austria): Official golm.at homepage shows no lift-served biking offer (only mountain carts); not confirmed as a bike park.
+- **Ciocco Bike Circle (Barga, Tuscany)** (Italy): Uplift is a bookable bike shuttle, not a lift, so outside scope (venue of the 1991 MTB World Championships).
+- **Golte bike park** (Slovenia): Small chairlift-served park at Hotel Golte; Trailforks lists it closed (reports June 2025, status May 2026) and the official golte.si cycling page gives no bike park details. Not confirmed operating in 2025/2026.
+- **Bike Park Bovec** (Slovenia): Out of scope: new 2025 park, but uplift is by shuttle (no lift).
+- **Bike park Ljubljana (KD Rajd)** (Slovenia): Out of scope: dirt/skills park, no lift.
+- **MTB Trail Center Kočevje** (Slovenia): Out of scope: trail centre, no lift mentioned.
+- **Rokytnice nad Jizerou (Horní Domky)** (Czechia): Out of scope as found: the lift carries bikes for touring descents but no bike park is described.
+- **Harrachov (Čertova hora)** (Czechia): Out of scope as found: chairlifts carry bikes to the summit for touring; VisitCzechia's Harrachov summer page describes no bike park/downhill trails.
+- **Bachledka (Bachledova dolina)** (Slovakia): Out of scope as found: the 10-seat cable car carries bikes only for marked cross-country touring loops; no downhill bike park on the official cycling page.
+
+Also checked and left out in Switzerland because the lifts carry bikes only for tours or family areas: Savognin (Funsportstrecke Somtgant), Scuol (Motta Naluns), Lenk (Betelberg), Adelboden, Gstaad (Eggli), Pizol, Klewenalp, Hoch-Ybrig, Monte Tamaro, Andermatt, Gryon bike park, Grimentz (Bendolla), Atzmännig, Vallée de Joux / Dent de Vaulion, Bikepark Thunersee shuttle trails (Rabenfluh, Goldiwheel, Blueme), Bikepark Zürich.
+
+## Not yet checked
+
+Candidates the research named but didn't reach. Some will turn out to be lift-served parks.
+
+- **Switzerland:** Stoos, Sörenberg, Airolo, Bikepark Linthal / Braunwald, Moléson, Charmey, Les Marécottes, Ovronnaz, Les Diablerets, Saas-Grund Trift Flowtrail / Saas-Fee, Meiringen-Hasliberg, Melchsee-Frutt, Blatten-Belalp, Grindelwald First, Mürren Allmendhubel, Sattel-Hochstuckli, Toggenburg / Wildhaus, Mayens de Conthey, La Berra, Les Paccots, Schwarzsee, Veysonnaz / Thyon, Champex, Brigels, Robella Val-de-Travers, Sainte-Croix / Les Rasses, Anzère, Nax
+- **Germany:** Warsteiner Bikepark, Bike park on the Schorrberg, Bad Marienberg, Bikepark Boppard, Bikepark Diez, Bikepark Fichtelberg-Sehmatal / Oberwiesenthal, Klingenthal, Bikepark Rabenberg, Spitzingsee, Nebelhorn / Ofterschwang, Pfronten / Breitenberg, Hohenbogen, Sankt Englmar, Bikepark Frammersbach
+- **Poland:** Nowa Osada, Szklarska Poręba, Rytro, Laskowa, Jurgów, Spytkowice, Myślenice, Złoty Groń, Srebrna Góra, Góra Kamieńsk, Babia Góra Trails
+- **France:** Peyragudes, Luchon-Superbagnères, Guzet, Le Mourtis, Monts d'Olmes, Gourette, La Pierre Saint-Martin, Grand Tourmalet, Le Lioran, Le Mont-Dore, Villard-de-Lans / Corrençon, Lans-en-Vercors, Le Collet d'Allevard, Saint-Pierre-de-Chartreuse, Les Contamines-Montjoie, Les Houches, Megève / Combloux, Le Grand-Bornand, Flaine, Samoëns, Praz-de-Lys Sommand, Valmorel, Saint-François-Longchamp, Sainte-Foy-Tarentaise, Valmeinier, La Norma, Aussois, Superdévoluy, Réallon, Montclar / Le Sauze / Val d'Allos, Monts Jura, Les Rousses, Gérardmer, Ballon d'Alsace / Le Markstein / Schnepfenried, Mont Aigoual
+- **Austria:** Nordkette Singletrail, Bikepark Tirol Steinach, Hochkössen, Zillertal, Bikepark Mönichkirchen, Stuhleck, Kreischberg, Gerlitzen, Bikepark Hopfgarten, St. Johann in Tirol, Wagrain, Flachau, Lofer, Zell am See Schmittenhöhe, Hinterstoder, Schlick 2000, Fieberbrunn, Reiteralm Junior Trails, Funbase Holzmeisterlift
+- **Italy:** Aprica, Folgarida-Marilleva and Pejo, Dolomiti Bike Galaxy areas not individually checked, Doganaccia, SWUP Bike Park Campo Felice, Bielmonte, Limone Piemonte, Sestriere/Sansicario/Cesana, Monte Bondone, Piancavallo, Zoncolan/Ravascletto, Sella Nevea, Forni di Sopra, Sappada, Madonna di Campiglio
+- **Slovenia:** Rogla Bike Park, Cerkno, Vogel, Single Trail Park Jamnica / Peca, Kanin
+- **Norway:** Kvitfjell, Oppdal, Narvikfjellet, Skimore Oslo / Tryvann, Oslo Skisenter Grefsenkollen, Kirkerudbakken, Myrkdalen / Voss Gondol, Sirdal, Norefjell, Hovden, Gaustablikk
+- **Andorra:** Grandvalira, Naturland, Ordino Arcalís
+- **Finland:** Himos, Messilä, Talma, Vuokatti, Ounasvaara, Serena
+- **Czechia:** Ramzová, Pec pod Sněžkou / Černá hora, Malá Úpa, Bikepark Hlinsko, Plešivec, Benecko, Herlíkovice, Deštné v Orlických horách, Zadov
+- **Slovakia:** Tatranská Lomnica, Bikepark Koliba, Skalka / Kremnica, Chopok juh, Košice, Zuberec / Roháče
+
+Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow trail and a family park, but no lift-served downhill park was confirmed.
+
+## Working with Claude on this file
+
+- All data sits in one block at the top of the script: `THEMES`, `BADGE_ORDER`, `T` (all interface text), `PARKS`, `PROVINCES`. Logic follows.
+- **Adding a park** is one entry in `PARKS`. Give it `conf`, `checked`, `sources` and, where something isn't confirmed, `unconfirmed`. Counts, the hero pills, the story text, the zoom buttons, the map and both charts update themselves. `vertM: null` is fine: the card shows "—".
+- **Countries** are in `PROVINCES`. The name is kept from the Canada guide on purpose (also `park.province`, `provColor`…) so fixes port between the files without a rename. Read "province" as "country". A new country needs a colour that holds 3:1 against every theme surface: check with `python3 -I tools/check_colors.py index.html`.
+- **Map outlines** (`EU_LAND_GEO`) are Natural Earth 1:50m countries and lakes; **place labels** (`EU_CITIES`) are Natural Earth 1:10m populated places. Rebuild with `tools/build_land.py` and `tools/build_cities.py`; download commands and arguments are in `tools/MAP-DATA.md`.
+- **Terrain shading** (`EU_RELIEF`) is a 1500 px grey WebP embedded as base64 (about 200 KB of the file), placed over `RELIEF_BOUNDS` and blended with CSS `mix-blend-mode: hard-light`. Rebuild: `python3 -I tools/build_relief.py --list 6` lists the 80 Terrarium tiles to fetch from `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png` into a folder named as `z-x-y.png`, then `Z_EXAG=6 python3 -I tools/build_relief.py <folder> relief.webp 6 1500 50`, and paste the base64 of `relief.webp` into `EU_RELIEF`. Strength is `.map-relief { opacity }` in the CSS.
+- **The peak chart** (`renderPeakChart`) is byte-identical with the Canada, USA and New Zealand guides. Change it in all of them or none.
+- **Clustering:** nearby parks share a numbered bubble until zoom 9, because Alpine parks sit a few pixels apart at the whole-Europe view. Tap a bubble or a country button to separate them. A map popup links to the park's card.
+- Park text is injected without escaping. That's fine while this file is the only source; escape it if data ever comes from a form or feed.
+
+## To do
+
+- **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
+- **PMR site page.** The canonical link, link preview and Share button point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`). When a site page exists (the New Zealand guide lives at `/kiwi`, so `/euro` would match), change `canonical`, `og:url` and `SHARE_URL` together.
+- **Second research pass** for Austria, Italy, Slovenia, Norway, Andorra, Finland, Czechia and Slovakia, starting with the "Not yet checked" list, and lift-base coordinates for their pins.
+
+## Credits
+
+Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlines and place names from Natural Earth (public domain). Terrain shading from Terrain Tiles on AWS Open Data (Mapzen/Tilezen), built from SRTM, GMTED2010, ETOPO1, EU-DEM (produced using Copernicus data and information funded by the European Union) and national elevation data including Kartverket (Norway, CC BY 4.0). Background patterns adapted from US Design Patents No. 12,657 and No. 268,339, both expired. Fonts from Google Fonts (the one outside request).
+
+## License
+
+PolyForm Noncommercial 1.0.0. See `LICENSE`.
+
+Required Notice: Copyright (c) 2026 Post Millennium Renaissance (https://www.postmillenniumrenaissance.com)
