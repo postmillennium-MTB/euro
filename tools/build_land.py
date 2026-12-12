@@ -24,7 +24,7 @@ DL, OUT = sys.argv[1], sys.argv[2]
 FINE = float(sys.argv[3]) if len(sys.argv) > 3 else 0.02
 COARSE = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
 MIN_ISLAND = float(sys.argv[5]) if len(sys.argv) > 5 else 40.0   # km^2
-BOX = box(-11, 35.5, 34, 71.5)
+BOX = box(-30, 26, 62, 75)   # LAND_BOUNDS in index.html; wide enough that the home view never shows the cut edge
 GUIDE = {'CH', 'DE', 'PL', 'FR', 'AT', 'IT', 'SI', 'NO', 'AD', 'FI', 'CZ', 'SK'}
 R = 2   # decimals, as CA_LAND_GEO
 

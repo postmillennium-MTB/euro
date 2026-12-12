@@ -26,7 +26,7 @@ python3 -I tools/check_roads.py  EU_ROADS.json     # components + distance from 
 ```
 
 Arguments:
-- `build_land.py DL OUT fine coarse min_island_km2`: simplification tolerance (degrees, in a
+- `build_land.py DL OUT fine coarse min_island_km2`: cut to lon -30..62 / lat 26..75 (`BOX` in the script = `LAND_BOUNDS` in index.html); simplification tolerance (degrees, in a
   cos(lat)-scaled space) for arcs touching a guide country / all other arcs; islands under
   `min_island_km2` dropped. Borders are simplified once per shared arc, so neighbours keep
   identical edges (checked: no overlaps, no gaps).
