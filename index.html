@@ -2088,8 +2088,11 @@ details[open] .prov-chevron { transform: rotate(180deg); }
       <span class="search-icon" aria-hidden="true">🔍</span>
       <input type="search" class="search-input" id="search-input" placeholder="Search parks…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
     </div>
-    <select class="province-select" id="prov-filter">
+    <select class="province-select" id="prov-filter" aria-label="Country">
       <option value="">All Countries</option>
+    </select>
+    <select class="province-select" id="pass-filter" aria-label="Lift pass">
+      <option value="">All Lift Passes</option>
     </select>
   </div>
   <div class="search-status" id="search-status" role="status" aria-live="polite"></div>
@@ -2170,6 +2173,8 @@ let lang  = 'en';   // English only; every text field keeps the {en: …} shape 
 let units = 'metric';
 let search = '';
 let provFilter = '';
+let passFilter = '';  // '' or one of PASS_BADGES: show only parks that take that lift pass
+const PASS_BADGES = ['gravitycard', 'magic', 'pds'];
 let mapView = 'map';
 let statsSort = 'vert';
 let statsBadge = null;  // active badge filter in stats
@@ -2227,6 +2232,9 @@ const T = {
     originText: `This guide lists {n} parks in {p} countries where a lift carries your bike up, from the Pyrenees to Finnish Lapland. The Alps hold most of them: France, Switzerland, Austria and Italy have {alps} between them. Three lift passes reach across parks and borders, and each has a badge: the Gravity Card ({gc} parks here), Switzerland's Magic Pass ({magic}) and the Portes du Soleil pass ({pds}), which links French and Swiss resorts. The UCI World Championships have come to Les Gets (2022), Pal Arinsal in Andorra (2024) and Val di Sole (2026).`,
     searchPH: 'Search parks or towns…',
     allProvs: 'All Countries',
+    allPasses: 'All Lift Passes',
+    passFilterLabel: 'Lift pass',
+    provFilterLabel: 'Country',
     bkLabel: 'Badge Key',
     mvLabel: 'Mountain View',
     bkJumpHint: 'Show parks with this badge in the Stats tab',
@@ -2283,7 +2291,7 @@ const T = {
       comm:   'Community-owned, publicly operated, or run by a club or non-profit',
       surf:   'Uses a surface or drag lift, not a chairlift or gondola',
       lim:    'Lift access is limited: specific days, times, or ride counts only',
-      gravitycard: 'Accepts the Gravity Card, one season pass for many bike parks in several countries (2026 partner list)',
+      gravitycard: 'Accepts the Gravity Card, one season pass for many bike parks in several countries (2027 partner list)',
       magic:  'Accepts the Magic Pass, a season pass for many mostly Swiss resorts, where the bike lifts are included',
       pds:    'Part of the Portes du Soleil, one lift area across the French and Swiss border with its own bike pass',
     },
@@ -2509,7 +2517,7 @@ const PARKS = [
     coords:[47.7916, 15.8308], vertM:null, vertFt:null, vertEst:false, trailsLabel:"8",
     season:{en:"15 May - 31 October 2026 (daily July - early Sept; Fri-Sun otherwise; ended 31 Oct due to early winter)"},
     lift:{en:"Schneeberg chairlift (Sesselbahn)"},
-    badges:["new"],
+    badges:["new", "gravitycard"],
     note:{en:"New park at Losenheim that opened on 15 May 2026; it joins the Gravity Card from 2027."},
     url:"https://alpen-bikepark.at/",
     mapUrl:"https://alpen-bikepark.at/bikepark/lines-trails/#c30",
@@ -2673,7 +2681,7 @@ const PARKS = [
     coords:[47.7232, 14.3295], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
     season:{en:"—"},
     lift:{en:"4-seat chairlift Wurbauerkogel"},
-    badges:["closed"],
+    badges:["closed", "gravitycard"],
     note:{en:"Small four-trail park; the tourism page says lift operation is currently paused, so trails are unmaintained and ridden at own risk. It returns to the Gravity Card list for 2027, suggesting a restart."},
     url:"https://www.360alpenland.com/en/oesterreich-poi/detail/430028212/bike-park-wurbauerkogel.html",
     mapUrl:null,
@@ -4512,19 +4520,20 @@ const PARKS = [
     coords:[49.1240, 13.1404], vertM:null, vertFt:null, vertEst:false, trailsLabel:"14",
     season:{en:"May – early November (2026: daily until 8 Nov)"},
     lift:{en:"Easyloop drag lift (lower section) + Sonnenhangbahn 6-seat chairlift with bike clips (from Aug 2026); 3 lifts listed"},
-    badges:["new"],
+    badges:["new", "gravitycard"],
     note:{en:"Opened in May 2025 on the Großer Arber with flow and jump lines built by Trailtech; a second section on the Sonnenhang chairlift added longer, more natural trails in August 2026."},
     url:"https://www.bikepark-arber.de/",
     mapUrl:"https://bikepark-arber.de/trailmap/",
     trailCount:14, trailKm:null, trailKmEst:false,
     conf:'v', checked:'2026-12-12',
-    unconfirmed:{en:"Joins the Gravity Card only for 2027 (not in 2026). Vertical unclear."},
+    unconfirmed:{en:"On the Gravity Card from 2027 (not in 2026). Vertical unclear."},
     sources:[
       {label:"bikepark-arber.de", url:"https://www.bikepark-arber.de/"},
       {label:"bikepark-arber.de", url:"https://bikepark-arber.de/trailmap/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-arber-erweiterung-sektion-zwei-ist-ab-sofort-am-start/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/touren-tipps/bikepark-arber-neuer-bikepark-im-bayerischen-wald-eroffnung-im-mai-2025/"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
+      {label:"gravity-card.com (bike parks list)", url:"https://www.gravity-card.com/gravity-card-bikeparks/?lang=en"}
     ] },
 
   { id:118, province:'DE', slug:'bikepark-bodetal',
@@ -4738,7 +4747,7 @@ const PARKS = [
     coords:[46.2620, 11.8020], vertM:700, vertFt:2297, vertEst:true, trailsLabel:"6",
     season:{en:"—"},
     lift:{en:"Tognola gondola (Alpe Tognola)"},
-    badges:[],
+    badges:["gravitycard"],
     note:{en:"Operating since 2013 off Alpe Tognola, with the 5 km Thriller descent and newer flow line Final Fantasy; linked with the smaller Colbricon park. Joins the Gravity Card for 2027."},
     url:"https://www.sanmartino.com/EN/sanmartinobikearena",
     mapUrl:null,
@@ -4794,13 +4803,13 @@ const PARKS = [
     coords:[46.5500, 11.8730], vertM:null, vertFt:null, vertEst:false, trailsLabel:"5",
     season:{en:"Mid-June – early October"},
     lift:{en:"Piz Sorega gondola (San Cassiano) and Pralongià chairlift (Corvara)"},
-    badges:["gravitycard"],
+    badges:[],
     note:{en:"Small set of flow-country trails around 2000 m in the Movimënt summer park area; free to ride, with lift access from both villages. Dolomiti Bike Galaxy counts 10 lines/12 km across Alta Badia."},
     url:"https://www.altabadia.org/en/summer-holidays/activites-holidays-tips/bike-beats-trails-alta-badia.html",
     mapUrl:null,
     trailCount:5, trailKm:7.4, trailKmEst:true,
     conf:'m', checked:'2026-12-12',
-    unconfirmed:{en:"Page shows 2027 dates (13 Jun–4 Oct); does not explicitly say the lifts carry bikes; km is my sum of five trail lengths."},
+    unconfirmed:{en:"Page shows 2027 dates (13 Jun–4 Oct); does not explicitly say the lifts carry bikes; km is my sum of five trail lengths. Took the Gravity Card in 2026 but is not on its 2027 list."},
     sources:[
       {label:"altabadia.org", url:"https://www.altabadia.org/en/summer-holidays/activites-holidays-tips/bike-beats-trails-alta-badia.html"},
       {label:"mydolomiti.dolomitisuperski.com", url:"https://mydolomiti.dolomitisuperski.com/dam/jcr:e8a9c98e-8eba-42b5-8bab-bfa80e5e1738/DolomitiBikeGalaxy_GUIDE_100x150_FINAL.pdf"},
@@ -4831,7 +4840,7 @@ const PARKS = [
     coords:[46.2580, 10.5080], vertM:null, vertFt:null, vertEst:false, trailsLabel:"8",
     season:{en:"June – September (Tonale sector closed summer 2026)"},
     lift:{en:"Ponte di Legno–Tonale gondola, Valbione and Roccolo Ventura chairlifts; Valbiolo chairlift (Tonale) closed summer 2026 for replacement by a new cable car"},
-    badges:[],
+    badges:["gravitycard"],
     note:{en:"Three starting points between Passo Tonale and Temù. In 2026 only the Trentino (Passo Tonale) sector was shut while the Valbiolo chairlift is replaced; Ponte di Legno and Temù gravity trails stayed open. Joins the Gravity Card for 2027."},
     url:"https://pontedilegnotonale.com/en/bike-and-hike-area/gravity",
     mapUrl:null,
@@ -5046,7 +5055,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:31, trailKm:64, trailKmEst:false,
     conf:'m', checked:'2026-12-12',
-    unconfirmed:{en:"Season dates not on page; 31 trails/64 km is for the full network including the Austrian side; Gravity Card year not stated on Schöneben page (partner list lists '3 Länder Enduro Trails' for 2026)."},
+    unconfirmed:{en:"Season dates not on page; 31 trails/64 km is for the full network including the Austrian side; Gravity Card year not stated on Schöneben page (partner list names '3 Länder Enduro Trails' for 2026 and 2027)."},
     sources:[
       {label:"schoeneben.it", url:"https://www.schoeneben.it/de/sommer-aktiv/gravity-card"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"}
@@ -6788,9 +6797,10 @@ function fuzzyTokenMatch(tok, hay) {
   return hay.split(/[^a-z0-9]+/).some(w => w[0] === tok[0] && w.length >= 3 && editDist(tok, w, max) <= max);
 }
 let searchFuzzy = false;
+function parkMatchesPass(p) { return !passFilter || p.badges.indexOf(passFilter) !== -1; }
 function getFilteredParks() {
   const toks = normText(search).split(/\s+/).filter(Boolean);
-  const byProv = PARKS.filter(p => !provFilter || p.province === provFilter);
+  const byProv = PARKS.filter(p => (!provFilter || p.province === provFilter) && parkMatchesPass(p));
   searchFuzzy = false;
   if (!toks.length) return byProv;
   const exact = byProv.filter(p => { const h = searchHaystack(p); return toks.every(t => h.includes(t)); });
@@ -6828,8 +6838,8 @@ function renderParkAccordions() {
     if (parks.length === 0) return;
     const pname = provName(pcode);
     /* thirteen countries and 200+ cards: only the first starts open, unless the reader has
-       searched or picked a country, when every matching country opens */
-    const isFirst = !!(search.trim() || provFilter) || pcode === PROVINCE_ORDER.find(c => grouped[c].length);
+       searched or picked a country or a lift pass, when every matching country opens */
+    const isFirst = !!(search.trim() || provFilter || passFilter) || pcode === PROVINCE_ORDER.find(c => grouped[c].length);
     html += `
 <details class="province-accordion" ${isFirst ? 'open' : ''}>
   <summary class="province-summary" onclick="onProvClick('${pcode}')">
@@ -6924,6 +6934,29 @@ function renderProvOptions() {
     opts += `<option value="${p}" ${cur===p?'selected':''}>${provName(p)}</option>`;
   });
   sel.innerHTML = opts;
+  sel.setAttribute('aria-label', tx.provFilterLabel);
+}
+
+/* Lift-pass filter: one option per pass badge, labelled from the badge text without its emoji,
+   with the park count derived from the data. */
+function renderPassOptions() {
+  const tx = T[lang];
+  const sel = document.getElementById('pass-filter');
+  if (!sel) return;
+  let opts = `<option value="">${tx.allPasses}</option>`;
+  PASS_BADGES.forEach(k => {
+    const label = tx.badges[k].replace(/^\S+\s+/, '');
+    opts += `<option value="${k}" ${passFilter===k?'selected':''}>${label} (${parkCountWithBadge(k)})</option>`;
+  });
+  sel.innerHTML = opts;
+  sel.setAttribute('aria-label', tx.passFilterLabel);
+}
+
+/* Map pins follow the lift-pass filter, so picking a pass shows only its parks on the map. */
+function syncMapToPass() {
+  if (!markerCluster) return;
+  markerCluster.clearLayers();
+  PARKS.forEach(p => { if (parkMatchesPass(p) && mapMarkers[p.id]) markerCluster.addLayer(mapMarkers[p.id]); });
 }
 
 /* ══════════════════════════════════════════════════ STATIC TEXT */
@@ -7018,6 +7051,7 @@ function renderAll() {
   applyStaticText();
   renderHeroMountains();
   renderProvOptions();
+  renderPassOptions();
   renderBadgeKey();
   renderParkAccordions();
   renderProvLegend();
@@ -8213,6 +8247,7 @@ function initMap() {
   });
 
   mapInstance.addLayer(markerCluster);
+  syncMapToPass();   /* a ?pass= link can arrive with a pass already picked */
   updateMapPopups();
 }
 
@@ -8272,9 +8307,12 @@ function zoomMap(target) {
 function openCard(slug) {
   var card = document.getElementById('card-' + slug);
   if (!card) {   /* hidden by a search or filter: clear them and redraw */
-    search = ''; provFilter = '';
+    search = ''; provFilter = ''; passFilter = '';
     document.getElementById('search-input').value = '';
     document.getElementById('prov-filter').value = '';
+    document.getElementById('pass-filter').value = '';
+    syncMapToPass();
+    syncUrlParams();
     renderParkAccordions();
     card = document.getElementById('card-' + slug);
   }
@@ -8353,6 +8391,15 @@ document.getElementById('prov-filter').addEventListener('change', e => {
   if (mapView === 'mountain' && mountainStyle !== 'classic') renderMountain();
 });
 
+document.getElementById('pass-filter').addEventListener('change', e => {
+  passFilter = PASS_BADGES.indexOf(e.target.value) !== -1 ? e.target.value : '';
+  renderParkAccordions();
+  syncMapToPass();
+  if (mapView === 'stats') renderStats();
+  if (mapView === 'mountain' && mountainStyle !== 'classic') renderMountain();
+  syncUrlParams();
+});
+
 /* ══════════════════════════════════════════════════ INIT */
 /* Read URL parameters: ?units=imperial — enables shareable pre-configured links */
 (function readUrlParams() {
@@ -8364,6 +8411,8 @@ document.getElementById('prov-filter').addEventListener('change', e => {
       var sel = document.getElementById('units-toggle');
       if (sel) sel.value = pUnits;
     }
+    var pPass = params.get('pass');   /* ?pass=gravitycard — a shareable link to one lift pass's parks */
+    if (PASS_BADGES.indexOf(pPass) !== -1) passFilter = pPass;
   } catch (e) { /* URL parsing unavailable — use defaults */ }
 })();
 
@@ -8371,6 +8420,7 @@ function syncUrlParams() {
   try {
     var params = new URLSearchParams(window.location.search);
     if (units !== 'metric') params.set('units', units); else params.delete('units');
+    if (passFilter) params.set('pass', passFilter); else params.delete('pass');
     var qs = params.toString();
     var newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     history.replaceState(null, '', newUrl);
