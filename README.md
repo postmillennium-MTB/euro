@@ -12,7 +12,11 @@ A single-file interactive guide to mountain bike parks in Europe where a lift ca
 - Country-by-country park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, what couldn't be confirmed, when it was last checked and the sources behind it
 - Map of Europe with country-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge (World Cup venues, lift passes, drag lifts…)
-- **Mountain** view: pick parks and see their vertical drop as a skyline
+- **Mountain** view, three styles picked with the Style buttons and remembered on the device:
+  - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. Alps close-up or all of Europe, with a tilt slider.
+  - **Summit crown**: a ring of peaks, one per park, grouped by country from west to east, or sorted tallest first.
+  - **Classic**: pick parks and see their vertical drop as a skyline (the shared peak chart, same as the Canada, USA and New Zealand guides).
+  Spike map and Summit crown follow the search and country filter, and draw every park on one shared scale.
 - Metric / Imperial / Both units, search (accent-insensitive: "chatel" finds Châtel), country filter, share button
 - Four colour schemes: Mont Blanc (light, the default), Matterhorn (blue), Dolomites (red-brown) and Black Forest (green)
 
