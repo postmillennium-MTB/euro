@@ -1,6 +1,6 @@
 # Europe Lift-Served MTB Parks
 
-**207 parks · 12 countries · Andorra, Austria, Czechia, Finland, France, Germany, Italy, Norway, Poland, Slovakia, Slovenia, Switzerland**
+**221 parks · 13 countries · Andorra, Austria, Czechia, Finland, France, Germany, Italy, Norway, Poland, Slovakia, Slovenia, Sweden, Switzerland**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
 Last update: 12 December 2026. First edition.
@@ -38,9 +38,10 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Finland | 7 | 4 | 2 | 1 | once |
 | Czechia | 13 | 3 | 10 | 0 | once |
 | Slovakia | 6 | 3 | 3 | 0 | once |
-| **Total** | **207** | **107** | **94** | **6** | |
+| Sweden | 14 | 2 | 12 | 0 | once |
+| **Total** | **221** | **109** | **106** | **6** | |
 
-Switzerland, Germany, Poland and France were researched first and checked twice. The other eight countries had one pass, so their lists are more likely to miss a smaller park (see "Not yet checked" below).
+Switzerland, Germany, Poland and France were researched first and checked twice. The other nine countries had one pass, so their lists are more likely to miss a smaller park (see "Not yet checked" below).
 
 ## Data source and confidence
 
@@ -52,9 +53,9 @@ Every park was checked on 12 December 2026 against its own website where it coul
 | `m` | ◐ Partly verified | Some figures come from secondary sources or conflict between the park's own pages; the card says which |
 | `l` | ○ Draft | The park exists and has a lift for bikes; figures still being researched |
 
-- **Vertical** is shown only where the park or its resort publishes one (81 of 207 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
+- **Vertical** is shown only where the park or its resort publishes one (94 of 221 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
 - **Trail distance** is shown only where a park publishes it. Many Alpine resorts publish a network length for the whole region, shared with neighbours; those are left out rather than shown as the park's own.
-- **Park pins are placed approximately.** Most pins in Austria, Italy, Norway, Finland, Czechia and Slovakia sit on the village or resort centre, not the lift base. Switzerland, Germany, Poland and France pins were checked against official access pages, OpenStreetMap or Wikipedia where possible.
+- **Park pins are placed approximately.** Most pins in Austria, Italy, Norway, Finland, Czechia, Slovakia and Sweden sit on the village or resort centre, not the lift base. Switzerland, Germany, Poland and France pins were checked against official access pages, OpenStreetMap or Wikipedia where possible.
 - Eight parks have no official website the check could load (Bikepark Innsbruck, Kesselmann Bike Park, Kouty Bike Park, Colbricon Bike Park, FolgaRide Bike Park, Bike Park Stożek, Koninki Gravity Park, Bikepark Kálnica). Their cards show no website button and rest on secondary sources.
 - The guide never guesses a figure.
 
@@ -78,9 +79,9 @@ Not checked: whether any French park takes the Gravity Card or Magic Pass. Singl
 | ⚡ New | Opened or added a major new section in 2025 or 2026 | 5 |
 | 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 14 |
 | 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 7 |
-| 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 3 |
-| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 15 |
-| ⏱ Limited Uplift | Specific days, times or ride counts only | 14 |
+| 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 4 |
+| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 16 |
+| ⏱ Limited Uplift | Specific days, times or ride counts only | 16 |
 | 🎟 Gravity Card / Magic Pass / Portes du Soleil | See "Lift passes" | |
 
 The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.badges` / `T.en.badgeDesc`.
@@ -88,7 +89,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 ## What this tool does not do
 
 - **Shuttle-only riding is excluded**, however good the descent, and so are pump tracks and trail centres without a bike lift. The test is "does a lift carry bikes to built or signed downhill trails", never "does the operator call it a bike park". A drag lift counts and carries the Surface Lift badge, as in the Canada guide. Lifts that carry bikes only for touring (no built or signed descents) are left out.
-- **Twelve countries only.** Spain, the United Kingdom, Sweden, Bulgaria and the rest of Europe are not covered yet.
+- **Thirteen countries only.** Spain, the United Kingdom, Bulgaria and the rest of Europe are not covered yet.
 - **No road-trip planner.** The Canada guide's road-trip mode is not in this edition. The Europe road network it needs is built and reproducible (`tools/build_road_network_eu.py`), so it can be added later.
 - **No prices.** Lift prices change every season; the Canada guide shows none either.
 - **English only.** Every text field keeps the `{en: …}` shape of the Canada guide, so French, German or Italian can be added later without rewriting the data.
@@ -123,6 +124,10 @@ Checked and left out, with the reason:
 - **Rokytnice nad Jizerou (Horní Domky)** (Czechia): Out of scope as found: the lift carries bikes for touring descents but no bike park is described.
 - **Harrachov (Čertova hora)** (Czechia): Out of scope as found: chairlifts carry bikes to the summit for touring; VisitCzechia's Harrachov summer page describes no bike park/downhill trails.
 - **Bachledka (Bachledova dolina)** (Slovakia): Out of scope as found: the 10-seat cable car carries bikes only for marked cross-country touring loops; no downhill bike park on the official cycling page.
+- **Kläppen** (Sweden): Out of scope as found: the gondola carries bikes, but only up to Trollsterleden, a 2 km family gravel loop at the top; no lift-served downhill trails confirmed.
+- **Orsa Grönklitt** (Sweden): Not confirmed: the official page describes only a three-week test of lift-assisted biking (Tuesdays and Thursdays, weeks 29–31) with no year, and a downhill trail still being built.
+- **Gesunda (Gesundaberget)** (Sweden): Not confirmed: no current official source shows the lifts running for bikes; the newest listing found dates from 2020.
+- **Kisa MTB Park (former Tolvmannabacken)** (Sweden): Not confirmed: no official website found, and the newest rider report is from 2022.
 
 Also checked and left out in Switzerland because the lifts carry bikes only for tours or family areas: Savognin (Funsportstrecke Somtgant), Scuol (Motta Naluns), Lenk (Betelberg), Adelboden, Gstaad (Eggli), Pizol, Klewenalp, Hoch-Ybrig, Monte Tamaro, Andermatt, Gryon bike park, Grimentz (Bendolla), Atzmännig, Vallée de Joux / Dent de Vaulion, Bikepark Thunersee shuttle trails (Rabenfluh, Goldiwheel, Blueme), Bikepark Zürich.
 
@@ -142,6 +147,7 @@ Candidates the research named but didn't reach. Some will turn out to be lift-se
 - **Finland:** Himos, Messilä, Talma, Vuokatti, Ounasvaara, Serena
 - **Czechia:** Ramzová, Pec pod Sněžkou / Černá hora, Malá Úpa, Bikepark Hlinsko, Plešivec, Benecko, Herlíkovice, Deštné v Orlických horách, Zadov
 - **Slovakia:** Tatranská Lomnica, Bikepark Koliba, Skalka / Kremnica, Chopok juh, Košice, Zuberec / Roháče
+- **Sweden:** Funäsdalsberget (gondola and the Bergspasset and Panoraman trails), Kesberget Bike Park
 
 Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow trail and a family park, but no lift-served downhill park was confirmed.
 
@@ -160,7 +166,7 @@ Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow
 
 - **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
 - **PMR site page.** postmillenniumrenaissance.com/euro and its homepage card are in pmr-website PR 141, the same setup as `/kiwi`. The canonical link, link preview and Share button here point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`), as the New Zealand guide's do; change `canonical`, `og:url` and `SHARE_URL` together if that should move.
-- **Second research pass** for Austria, Italy, Slovenia, Norway, Andorra, Finland, Czechia and Slovakia, starting with the "Not yet checked" list, and lift-base coordinates for their pins.
+- **Second research pass** for Austria, Italy, Slovenia, Norway, Andorra, Finland, Czechia, Slovakia and Sweden, starting with the "Not yet checked" list, and lift-base coordinates for their pins.
 
 ## Credits
 
