@@ -3226,7 +3226,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:24, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the Mapy.com Express chairlift's top minus base station heights from lift-world.info (776 m to 1,234 m). Sources disagree: skiresort.com gives 481 m (its figure for the whole ski area) and a 2014 Czech TV report 281 m. The dedicated site trailpark.cz could not be loaded. Trail count and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia."},
+    unconfirmed:{en:"The vertical is an estimate: the Mapy.com Express chairlift's top minus base station heights from lift-world.info (776 m to 1,234 m). Sources disagree: skiresort.com gives 481 m (its figure for the whole ski area) and a 2014 Czech TV report 281 m. The dedicated site trailpark.cz could not be loaded (it timed out again on 13 December). Trail count and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia."},
     sources:[
       {label:"klinovec.cz", url:"https://klinovec.cz/en/price-list-summer/"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"},
@@ -4715,9 +4715,10 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the lift's top minus base station heights from bergbahnen.org (450 m to 515 m); the earlier 80 m figure could not be traced. The daily lift calendar and prices are on separate heumoedernlift.de pages that were not read."},
+    unconfirmed:{en:"The vertical is an estimate: the lift's top minus base station heights from bergbahnen.org (450 m to 515 m); the earlier 80 m figure could not be traced. The lift company's site confirms the 2026 season opened on 28 and 29 March and is selling 2027 bike season tickets; its daily calendar and prices were not read."},
     sources:[
       {label:"heumoederntrails.de", url:"https://www.heumoederntrails.de/"},
+      {label:"heumoedernlift.de", url:"https://heumoedernlift.de/"},
       {label:"bergbahnen.org", url:"https://www.bergbahnen.org/de/datenbank/seilbahn/5179/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"velomotion.net", url:"https://www.velomotion.net/2019/04/Heumoedern-Trails-Trail-Park/"}
@@ -5406,10 +5407,10 @@ const PARKS = [
     mapUrl:null,
     trailCount:19, trailKm:25, trailKmEst:false,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Trail count and km (19 trails, 25 km) are from a stored copy of hafjell.no, not the current Alpinco page. Vertical is the gondola climb that Alpinco gives. Alpinco's bike park page also carries an unexplained line saying the lifts open from 3 August."},
+    unconfirmed:{en:"Trail count and km (19 trails, 25 km) are from a stored copy of hafjell.no's old bike park page; hafjell.no now forwards to Alpinco, where that page no longer exists, and Alpinco's bike park page gives no trail count (13 December 2026). Vertical is the gondola climb that Alpinco gives. Alpinco's page also says that from 3 August only the Moseterheisen chairlift runs on weekdays, with the gondola added at weekends."},
     sources:[
       {label:"alpinco.com", url:"https://www.alpinco.com/en/hafjell/hafjell-bike-park"},
-      {label:"hafjell.no", url:"https://hafjell.no/en/hafjell-bike-park"},
+      {label:"hafjell.no (old page, now gone)", url:"https://hafjell.no/en/hafjell-bike-park"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/2014_UCI_Mountain_Bike_%26_Trials_World_Championships"},
       {label:"cyclingnews.com", url:"https://cyclingnews.com/races/uci-mountain-bike-world-championships-2014/elite-men-downhill/results"},
       {label:"alpinco.com", url:"https://www.alpinco.com/en/hafjell/opening-hours-summer"}
@@ -5459,17 +5460,17 @@ const PARKS = [
     city:{en:"Kongsberg, Buskerud"},
     coords:[59.6700, 9.6500], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
     season:{en:"—"},
-    lift:{en:"4-seat express chairlift, Funkelia to the top of Gruveåsen (the summer site has a 'sykkelheis' (bike lift) page)"},
+    lift:{en:"4-seat express chairlift, Funkelia to the top of Gruveåsen (the old summer site had a 'sykkelheis' (bike lift) page)"},
     badges:[],
-    note:{en:"Long-standing ski hill above Kongsberg with a summer 'bike lift' page and cycling from the top. Current trail offer and dates were not published on the page checked."},
-    url:"https://kongsberg-sommer.skimore.no/en/sykkelheis",
+    note:{en:"Long-standing ski hill above Kongsberg. Skimore's own page calls the Formula G track the main summer attraction and says the top area suits cycling, with bike rental; it says nothing about a bike park or downhill trails."},
+    url:"https://www.skimore.no/kongsberg/hele-aret",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'l', checked:'2026-12-12',
-    unconfirmed:{en:"Neither summer page explicitly says bikes ride the chairlift; they mention cycling at the top and bike rental, and the 'sykkelheis' page now shows only membership prices. No trails, dates or vertical published. Needs a check before publishing."},
+    conf:'l', checked:'2026-12-13',
+    unconfirmed:{en:"The old summer site (kongsberg-sommer.skimore.no) now forwards to skimore.no, where its 'sykkelheis' (bike lift) page no longer exists (13 December 2026). The new Kongsberg pages don't say bikes ride the chairlift and list no bike trails, dates or vertical. It may be a summer lift for hikers and the Formula G track rather than a bike park. Needs a check before publishing."},
     sources:[
-      {label:"kongsberg-sommer.skimore.no", url:"https://kongsberg-sommer.skimore.no/en/sykkelheis"},
-      {label:"kongsberg-sommer.skimore.no", url:"https://kongsberg-sommer.skimore.no/en/fakta-om-oss-sommer"}
+      {label:"skimore.no", url:"https://www.skimore.no/kongsberg/hele-aret"},
+      {label:"skimore.no", url:"https://www.skimore.no/kongsberg"}
     ] },
 
   { id:152, province:'NO', slug:'trysil-bike-arena',
@@ -5607,8 +5608,8 @@ const PARKS = [
     url:null,
     mapUrl:"https://www.trailforks.com/region/bike-park-sto-ek",
     trailCount:6, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-12',
-    unconfirmed:{en:"No official site loads (stozek.narty.pl, linked from Trailforks, would not fetch on 12 or 13 December), so there is no official url. Lift, trail count and season (dates for 2026 not published) come from Trailforks, whose last status update is from 19 October 2025 and last trail report from October 2024; it gives about 3 miles (5 km) of trails. Whether the park ran in 2026 is unconfirmed. The championship-hosting claim comes from a hotel page only."},
+    conf:'m', checked:'2026-12-13',
+    unconfirmed:{en:"No official site loads (stozek.narty.pl, linked from Trailforks, would not fetch on 12 or 13 December, and would not connect in a browser on 13 December), so there is no official url. Lift, trail count and season (dates for 2026 not published) come from Trailforks, whose last status update is from 19 October 2025 and last trail report from October 2024; it gives about 3 miles (5 km) of trails. Whether the park ran in 2026 is unconfirmed. The championship-hosting claim comes from a hotel page only."},
     sources:[
       {label:"trailforks.com", url:"https://www.trailforks.com/region/bike-park-sto-ek"},
       {label:"vislowresort.wa.profitroom.com", url:"https://vislowresort.wa.profitroom.com/en/attractions/downhill-in-the-beskids"},
@@ -5732,7 +5733,7 @@ const PARKS = [
     mapUrl:"https://trailforks.com/region/koninki-gravity-park",
     trailCount:2, trailKm:8, trailKmEst:true,
     conf:'l', checked:'2026-12-13',
-    unconfirmed:{en:"No official page loaded (ostojakoninki.pl, linked from Trailforks, refused fetch on 12 December). The county tourism page mentions the summer lift but not a bike park, so the season is the lift's. Trailforks lists 2 trails, about 5 miles (8 km) in total, 1,625 ft of descent and 1,183 ft (about 360 m) of vertical; its last trail report is from April 2025, with a status note dated 22 November 2026."},
+    unconfirmed:{en:"No official page loaded (ostojakoninki.pl, linked from Trailforks, refused fetch on 12 December and refused a browser on 13 December). The county tourism page mentions the summer lift but not a bike park, so the season is the lift's. Trailforks lists 2 trails, about 5 miles (8 km) in total, 1,625 ft of descent and 1,183 ft (about 360 m) of vertical; its last trail report is from April 2025, with a status note dated 22 November 2026."},
     sources:[
       {label:"trailforks.com", url:"https://trailforks.com/region/koninki-gravity-park"},
       {label:"mountain-forecast.com", url:"https://www.mountain-forecast.com/bike-parks/Koninki-Gravity-Park"},
@@ -6075,7 +6076,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:3, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"No official page the check could load. The vertical is an estimate from top station to car park (2,030 m to 1,500 m) from Picuco. Trail names are from Picuco only."},
+    unconfirmed:{en:"No resort page the check could load. Aragón's official tourism site (2 June 2026) confirms the 4 July – 30 August season, the El Molino chairlift, the BTT descents and the downhill race; the daily hours are from Nevasport. The vertical is an estimate from top station to car park (2,030 m to 1,500 m) from Picuco. Trail names are from Picuco only."},
     sources:[
       {label:"nevasport.com (June 2026)", url:"https://www.nevasport.com/noticias/art/70913/cerler-y-panticosa-pasan-del-esqui-a-concentrar-el-verano-de-aramon/"},
       {label:"turismodearagon.com (June 2026)", url:"https://www.turismodearagon.com/2026/06/02/las-estaciones-de-cerler-y-panticosa-abren-su-temporada-de-verano-el-proximo-4-de-julio/"},
@@ -6087,16 +6088,17 @@ const PARKS = [
     city:{en:"Panticosa, Tena valley (Huesca)"},
     coords:[42.7230, -0.2800], vertM:745, vertFt:2444, vertEst:true, trailsLabel:"3",
     season:{en:"4 July – 30 August 2026"},
-    lift:{en:"Gondola from the village (to about 1,900 m)"},
+    lift:{en:"Gondola from the village (to about 1,900 m); bikes allowed, per Turismo de Aragón"},
     badges:[],
     note:{en:"Three trails off the village gondola: Mazaranuala (blue, from 1,875 m down to 1,130 m), O Fonil (green, 2.5 km) and Energías de Panticosa (black), which held the 2021 Spanish downhill championship."},
     url:null,
     mapUrl:null,
     trailCount:3, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"No official page the check could load. The vertical is an estimate from the Mazaranuala trail's top and bottom heights, from Picuco, which takes its trail data from Aramón's June 2025 blog. Nevasport (June 2026) says bikes are allowed but doesn't name the lift that carries them."},
+    unconfirmed:{en:"No resort page the check could load. Aragón's official tourism site (2 June 2026) confirms the 4 July – 30 August season and says the gondola lets riders up with their bikes for BTT routes; it doesn't name the trails. The vertical is an estimate from the Mazaranuala trail's top and bottom heights, from Picuco, which takes its trail data from Aramón's June 2025 blog."},
     sources:[
       {label:"nevasport.com (June 2026)", url:"https://www.nevasport.com/noticias/art/70913/cerler-y-panticosa-pasan-del-esqui-a-concentrar-el-verano-de-aramon/"},
+      {label:"turismodearagon.com (June 2026)", url:"https://www.turismodearagon.com/2026/06/02/las-estaciones-de-cerler-y-panticosa-abren-su-temporada-de-verano-el-proximo-4-de-julio/"},
       {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"}
     ] },
 
@@ -6371,11 +6373,11 @@ const PARKS = [
     season:{en:"March to November, 153 opening days (2026)"},
     lift:{en:"Chairlift (720 m) and drag lift (500 m)"},
     badges:[],
-    note:{en:"Branäsgruppen's park on the Hallandsåsen ridge between Skåne and Halland, open from March to November: 14 trails (3 green, 2 blue, 5 red, 4 black), the longest the 2.4 km Loas gröna. A new jump area was due to open in summer 2026."},
+    note:{en:"Branäsgruppen's park on the Hallandsåsen ridge between Skåne and Halland, open from March to November: 14 trails (3 green, 2 blue, 5 red, 4 black), the longest the 2.4 km Loas gröna. A new jump area was due to open in summer 2026. A full-face helmet is required to ride the lift."},
     url:"https://www.vallasen.se/",
     mapUrl:null,
     trailCount:14, trailKm:14, trailKmEst:false,
-    conf:'v', checked:'2026-12-12',
+    conf:'v', checked:'2026-12-13',
     unconfirmed:null,
     sources:[
       {label:"vallasen.se", url:"https://www.vallasen.se/"},
