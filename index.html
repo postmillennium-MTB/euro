@@ -3001,7 +3001,7 @@ const PARKS = [
   { id:27, province:'CZ', slug:'bikepark-kares',
     name:{en:"Bikepark Kareš"},
     city:{en:"Kouty nad Desnou (Rejhotice, Loučná nad Desnou), Olomouc Region (Olomoucký kraj), Hrubý Jeseník"},
-    coords:[50.0950, 17.1250], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[50.0950, 17.1250], vertM:92, vertFt:302, vertEst:true, trailsLabel:"6",
     season:{en:"March – November"},
     lift:{en:"Tow lift (drag lift) with self-attach handlebar hook"},
     badges:["surf"],
@@ -3010,17 +3010,18 @@ const PARKS = [
     mapUrl:null,
     trailCount:6, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The official site does not describe the lift; the tow lift detail is from Kudy z nudy (national tourism portal). Dates for 2026 not published, only the March to November range. Vertical not published."},
+    unconfirmed:{en:"The vertical is an estimate: the Kareš 1 drag lift's top minus base station heights from skiresort.com (558 m to 650 m). No source says which of the resort's three drag lifts carries bikes; Kareš 1 is the longest (the others rise 75 m and 43 m). The official site does not describe the lift; the tow lift detail is from Kudy z nudy (national tourism portal). Dates for 2026 not published, only the March to November range."},
     sources:[
       {label:"skiarealkares.cz", url:"https://www.skiarealkares.cz/bikepark-1"},
       {label:"skiarealkares.cz", url:"https://www.skiarealkares.cz/letni-sezona"},
-      {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-kares-v-koutech-nad-desnou"}
+      {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-kares-v-koutech-nad-desnou"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/kares/ski-lifts/l113490/"}
     ] },
 
   { id:28, province:'CZ', slug:'bikepark-kliny',
     name:{en:"Bikepark Klíny"},
     city:{en:"Loučná pod Klínovcem (Klíny), Ústí nad Labem Region (Ústecký kraj), Ore Mountains"},
-    coords:[50.5850, 13.5350], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[50.5850, 13.5350], vertM:130, vertFt:427, vertEst:true, trailsLabel:"—",
     season:{en:"May – October, Friday to Sunday in May, June and September, daily in July and August, weekends in October"},
     lift:{en:"Four-seat chairlift carrying riders and bikes"},
     badges:[],
@@ -3029,16 +3030,18 @@ const PARKS = [
     mapUrl:"https://frame.mapy.cz/s/jobarufemu",
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"Trail count, km and vertical not published. Dates for 2026 not published; only the monthly operating pattern (chairlift 10:00 to 18:00 on operating days) is shown."},
+    unconfirmed:{en:"The vertical is an estimate: the Klíny chairlift's top minus base station heights from lift-world.info (592 m to 722 m); skiresort.com gives the same 130 m. Trail count and km not published. Dates for 2026 not published; only the monthly operating pattern (chairlift 10:00 to 18:00 on operating days) is shown."},
     sources:[
       {label:"kliny.cz", url:"https://kliny.cz/en/bike-park-eng/"},
-      {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"}
+      {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/15997/datas.htm"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/rasov-kliny/ski-lifts/l100752/"}
     ] },
 
   { id:29, province:'CZ', slug:'bikepark-koprivna',
     name:{en:"Bikepark Kopřivná"},
     city:{en:"Malá Morávka, Moravian-Silesian Region (Moravskoslezský kraj), Hrubý Jeseník"},
-    coords:[50.0377, 17.2806], vertM:null, vertFt:null, vertEst:false, trailsLabel:"9",
+    coords:[50.0377, 17.2806], vertM:186, vertFt:610, vertEst:true, trailsLabel:"9",
     season:{en:"Late April – 29 October 2026, mostly Friday to Sunday plus public holidays, then November if the weather allows"},
     lift:{en:"Chairlift carrying riders and bikes to the top of the hill"},
     badges:[],
@@ -3047,13 +3050,15 @@ const PARKS = [
     mapUrl:"https://www.koprivna.cz/en/bikepark/map-of-bikepark-koprivna/",
     trailCount:9, trailKm:17.5, trailKmEst:false,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The exact 2026 opening date is not published (the park was already running in late April), and the operating days in July and August were not confirmed. Vertical not published; the Hypa Hypa DH race line drops about 190 m."},
+    unconfirmed:{en:"The vertical is an estimate: the Kopřivná six-seat chairlift's top minus base station heights from lift-world.info (695 m to 881 m), matching skiresort.com and the Hypa Hypa DH race line's drop of about 190 m. The exact 2026 opening date is not published (the park was already running in late April), and the operating days in July and August were not confirmed."},
     sources:[
       {label:"koprivna.cz", url:"https://www.koprivna.cz/en/bikepark/information-about-bikepark-koprivna/"},
       {label:"koprivna.cz", url:"https://www.koprivna.cz/?p=4889"},
       {label:"koprivna.cz", url:"https://www.koprivna.cz/?p=4610"},
       {label:"koprivna.cz", url:"https://www.koprivna.cz/?p=4951"},
-      {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-koprivna-v-jesenikach"}
+      {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-koprivna-v-jesenikach"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/18465/datas.htm"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/koprivna/ski-lifts/l105537/"}
     ] },
 
   { id:30, province:'CZ', slug:'bikepark-lipno',
@@ -3079,7 +3084,7 @@ const PARKS = [
   { id:31, province:'CZ', slug:'bikepark-moninec',
     name:{en:"Bikepark Monínec"},
     city:{en:"Sedlec-Prčice (Monínec), Central Bohemian Region (Středočeský kraj)"},
-    coords:[49.5550, 14.5200], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[49.5550, 14.5200], vertM:210, vertFt:689, vertEst:true, trailsLabel:"—",
     season:{en:"May – September"},
     lift:{en:"Chairlift"},
     badges:[],
@@ -3088,16 +3093,18 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"Trail count, km and vertical not published. Dates for 2026 not published; the page still gives the 2025 opening date (9 July 2025) and the May to September chairlift range. 2026 operation is supported only by 2026 press listing lift prices."},
+    unconfirmed:{en:"The vertical is a rough estimate: no lift station heights were found, so it uses the 210 m drop of the Family Trail reported by the South Bohemia tourism site; skiresort.com gives the ski area as 478 m to 696 m, and the sources on the upper lifts disagree. Trail count and km not published. Dates for 2026 not published; the page still gives the 2025 opening date (9 July 2025) and the May to September chairlift range. 2026 operation is supported only by 2026 press listing lift prices."},
     sources:[
       {label:"moninec.nhr.cz", url:"https://moninec.nhr.cz/en/bikepark"},
-      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"}
+      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
+      {label:"jiznicechy.cz", url:"https://jiznicechy.cz/en/trips/detail/665"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/moninec-sedlec-prcice/"}
     ] },
 
   { id:32, province:'CZ', slug:'bikepark-tanvaldsky-spicak',
     name:{en:"Bikepark Tanvaldský Špičák"},
     city:{en:"Tanvald, Liberec Region (Liberecký kraj), Jizera Mountains"},
-    coords:[50.7450, 15.2900], vertM:null, vertFt:null, vertEst:false, trailsLabel:"12 km",
+    coords:[50.7450, 15.2900], vertM:270, vertFt:886, vertEst:true, trailsLabel:"12 km",
     season:{en:"23 May – September 2026, weekends in May, Friday to Sunday in June and September, daily from 29 June through August"},
     lift:{en:"Lanová dráha (lift) to the summit; 2026 press reports a new lift with bike carriers"},
     badges:[],
@@ -3106,17 +3113,19 @@ const PARKS = [
     mapUrl:"https://www.skijizerky.cz/cz/leto/bikepark-tanvaldsky-spicak/mapa-bikeparku",
     trailCount:null, trailKm:12, trailKmEst:false,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The official page does not state the lift type or say explicitly that bikes ride it (press and Kudy z nudy describe lift access). The exact closing date in September 2026 is not published. Trail count and vertical not published."},
+    unconfirmed:{en:"The vertical is an estimate: the new Špičák I chairlift's top minus base station heights (543 m to 813 m), which lift-world.info and skiresort.com agree on. The official page does not state the lift type or say explicitly that bikes ride it (press and Kudy z nudy describe lift access). The exact closing date in September 2026 is not published. Trail count not published."},
     sources:[
       {label:"skijizerky.cz", url:"https://www.skijizerky.cz/cz/leto/bikepark-tanvaldsky-spicak"},
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-tanvaldsky-spicak"},
-      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"}
+      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/nl/lifts/26057/datas.htm"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/tanvaldsky-spicak/ski-lifts/l123820/"}
     ] },
 
   { id:33, province:'CZ', slug:'bikepark-spicak',
     name:{en:"Bikepark Špičák (Šumava)"},
     city:{en:"Železná Ruda – Špičák, Plzeň Region (Plzeňský kraj), Šumava / Bohemian Forest"},
-    coords:[49.1411, 13.2300], vertM:null, vertFt:null, vertEst:false, trailsLabel:"5",
+    coords:[49.1411, 13.2300], vertM:338, vertFt:1109, vertEst:true, trailsLabel:"5",
     season:{en:"13 June – 15 September 2026, then weekends to the end of October if conditions allow"},
     lift:{en:"Chairlift carrying riders and bikes (bike transport free)"},
     badges:["gravitycard"],
@@ -3125,7 +3134,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:5, trailKm:8.1, trailKmEst:true,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The km figure is the sum of the five listed downhill lines (about 8.1 km); a June 2026 news item says over 10 km of trails. The official trail page also lists a skills centre, an airbag and a 5 km climbing trail, which are not counted here. Vertical and lift name not published."},
+    unconfirmed:{en:"The vertical is an estimate: the four-seat chairlift's top minus base station heights (864 m to 1,202 m), which lift-world.info and skiresort.com agree on; the resort's lift page confirms this chairlift carries bikes. The km figure is the sum of the five listed downhill lines (about 8.1 km); a June 2026 news item says over 10 km of trails. The official trail page also lists a skills centre, an airbag and a 5 km climbing trail, which are not counted here. The lift is not named on the trail page."},
     sources:[
       {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/en/bike-park/trails/"},
       {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/en/"},
@@ -3133,13 +3142,15 @@ const PARKS = [
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktuality/sumavsky-ski-bike-spicak-bude-v-letnim-provozu-jes"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-us/things-to-do/places/summer-sports/cycling/s-spicak-ski-and-bike-mountain-resort-summer"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/%C5%BDelezn%C3%A1_Ruda"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/%C5%BDelezn%C3%A1_Ruda"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/7976/datas.htm"},
+      {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/cz/turistika/lanova-draha/"}
     ] },
 
   { id:34, province:'CZ', slug:'jested-bikepark',
     name:{en:"JEŠTĚD Bikepark"},
     city:{en:"Liberec (Ještěd), Liberec Region (Liberecký kraj), Ještěd ridge"},
-    coords:[50.7322, 14.9853], vertM:null, vertFt:null, vertEst:false, trailsLabel:"2",
+    coords:[50.7322, 14.9853], vertM:351, vertFt:1152, vertEst:true, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Skalka chairlift (bike transport free)"},
     badges:[],
@@ -3148,11 +3159,12 @@ const PARKS = [
     mapUrl:null,
     trailCount:2, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"Only the 2026 operating rules (dated 24 March 2026) were found; they give daily hours of 9:05 to 17:05 but no season dates, trail lengths or vertical."},
+    unconfirmed:{en:"The vertical is an estimate: the Skalka chairlift's top minus base station heights from the resort's own technical data (541 m to 892 m). Only the 2026 operating rules (dated 24 March 2026) were found; they give daily hours of 9:05 to 17:05 but no season dates or trail lengths."},
     sources:[
       {label:"skijested.cz", url:"https://www.skijested.cz/fileadmin/user_upload/Provozni_rad_-_JESTED_Bikepark_2026.pdf"},
       {label:"gopass.travel", url:"https://www.gopass.travel/jested-bike"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Je%C5%A1t%C4%9Bd"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Je%C5%A1t%C4%9Bd"},
+      {label:"skijested.cz", url:"https://www.skijested.cz/en/ski-resort/resort/chairlift-skalka"}
     ] },
 
   { id:35, province:'CZ', slug:'kouty-bike-park',
@@ -3178,7 +3190,7 @@ const PARKS = [
   { id:36, province:'CZ', slug:'trail-park-dolni-morava',
     name:{en:"Trail Park Dolní Morava"},
     city:{en:"Dolní Morava, Pardubice Region (Pardubický kraj), Králický Sněžník"},
-    coords:[50.1225, 16.7994], vertM:null, vertFt:null, vertEst:false, trailsLabel:"7",
+    coords:[50.1225, 16.7994], vertM:369, vertFt:1211, vertEst:true, trailsLabel:"7",
     season:{en:"—"},
     lift:{en:"Sněžník chairlift (summer chairlift)"},
     badges:[],
@@ -3187,18 +3199,19 @@ const PARKS = [
     mapUrl:"https://www.dolnimorava.cz/data/filemanager/mapy/L%C3%89TO%202026/Mapa%20TP%20CZ_page-0001.jpg",
     trailCount:7, trailKm:30.8, trailKmEst:true,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Summer 2026 dates are on a separate chairlift page that was not loaded. The lift name is from the podnikatel.cz price table. The km figure is the sum of the listed trails (VisitCzechia says 30+ km). Vertical not published for the park; the Downhill Trail drops 350 m. At the last check the finishing section of the blue and green trails was closed for surface repairs and the Specialized Enduro Trail was partly restricted."},
+    unconfirmed:{en:"The vertical is an estimate: the 369 m the Sněžník chairlift climbs, from the resort's own summer chairlift page (750 m to 1,119 m per lift-world.info). Summer 2026 dates are on a separate chairlift page that was not loaded. The lift name is from the podnikatel.cz price table. The km figure is the sum of the listed trails (VisitCzechia says 30+ km). At the last check the finishing section of the blue and green trails was closed for surface repairs and the Specialized Enduro Trail was partly restricted."},
     sources:[
       {label:"dolnimorava.cz", url:"https://www.dolnimorava.cz/en/trail-park"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-us/news/2025/04/n-mtb-in-the-olomouc-region"},
       {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Doln%C3%AD_Morava"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Doln%C3%AD_Morava"},
+      {label:"dolnimorava.cz", url:"https://www.dolnimorava.cz/en/summer-chairlift"}
     ] },
 
   { id:37, province:'CZ', slug:'trail-park-klinovec',
     name:{en:"Trail Park Klínovec"},
     city:{en:"Jáchymov / Loučná pod Klínovcem, Karlovy Vary Region (Karlovarský kraj), Ore Mountains (Krušné hory)"},
-    coords:[50.3961, 12.9678], vertM:null, vertFt:null, vertEst:false, trailsLabel:"24 km",
+    coords:[50.3961, 12.9678], vertM:458, vertFt:1503, vertEst:true, trailsLabel:"24 km",
     season:{en:"—"},
     lift:{en:"Mapy.com Express (A) cable car (VisitCzechia names the four-seat 'Prima Express') with bike-and-lift and trail park tickets"},
     badges:["gravitycard"],
@@ -3207,19 +3220,20 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:24, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The dedicated site trailpark.cz could not be loaded. Trail count, vertical and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia."},
+    unconfirmed:{en:"The vertical is an estimate: the Mapy.com Express chairlift's top minus base station heights from lift-world.info (776 m to 1,234 m). Sources disagree: skiresort.com gives 481 m (its figure for the whole ski area) and a 2014 Czech TV report 281 m. The dedicated site trailpark.cz could not be loaded. Trail count and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia."},
     sources:[
       {label:"klinovec.cz", url:"https://klinovec.cz/en/price-list-summer/"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"},
       {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Kl%C3%ADnovec"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Kl%C3%ADnovec"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/17319/datas.htm"}
     ] },
 
   { id:38, province:'CZ', slug:'spindl-bike-park',
     name:{en:"Špindl Bike Park (Svatý Petr)"},
     city:{en:"Špindlerův Mlýn, Hradec Králové Region (Královéhradecký kraj), Krkonoše"},
-    coords:[50.7320, 15.6200], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[50.7320, 15.6200], vertM:441, vertFt:1447, vertEst:true, trailsLabel:"—",
     season:{en:"—"},
     lift:{en:"Sv. Petr – Pláň six-seat chairlift (plus a separate expert trail from the Hromovka lift top station); bikes ride all resort lifts free"},
     badges:[],
@@ -3228,12 +3242,14 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The rules PDF is undated and does not name the bike lift. The resort's cycling page says bikes ride all lifts free but has no bike park section. 2025 and 2026 summer operation of the bike park and trail figures are not confirmed on a current official page."},
+    unconfirmed:{en:"The vertical is an estimate: the Svatý Petr – Pláň six-seat chairlift's top minus base station heights (about 744 m to 1,185 m), which lift-world.info and skiresort.com both give as 441 m. The rules PDF is undated and does not name the bike lift. The resort's cycling page says bikes ride all lifts free but has no bike park section. 2025 and 2026 summer operation of the bike park and trail figures are not confirmed on a current official page."},
     sources:[
       {label:"skiareal.cz", url:"https://www.skiareal.cz/fileadmin/user_upload/Bike_Park_rules.pdf"},
       {label:"skiareal.cz", url:"https://skiareal.cz/en/letni-zazitky/turistika/cyklotrasy"},
       {label:"visitczechia.com", url:"https://visitczechia.com/en-us/things-to-do/places/summer-sports/cycling/s-spindleruv-mlyn-cycling"},
-      {label:"spindleruv-mlyn.com", url:"https://www.spindleruv-mlyn.com/en/events/833-chinese-downhill-2026/"}
+      {label:"spindleruv-mlyn.com", url:"https://www.spindleruv-mlyn.com/en/events/833-chinese-downhill-2026/"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/18086/datas.htm"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/spindleruv-mlyn/ski-lifts/l97590/"}
     ] },
 
   // ─── FINLAND ───────────────────────────────────────────────────────────
