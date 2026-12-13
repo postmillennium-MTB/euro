@@ -2913,7 +2913,7 @@ const PARKS = [
   { id:222, province:'BG', slug:'borovets-bike-park',
     name:{en:"Borovets Bike Park"},
     city:{en:"Borovets, Rila"},
-    coords:[42.2665, 23.6060], vertM:null, vertFt:null, vertEst:false, trailsLabel:"15",
+    coords:[42.2665, 23.6060], vertM:439, vertFt:1440, vertEst:true, trailsLabel:"15",
     season:{en:"Friday to Tuesday, 8:30 to 18:20 (season dates not published)"},
     lift:{en:"Sitnyakovo Express chairlift (under 12 minutes to the start)"},
     badges:[],
@@ -2922,15 +2922,16 @@ const PARKS = [
     mapUrl:null,
     trailCount:15, trailKm:55, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The resort's bike park page is undated and calls the Sitnyakovo Express the park's access without saying in so many words that it carries bikes. No vertical or season dates are published."},
+    unconfirmed:{en:"The resort's bike park page is undated and calls the Sitnyakovo Express the park's access without saying in so many words that it carries bikes. No season dates are published. The vertical is an estimate: the Sitnyakovo Express rises 439 m (1,341 m to 1,780 m) per skiresort.com."},
     sources:[
-      {label:"borovets-bg.com", url:"https://borovets-bg.com/en/borovets-bike-park"}
+      {label:"borovets-bg.com", url:"https://borovets-bg.com/en/borovets-bike-park"},
+      {label:"skiresort.com (Sitnyakovo Express)", url:"https://www.skiresort.com/en/ski-resort/borovets/ski-lifts/l99376/"}
     ] },
 
   { id:223, province:'BG', slug:'bike-park-bansko',
     name:{en:"Bike Park Bansko"},
     city:{en:"Bansko, Pirin"},
-    coords:[41.8312, 23.4855], vertM:null, vertFt:null, vertEst:false, trailsLabel:"25+",
+    coords:[41.8312, 23.4855], vertM:601, vertFt:1972, vertEst:true, trailsLabel:"25+",
     season:{en:"27 June – 6 September 2026, gondola daily 8:00 to 16:30; biking from June to late September"},
     lift:{en:"Bansko to Banderishka Polyana gondola"},
     badges:[],
@@ -2939,17 +2940,19 @@ const PARKS = [
     mapUrl:null,
     trailCount:25, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"Neither the resort's pages nor the BTA interview (August 2026) say outright that the gondola carries bikes; the trail count is the mayor's. Outside 27 June to 6 September the gondola runs one way only on weekdays, up in the morning and down in the afternoon."},
+    unconfirmed:{en:"Neither the resort's pages nor the BTA interview (August 2026) say outright that the gondola carries bikes; the trail count is the mayor's. Outside 27 June to 6 September the gondola runs one way only on weekdays, up in the morning and down in the afternoon. The vertical is an estimate: the two gondola sections rise from 994 m in Bansko to 1,595 m at Banderishka Polyana per skiresort.com; no source says the trails run all the way down to town."},
     sources:[
       {label:"banskoski.com (mountain biking)", url:"https://www.banskoski.com/en/page/mountain-biking"},
       {label:"banskoski.com (gondola hours 2026)", url:"https://banskoski.com/public/en/news/gondola-working-hours-from-may-to-november-2026"},
-      {label:"bta.bg (August 2026)", url:"https://www.bta.bg/en/local-focus/1121732-bansko-mayor-resort-wants-to-establish-itself-as-leading-cycling-destination"}
+      {label:"bta.bg (August 2026)", url:"https://www.bta.bg/en/local-focus/1121732-bansko-mayor-resort-wants-to-establish-itself-as-leading-cycling-destination"},
+      {label:"skiresort.com (gondola, lower section)", url:"https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/l94148/"},
+      {label:"skiresort.com (gondola, upper section)", url:"https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/l99604/"}
     ] },
 
   { id:224, province:'BG', slug:'pamporovo-velo-park',
     name:{en:"Pamporovo Velo Park"},
     city:{en:"Pamporovo, Rhodopes"},
-    coords:[41.6480, 24.6950], vertM:null, vertFt:null, vertEst:false, trailsLabel:"13",
+    coords:[41.6480, 24.6950], vertM:356, vertFt:1168, vertEst:true, trailsLabel:"13",
     season:{en:"Summer, daily 9:00 to 17:00 (2026)"},
     lift:{en:"Two chairlifts: tourist centre to Studenets, then Studenets to Snezhanka peak"},
     badges:[],
@@ -2958,15 +2961,17 @@ const PARKS = [
     mapUrl:null,
     trailCount:13, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"No official resort page the check could read; lifts and trail count are from a Plovdiv guide site dated May 2026, which also speaks of the park's opening for summer 2024, so its figures may be older. No vertical published."},
+    unconfirmed:{en:"No official resort page the check could read; lifts and trail count are from a Plovdiv guide site dated May 2026, which also speaks of the park's opening for summer 2024, so its figures may be older. The vertical is an estimate: the two chairlifts rise from 1,570 m to Snezhanka peak at 1,926 m per skiresort.com."},
     sources:[
-      {label:"lostinplovdiv.com (May 2026)", url:"https://www.lostinplovdiv.com/en/articles/the-most-fun-attraction-in-pamporovo-during-warm-days"}
+      {label:"lostinplovdiv.com (May 2026)", url:"https://www.lostinplovdiv.com/en/articles/the-most-fun-attraction-in-pamporovo-during-warm-days"},
+      {label:"skiresort.com (Ski Center 1 to Studenets)", url:"https://www.skiresort.com/en/ski-resort/pamporovo/ski-lifts/l94303/"},
+      {label:"skiresort.com (Studenets to Snezhanka)", url:"https://www.skiresort.com/en/ski-resort/pamporovo/ski-lifts/l94304/"}
     ] },
 
   { id:225, province:'BG', slug:'vitosha-laleto',
     name:{en:"Vitosha, Laleto downhill"},
     city:{en:"Aleko, Vitosha (Sofia)"},
-    coords:[42.5830, 23.2930], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[42.5830, 23.2930], vertM:403, vertFt:1322, vertEst:false, trailsLabel:"—",
     season:{en:"Weekends and public holidays from 6 June 2026"},
     lift:{en:"Vitoshko Lale 1 and 2 chairlifts"},
     badges:["lim"],
@@ -2975,10 +2980,11 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"BNT (June 2026) says the chairlifts serve cyclists but gives no bike rules; no official operator page found. Trail count and vertical not published."},
+    unconfirmed:{en:"BNT (June 2026) says the chairlifts serve cyclists but gives no bike rules; no official operator page found. No trail count is published. The vertical is the 403 m drop of the 1.8 km Laleto downhill track used for the 2026 European Championships, from the UEC team managers' briefing."},
     sources:[
       {label:"bntnews.bg (June 2026)", url:"https://bntnews.bg/news/vitosha-to-launch-summer-2026-season-on-6-june-1396756news.html"},
-      {label:"uec.ch (August 2026)", url:"https://www.uec.ch/en/actu/388/eurodhi26-scarsi-and-revelli-crowned-in-vitosha"}
+      {label:"uec.ch (August 2026)", url:"https://www.uec.ch/en/actu/388/eurodhi26-scarsi-and-revelli-crowned-in-vitosha"},
+      {label:"uec.ch (EuroDH 2026 team managers' briefing)", url:"https://www.uec.ch/resources/2026%20Events/downhill/UEC%20Team%20Managers%20Meeting%20Vitosha%20V1.pdf"}
     ] },
 
   // ─── CZECHIA ───────────────────────────────────────────────────────────
