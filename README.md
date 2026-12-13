@@ -215,6 +215,27 @@ script copy it into the four pages before upload. That ends the hand copying, bu
 a build step to a workflow that today is "replace `index.html` in GitHub's web UI". Not
 done yet; until then the drift check is the safeguard.
 
+## Ideas for later: two Mountain view mockups
+
+On 12 December 2026 four ideas for the Mountain view were mocked up. The Spike map and Summit crown were built; these two were not, and are kept here so they can be picked up later. Both pictures use the guide's data as it stood that day (207 parks, 81 with a published vertical drop, before Sweden was added). The working mockup pages are in `docs/mockups/` and open in any browser.
+
+**Ridgeline** ([`docs/mockups/ridgeline.html`](docs/mockups/ridgeline.html)): one ridge per country, stacked from north at the back to south at the front. Each peak is a park, placed west to east by longitude, with its height set by its vertical drop on one shared scale. Tapping a peak shows the park; tapping a country chip lights up its ridge.
+
+![Ridgeline mockup: one wavy ridge per country, with tall peaks in France, Italy and Switzerland](docs/mockups/ridgeline.png)
+
+- Strong at a glance on a wide screen: the Alps stand out at once.
+- Needs sideways scrolling on a phone, and country labels hide behind ridges where they cross (Austria and Slovenia in the picture).
+- Only parks with a published vertical drop appear.
+
+**Descent stack** ([`docs/mockups/descent-stack.html`](docs/mockups/descent-stack.html)): the parks you pick stack into one tower of vertical drop, measured against the Eiffel Tower, Burj Khalifa, Ben Nevis, Mont Blanc and Everest. It has presets (Alpine giants, tallest in each country, random five), a laps counter from 1 to 10, and a running total.
+
+![Descent stack mockup: five Alpine parks stacked to 10,510 m, past Mont Blanc and Everest](docs/mockups/descent-stack.png)
+
+- The most playful of the four, and easy to share ("five Alpine parks out-descend Everest").
+- Works as an extra next to Classic rather than a replacement for a map view.
+
+To adopt either one, build it into the shared `MOUNTAIN TAB STYLES (shared)` block for all four guides (see Working with Claude on this file), or keep it as a Europe-only style outside that block.
+
 ## To do
 
 - **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
