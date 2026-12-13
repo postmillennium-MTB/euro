@@ -1,6 +1,6 @@
 # Europe Lift-Served MTB Parks
 
-**235 parks · 17 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
+**234 parks · 17 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
 Last update: 13 December 2026. Every park re-checked country by country, and the code made ready for more languages (English is still the only one). First edition 12 December 2026, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
@@ -36,7 +36,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Austria | 24 | 16 | 8 | 0 | twice |
 | Italy | 28 | 14 | 13 | 1 | twice |
 | Slovenia | 4 | 3 | 1 | 0 | twice |
-| Norway | 5 | 4 | 0 | 1 | twice |
+| Norway | 4 | 4 | 0 | 0 | twice |
 | Andorra | 1 | 1 | 0 | 0 | twice |
 | Finland | 7 | 4 | 2 | 1 | twice |
 | Czechia | 13 | 6 | 7 | 0 | twice |
@@ -46,7 +46,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | United Kingdom | 3 | 2 | 1 | 0 | twice |
 | Bulgaria | 4 | 0 | 4 | 0 | twice |
 | Hungary | 2 | 0 | 2 | 0 | twice |
-| **Total** | **235** | **118** | **112** | **5** | |
+| **Total** | **234** | **118** | **112** | **4** | |
 
 Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones.
 
@@ -60,7 +60,7 @@ Every park was checked on 12 December 2026, and all but three re-checked on 13 D
 | `m` | ◐ Partly verified | Some figures come from secondary sources or conflict between the park's own pages; the card says which |
 | `l` | ○ Draft | The park exists and has a lift for bikes; figures still being researched |
 
-- **Vertical** is shown where the park or its resort publishes one, or where lift station heights give a fair estimate (117 of 235 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. So do 9 of the 10 Czech parks that publish no vertical, from the lift station heights in lift-world.info, skiresort.com or the resort's own lift data; Monínec uses its Family Trail's 210 m drop, because no station heights were found. Bikepark Kareš has three drag lifts and no source says which carries bikes, so its 92 m assumes the longest. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
+- **Vertical** is shown where the park or its resort publishes one, or where lift station heights give a fair estimate (117 of 234 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. So do 9 of the 10 Czech parks that publish no vertical, from the lift station heights in lift-world.info, skiresort.com or the resort's own lift data; Monínec uses its Family Trail's 210 m drop, because no station heights were found. Bikepark Kareš has three drag lifts and no source says which carries bikes, so its 92 m assumes the longest. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
 - **Trail distance** is shown only where a park publishes it. Many Alpine resorts publish a network length for the whole region, shared with neighbours; those are left out rather than shown as the park's own.
 - **Park pins are placed approximately.** Most pins in Austria, Italy, Norway, Finland, Czechia, Slovakia, Sweden, Spain, the United Kingdom, Bulgaria and Hungary sit on the village or resort centre, not the lift base. Switzerland, Germany, Poland and France pins were checked against official access pages, OpenStreetMap or Wikipedia where possible.
 - Fifteen parks have no official website the check could load (Bikepark Innsbruck, Kesselmann Bike Park, Kouty Bike Park, Colbricon Bike Park, FolgaRide Bike Park, Bike Park Stożek, Koninki Gravity Park, Bikepark Kálnica, Pamporovo Velo Park, the Vitosha Laleto downhill, the Lillafüred chairlift, Baqueira Beret, Cerler, Panticosa and Manzaneda). Their cards show no website button and rest on secondary sources.
@@ -110,13 +110,13 @@ Still listed, but checked on 13 December 2026 with too little to show that a lif
 - **Prato Nevoso** (Italy): no operator page and no sign of operation in 2025 or 2026; the tourism page lists the lifts only.
 - **Bike Park Stożek** (Poland): its own site would not load on 12 or 13 December, even in a browser with access allowed, Trailforks was last updated in October 2025, and its last trail report is from October 2024.
 - **Špindlerův Mlýn** (Czechia): the resort's current pages have no bike park section, only cycle routes and bikes carried on all lifts; the downhill park rests on an undated rules PDF.
-- **Skimore Kongsberg** (Norway): no page says bikes ride the chairlift. The old summer site now forwards to skimore.no, where the bike-lift page is gone, and the new page names the Formula G track as the main summer attraction, with cycling and bike rental at the top but no bike park or downhill trails (13 December 2026). It may be a summer lift for hikers rather than a bike park.
 - **Iso-Syöte** (Finland): the resort's site has no bike park page, and the newest dated source is a 2022 newspaper article.
 
 ## Set aside
 
 Checked and left out, with the reason:
 
+- **Skimore Kongsberg** (Norway): Taken off on 13 December 2026. No page says bikes ride the chairlift: the old summer site (kongsberg-sommer.skimore.no) now forwards to the skimore.no home page, and Skimore's Kongsberg page names the Formula G track as the main summer attraction, with cycling and bike rental at the top but no bike lift, bike park or downhill trails. Add it back if Skimore publishes a summer bike lift.
 - **Adventure Bikepark Bad Wildbad** (Germany): Closed permanently at the end of 2025 (town site: 'permanently closed'); uplift was mainly shuttle buses anyway.
 - **Bikepark Burladingen** (Germany): Listed as closed until further notice in 2026 due to internal problems (possible new operator); lift status not verified, so not listed.
 - **MTB Park Rureifel (formerly Hürtgenwald)** (Germany): Not lift-served (pedal-up trailpark; no shuttle).
