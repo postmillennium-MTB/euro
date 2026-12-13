@@ -2016,6 +2016,8 @@ details[open] .prov-chevron { transform: rotate(180deg); }
     <!-- swatch buttons are rendered from the THEMES registry by renderThemeDots() -->
     <div class="theme-dots" id="theme-dots" role="group" aria-label="Colour scheme"></div>
     <span class="theme-name" id="theme-name" aria-live="polite"></span>
+    <!-- language menu: built from the LANGS registry by renderLangMenu(); hidden while English is the only language -->
+    <select class="units-select" id="lang-select" aria-label="Language" hidden></select>
     <select class="units-select" id="units-toggle" aria-label="Units">
       <option value="metric">Metric</option>
       <option value="imperial">Imperial</option>
@@ -2125,9 +2127,9 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   </div>
   <div class="top-tabs map-header">
     <div class="view-tabs">
-      <button class="view-tab active" id="tab-map" onclick="showView('map')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Map</button>
-      <button class="view-tab" id="tab-stats" onclick="showView('stats')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11h8"/><path d="M7 16h3"/><path d="M7 6h12"/></svg>Stats</button>
-      <button class="view-tab" id="tab-mountain" onclick="showView('mountain')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>Mountain</button>
+      <button class="view-tab active" id="tab-map" onclick="showView('map')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span id="tab-map-label">Map</span></button>
+      <button class="view-tab" id="tab-stats" onclick="showView('stats')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11h8"/><path d="M7 16h3"/><path d="M7 6h12"/></svg><span id="tab-stats-label">Stats</span></button>
+      <button class="view-tab" id="tab-mountain" onclick="showView('mountain')"><svg class="view-tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg><span id="tab-mountain-label">Mountain</span></button>
     </div>
   </div>
 </div>
@@ -2179,8 +2181,8 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 'use strict';
 
 /* ══════════════════════════════════════════════════ STATE */
-let lang  = 'en';   // English only; every text field keeps the {en: …} shape of the Canada twin so
-                    // more languages (French, German, Italian…) can be added later without a data rewrite
+let lang  = 'en';   // current language code; must be one of LANGS (below). Every text field keeps the
+                    // {en: …} shape, so another language is added beside English without a data rewrite
 let units = 'metric';
 let search = '';
 let provFilter = '';
@@ -2224,10 +2226,55 @@ const THEMES = [
    twice, so adding a badge to one and not the other left it unfilterable. */
 const BADGE_ORDER = ['closed','new','wc','worlds','comm','surf','lim','gravitycard','magic','pds'];
 
-/* ══════════════════════════════════════════════════ TRANSLATIONS */
+/* ══════════════════════════════════════════════════ LANGUAGES
+   One entry per language the guide offers. English is the only one today.
+   The language menu in the top bar is built from this list and stays hidden
+   until the list holds two or more languages, so nothing changes on the page
+   while the guide is English only. To add a language later:
+     1. add { code, label, locale } here;
+     2. add a T.<code> block below (any key left out shows in English);
+     3. add <code>:"…" beside en:"…" in each text field of PARKS, PROVINCES
+        and THEMES, and a NUM_WORDS list;
+     4. run `node tools/check-langs.js index.html <code>` to list what is
+        still missing.
+   code   - BCP 47 language code: the T key, <html lang> and the ?lang= link
+   label  - the language's own name, shown in the menu
+   locale - formats numbers and dates (1,000 and 13 Dec 2026 in en-GB) */
+const LANGS = [
+  { code:'en', label:'English', locale:'en-GB' }
+];
+
+/* ══════════════════════════════════════════════════ TRANSLATIONS
+   Every piece of interface text lives here, keyed by language. Code reads it
+   as T[lang].key; a language that leaves a key out gets the English text
+   (fillMissingFromEnglish at start-up). Placeholders in {braces} are filled
+   by fill(); text with a count uses {one, other} forms picked by plural(),
+   so word order and plural rules can differ by language. Units, the colon
+   after a label and the theme-button wording are here too, because they
+   change between languages. */
 const T = {
   en: {
+    docTitle: 'Europe Lift-Served MTB Parks',
     topbrand: 'Europe MTB Parks',
+    langLabel: 'Language',
+    unitsLabel: 'Units',
+    themeGroupLabel: 'Colour scheme',
+    themeDotAria: '{name} colour scheme',
+    pmrLinkTitle: 'Post Millennium Renaissance MTB',
+    pmrLinkAria: 'Back to Post Millennium Renaissance',
+    sisterGuides: {
+      label: 'Other bike parks:',
+      us: { title: 'USA',         aria: 'USA bike parks guide' },
+      ca: { title: 'Canada',      aria: 'Canada bike parks guide' },
+      eu: { title: 'Europe',      aria: 'Europe bike parks guide' },
+      nz: { title: 'New Zealand', aria: 'New Zealand bike parks guide' }
+    },
+    tabMap: 'Map', tabStats: 'Stats', tabMountain: 'Mountain',
+    mapCollapse: 'Collapse map', mapExpand: 'Expand map',
+    mapOffline: 'Map requires an internet connection to load.',
+    mapTerrainCredit: 'Terrain',
+    colon: ':',
+    unit: { m: 'm', ft: 'ft', km: 'km', mi: 'mi' },
     eyebrow: 'Lift-Served · Alps, Pyrenees & beyond',
     titleHtml: 'Europe <em>MTB Parks</em> Guide',
     pillParks: '{n} lift-served parks',
@@ -2267,8 +2314,7 @@ const T = {
     footerNote: `Last checked: 12 December 2026, against each park's own website (linked on every card), with race reports, regional tourism sites and mountain bike media where a park doesn't publish a figure. Each card shows how well its figures are verified and lists anything not yet confirmed. Trail counts, vertical and season dates change; check the park before you travel. Feet are converted from the published metres. Park pins are placed approximately.<br><br>
     Also see the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US</a>, <a href="https://www.postmillenniumrenaissance.com/parks-ca/" target="_blank" rel="noopener">Canada</a> and <a href="https://www.postmillenniumrenaissance.com/kiwi/" target="_blank" rel="noopener">New Zealand</a> lift-served bike park guides.`,
     noResults: 'No parks match your filters.',
-    searchCount: '{n} parks',
-    searchCountOne: '1 park',
+    searchCount: { one: '{n} park', other: '{n} parks' },
     searchClose: 'No exact match for “{q}” — showing close matches.',
     noteLabel: 'Note',
     dataLabel: 'Data',
@@ -2337,6 +2383,7 @@ const T = {
     vizNote: 'Only parks with a published vertical drop appear, all on one shared scale. A ~ marks an estimate. Classic lets you pick parks for a side-by-side skyline.',
     textureCredit: 'Background patterns adapted from US Design Patents No. 12,657 (Eugene A. Crowe, 1882) and No. 268,339, both expired.',
     mapCredit: 'Map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:50m countries and lakes and 1:10m places (public domain), simplified. Terrain shading from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> on AWS Open Data, built from SRTM, GMTED2010, ETOPO1, EU-DEM (produced using Copernicus data and information funded by the European Union) and national elevation data, including Kartverket (Norway, CC BY 4.0).',
+    license: '&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>. Source studies remain the property of their authors.',
   }
 };
 
@@ -6922,6 +6969,44 @@ function fill(template, values) {
   });
 }
 
+/* ══════════════════════════════════════════════════ LANGUAGE HELPERS
+   Everything that changes between languages goes through these, so adding a
+   language is data work (a LANGS entry, a T block, {xx: …} text in the data)
+   and not a code change. */
+function langInfo(code) {
+  return LANGS.find(function(l) { return l.code === code; }) || null;
+}
+function locale() { var l = langInfo(lang); return l ? l.locale : 'en-GB'; }
+/* Numbers with the language's own grouping: 1,508 in English, 1 508 in French. */
+function fmtNum(n) { return Number(n).toLocaleString(locale()); }
+/* A text field in the current language, falling back to English. */
+function txt(field) { return field ? (field[lang] || field.en || '') : ''; }
+/* Picks the {one, other} form for a count, using the language's plural rules,
+   then fills {n}. A plain string is used as it is. */
+function plural(forms, n) {
+  if (typeof forms === 'string') return fill(forms, { n: fmtNum(n) });
+  var cat = 'other';
+  try { cat = new Intl.PluralRules(locale()).select(n); } catch (e) { cat = n === 1 ? 'one' : 'other'; }
+  return fill(forms[cat] || forms.other, { n: fmtNum(n) });
+}
+/* A language added to LANGS may be only part translated. Any key it lacks is
+   copied from English at start-up, so the page never shows "undefined". */
+function fillMissingFromEnglish() {
+  function merge(dst, src) {
+    Object.keys(src).forEach(function(k) {
+      if (!(k in dst)) dst[k] = src[k];
+      else if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])
+               && dst[k] && typeof dst[k] === 'object') merge(dst[k], src[k]);
+    });
+  }
+  LANGS.forEach(function(l) {
+    if (l.code === 'en') return;
+    T[l.code] = T[l.code] || {};
+    merge(T[l.code], T.en);
+    if (!NUM_WORDS[l.code]) NUM_WORDS[l.code] = NUM_WORDS.en;
+  });
+}
+
 /* Small numbers read better spelled out in prose ("six of the 28 parks"),
    which is also standard style: words below ten, numerals from ten up.
    Anything outside this range falls back to digits. */
@@ -6950,8 +7035,9 @@ const KM_TO_MILES = 0.621371;
 function formatVert(park) {
   if (park.vertM == null) return T[lang].noVert;
   const est   = park.vertEst ? '~' : '';
-  const mStr  = est + park.vertM.toLocaleString() + NNBSP + 'm';
-  const ftStr = est + park.vertFt.toLocaleString() + NNBSP + 'ft';
+  const u     = T[lang].unit;
+  const mStr  = est + fmtNum(park.vertM) + NNBSP + u.m;
+  const ftStr = est + fmtNum(park.vertFt) + NNBSP + u.ft;
   if (units === 'metric')   return mStr;
   if (units === 'imperial') return ftStr;
   return mStr + THINSP + '/' + THINSP + ftStr;
@@ -6964,8 +7050,9 @@ function formatVert(park) {
 function formatVertHtml(park) {
   if (park.vertM == null) return `<span class="vert-m">${T[lang].noVert}</span>`;
   const est   = park.vertEst ? '~' : '';
-  const mStr  = est + park.vertM.toLocaleString() + NNBSP + 'm';
-  const ftStr = est + park.vertFt.toLocaleString() + NNBSP + 'ft';
+  const u     = T[lang].unit;
+  const mStr  = est + fmtNum(park.vertM) + NNBSP + u.m;
+  const ftStr = est + fmtNum(park.vertFt) + NNBSP + u.ft;
   if (units === 'metric')   return `<span class="vert-m">${mStr}</span>`;
   if (units === 'imperial') return `<span class="vert-ft">${ftStr}</span>`;
   return `<span class="vert-m">${mStr}</span><span class="vert-sep"> / </span><span class="vert-ft">${ftStr}</span>`;
@@ -6975,10 +7062,12 @@ function formatVertHtml(park) {
    estimate rather than a published number (park.trailKmEst). */
 function formatTrailDistance(km, est) {
   const prefix = est ? '~' : '';
-  const mi = Math.round(km * KM_TO_MILES);
-  if (units === 'metric')   return prefix + km + ' km';
-  if (units === 'imperial') return prefix + mi + ' mi';
-  return prefix + km + ' km' + THINSP + '/' + THINSP + mi + ' mi';
+  const u = T[lang].unit;
+  const kmS = prefix + fmtNum(km) + NNBSP + u.km;
+  const miS = prefix + fmtNum(Math.round(km * KM_TO_MILES)) + NNBSP + u.mi;
+  if (units === 'metric')   return kmS;
+  if (units === 'imperial') return miS;
+  return kmS + THINSP + '/' + THINSP + miS;
 }
 
 /* Card "Trails" value. Almost every trailsLabel is a plain count ('15+'), but a
@@ -6988,10 +7077,12 @@ function formatTrailsLabel(label) {
   const m = /^~?(\d+)(\+?)\s*km$/i.exec(String(label).trim());
   if (!m) return label;
   const km = +m[1], plus = m[2];
-  const mi = Math.round(km * KM_TO_MILES);
-  if (units === 'metric')   return km + plus + ' km';
-  if (units === 'imperial') return mi + plus + ' mi';
-  return km + plus + ' km' + THINSP + '/' + THINSP + mi + plus + ' mi';
+  const u = T[lang].unit;
+  const kmS = fmtNum(km) + plus + NNBSP + u.km;
+  const miS = fmtNum(Math.round(km * KM_TO_MILES)) + plus + NNBSP + u.mi;
+  if (units === 'metric')   return kmS;
+  if (units === 'imperial') return miS;
+  return kmS + THINSP + '/' + THINSP + miS;
 }
 
 /* ══════════════════════════════════════════════════ BADGE RENDERER */
@@ -7060,7 +7151,7 @@ function renderCard(park) {
     ${wcLine}${wdLine}
   </div>
   ${badges ? `<div class="card-badges">${badges}</div>` : ''}
-  ${nt ? `<div class="card-note"><strong>${tx.noteLabel}:</strong> ${nt}</div>` : ''}
+  ${nt ? `<div class="card-note"><strong>${tx.noteLabel}${tx.colon}</strong> ${nt}</div>` : ''}
   ${renderCardData(park)}
   <div class="card-footer">
     ${park.url ? `<a class="card-link" href="${park.url}" target="_blank" rel="noopener">${tx.learnMore}</a>` : ''}
@@ -7072,10 +7163,15 @@ function renderCard(park) {
 
 /* Confidence tier, last-checked date and source links. The tier label carries a
    symbol and a word (never colour alone) and its definition sits in the title. */
-const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/* Dates are stored as YYYY-MM-DD and shown in the language's own style
+   ("13 Dec 2026" in English). UTC keeps the day from shifting by time zone. */
 function formatChecked(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  return m ? (+m[3]) + ' ' + MONTHS_EN[+m[2] - 1] + ' ' + m[1] : (iso || '');
+  if (!m) return iso || '';
+  try {
+    return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+  } catch (e) { return iso; }
 }
 function renderCardData(park) {
   const tx = T[lang];
@@ -7086,7 +7182,7 @@ function renderCardData(park) {
   const srcs = (park.sources || []).map(s =>
     `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ');
   const open = park.unconfirmed ? (park.unconfirmed[lang] || park.unconfirmed.en) : '';
-  return `<div class="card-data">${tx.dataLabel}: ${tier}${when}${open ? `<br>${tx.openLabel}: ${open}` : ''}${srcs ? `<br>${tx.sourcesLabel}: ${srcs}` : ''}</div>`;
+  return `<div class="card-data">${tx.dataLabel}${tx.colon} ${tier}${when}${open ? `<br>${tx.openLabel}${tx.colon} ${open}` : ''}${srcs ? `<br>${tx.sourcesLabel}${tx.colon} ${srcs}` : ''}</div>`;
 }
 
 /* ══════════════════════════════════════════════════ FILTER PARKS */
@@ -7100,11 +7196,11 @@ function normText(str) {
 }
 function searchHaystack(p) {
   const pv = province(p.province);
-  return normText([
-    p.name.en, p.city.en, p.province,
-    pv ? pv.name.en : '',
-    p.lift.en
-  ].join(' '));
+  /* English always, plus the current language when it differs, so a search
+     in either finds the park. */
+  const parts = [p.name.en, p.city.en, p.province, pv ? pv.name.en : '', p.lift.en];
+  if (lang !== 'en') parts.push(txt(p.name), txt(p.city), pv ? txt(pv.name) : '', txt(p.lift));
+  return normText(parts.join(' '));
 }
 /* Edit distance, capped: returns > max as soon as it can't be within max. */
 function editDist(a, b, max) {
@@ -7154,7 +7250,7 @@ function renderParkAccordions() {
     const q = search.trim();
     status.textContent = !q ? '' :
       !filtered.length ? '' :
-      (searchFuzzy ? tx.searchClose.replace('{q}', q) + ' ' : '') + (filtered.length === 1 ? tx.searchCountOne : tx.searchCount.replace('{n}', filtered.length));
+      (searchFuzzy ? fill(tx.searchClose, { q: q }) + ' ' : '') + plural(tx.searchCount, filtered.length);
   }
 
   if (filtered.length === 0) {
@@ -7333,6 +7429,8 @@ function applyStaticText() {
   const tx = T[lang];
   const app = document.getElementById('app');
   app.lang = lang;
+  document.documentElement.lang = lang;
+  document.title = tx.docTitle;
 
   document.getElementById('tb-brand').textContent = tx.topbrand;
   document.getElementById('share-btn').setAttribute('aria-label', tx.share.aria);
@@ -7375,10 +7473,59 @@ function applyStaticText() {
 
   // units dropdown labels
   const us = document.getElementById('units-toggle');
+  us.setAttribute('aria-label', tx.unitsLabel);
   Array.from(us.options).forEach(o => {
     if (tx.units[o.value]) o.text = tx.units[o.value];
   });
+
+  /* Labels in the HTML that used to be English only. The sister-guides row is
+     shared with the other guides, so its text is set here and its HTML is left as it is. */
+  document.getElementById('theme-dots').setAttribute('aria-label', tx.themeGroupLabel);
+  const pmr = document.querySelector('.pmr-link');
+  if (pmr) { pmr.title = tx.pmrLinkTitle; pmr.setAttribute('aria-label', tx.pmrLinkAria); }
+  const sgLabel = document.getElementById('sg-label');
+  if (sgLabel) sgLabel.textContent = tx.sisterGuides.label;
+  document.querySelectorAll('.sg-flag[data-guide]').forEach(a => {
+    const g = tx.sisterGuides[a.dataset.guide];
+    if (g) { a.title = g.title; a.setAttribute('aria-label', g.aria); }
+  });
+  document.getElementById('origin-sum-label').textContent = tx.originEyebrow;
+  const sum = document.querySelector('#origin-details > summary');
+  if (sum) sum.setAttribute('aria-label', tx.originEyebrow);
+  document.getElementById('tab-map-label').textContent = tx.tabMap;
+  document.getElementById('tab-stats-label').textContent = tx.tabStats;
+  document.getElementById('tab-mountain-label').textContent = tx.tabMountain;
+  const mcb = document.getElementById('map-collapse-btn');
+  mcb.setAttribute('aria-label', mcb.getAttribute('aria-expanded') === 'true' ? tx.mapCollapse : tx.mapExpand);
+  /* The licence line sits after this script, so it is missing on the very first
+     render; its HTML is already the English text. */
+  const lic = document.getElementById('pmr-license-text');
+  if (lic) lic.innerHTML = tx.license;
+  renderLangMenu();
 }
+
+/* ══════════════════════════════════════════════════ LANGUAGE MENU
+   Hidden while LANGS holds only English. Adding a second entry to LANGS shows
+   it; nothing else in the page has to change. */
+const LANG_STORAGE_KEY = 'pmr-eu-parks-lang';
+function renderLangMenu() {
+  const sel = document.getElementById('lang-select');
+  if (!sel) return;
+  if (LANGS.length < 2) { sel.hidden = true; return; }
+  sel.innerHTML = LANGS.map(l =>
+    `<option value="${l.code}"${l.code === lang ? ' selected' : ''}>${l.label}</option>`).join('');
+  sel.setAttribute('aria-label', T[lang].langLabel);
+  sel.hidden = false;
+}
+function setLang(code) {
+  if (!langInfo(code)) code = 'en';
+  lang = code;
+  try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (e) { /* storage blocked: choice lasts this visit only */ }
+  renderAll();
+  setMapAttribution();
+  syncUrlParams();
+}
+document.getElementById('lang-select').addEventListener('change', e => setLang(e.target.value));
 
 /* ══════════════════════════════════════════════════ RENDER ALL */
 function renderAll() {
@@ -7749,7 +7896,7 @@ var MV = {
   imperial: function() { return units === 'imperial'; },
   /* bare number for spike and peak labels (both units → metres, to keep labels
      short); ~ marks an estimate */
-  num: function(p) { return (p.vertEst ? '~' : '') + (units === 'imperial' ? p.vertFt : p.vertM).toLocaleString(); },
+  num: function(p) { return (p.vertEst ? '~' : '') + fmtNum(units === 'imperial' ? p.vertFt : p.vertM); },
   fmt: function(p) { return formatVert(p); },
   color: function(p) { return provColor(p.province); },
   valueColor: function(p) { return provColor(p.province); },
@@ -8596,6 +8743,7 @@ function toggleMapSection() {
   body.hidden = !expanded;
   btn.textContent = expanded ? '−' : '+';
   btn.setAttribute('aria-expanded', String(expanded));
+  btn.setAttribute('aria-label', expanded ? T[lang].mapCollapse : T[lang].mapExpand);
   if (expanded && mapInstance) {
     /* Leaflet caches container size; after un-hiding the panel it must be
        told to re-measure. 100ms lets the CSS reflow settle first. */
@@ -8716,6 +8864,17 @@ function fadeRelief() {
 /* Colours live in CSS, so a theme switch needs no map work. Kept as a hook for setTheme(). */
 function updateBasemapForTheme() {}
 
+/* The terrain credit has one translated word, so it is swapped on a language change. */
+let terrainAttribution = '';
+function setMapAttribution() {
+  if (!mapInstance) return;
+  const next = T[lang].mapTerrainCredit + ': <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (SRTM, GMTED2010, ETOPO1, EU-DEM &copy; Copernicus, Kartverket CC BY 4.0)';
+  if (next === terrainAttribution) return;
+  if (terrainAttribution) mapInstance.attributionControl.removeAttribution(terrainAttribution);
+  mapInstance.attributionControl.addAttribution(next);
+  terrainAttribution = next;
+}
+
 function initMap() {
   /* maxZoom 11: the outlines are 1:50m simplified, so closer zooms would only magnify them.
      zoomSnap: Europe from the Pyrenees to Lapland is tall in Web Mercator and the frame is wide, so
@@ -8724,7 +8883,7 @@ function initMap() {
   mapInstance = L.map('park-map', { zoomControl: true, zoomSnap: MAP_ZOOM_SNAP, zoomDelta: 1,
     minZoom: 2, maxZoom: 11, maxBounds: LAND_BOUNDS, maxBoundsViscosity: 1.0 });
   mapInstance.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>');
-  mapInstance.attributionControl.addAttribution('Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (SRTM, GMTED2010, ETOPO1, EU-DEM &copy; Copernicus, Kartverket CC BY 4.0)');
+  setMapAttribution();
 
   /* after the credits are in, so fitHome() measures the credit bar at its real height */
   fitHome();
@@ -8871,7 +9030,7 @@ function shareShow(msg, url){
   shareTimer = setTimeout(() => { box.hidden = true; }, url ? 12000 : 2500);
 }
 async function sharePage(){
-  const t = T[lang].share, d = { title: t.title, text: t.text, url: SHARE_URL };
+  const t = T[lang].share, d = { title: t.title, text: t.text, url: SHARE_URL + (lang !== 'en' ? '?lang=' + lang : '') };
   if (navigator.share){
     try { await navigator.share(d); return; }
     catch (e){ if (e && e.name === 'AbortError') return; }   /* cancelled by the user: nothing to do */
@@ -8927,6 +9086,11 @@ document.getElementById('pass-filter').addEventListener('change', e => {
     }
     var pPass = params.get('pass');   /* ?pass=gravitycard — a shareable link to one lift pass's parks */
     if (PASS_BADGES.indexOf(pPass) !== -1) passFilter = pPass;
+    /* ?lang=xx wins over the saved choice; only codes in LANGS are taken. */
+    var pLang = params.get('lang'), saved = null;
+    try { saved = localStorage.getItem(LANG_STORAGE_KEY); } catch (e) {}
+    if (langInfo(pLang)) lang = pLang;
+    else if (langInfo(saved)) lang = saved;
   } catch (e) { /* URL parsing unavailable — use defaults */ }
 })();
 
@@ -8935,6 +9099,7 @@ function syncUrlParams() {
     var params = new URLSearchParams(window.location.search);
     if (units !== 'metric') params.set('units', units); else params.delete('units');
     if (passFilter) params.set('pass', passFilter); else params.delete('pass');
+    if (lang !== 'en') params.set('lang', lang); else params.delete('lang');
     var qs = params.toString();
     var newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     history.replaceState(null, '', newUrl);
@@ -8960,8 +9125,8 @@ function renderThemeDots() {
   wrap.innerHTML = THEMES.map(function(t) {
     return '<button class="theme-dot" data-theme-id="' + t.id + '"'
       + ' style="--dot-a:' + t.swatch[0] + ';--dot-b:' + t.swatch[1] + ';"'
-      + ' aria-label="' + t.label.en + ' colour scheme"'
-      + ' title="' + t.label[lang] + '"></button>';
+      + ' aria-label="' + fill(T[lang].themeDotAria, { name: t.label[lang] || t.label.en }) + '"'
+      + ' title="' + (t.label[lang] || t.label.en) + '"></button>';
   }).join('');
 }
 
@@ -8970,7 +9135,10 @@ function renderThemeDots() {
 function localizeThemeDots() {
   document.querySelectorAll('.theme-dot').forEach(function(d) {
     var t = getTheme(d.dataset.themeId);
-    if (t) d.title = t.label[lang];
+    if (t) {
+      d.title = t.label[lang] || t.label.en;
+      d.setAttribute('aria-label', fill(T[lang].themeDotAria, { name: t.label[lang] || t.label.en }));
+    }
   });
   showThemeName();
 }
@@ -8978,7 +9146,7 @@ function localizeThemeDots() {
 function showThemeName() {
   var el = document.getElementById('theme-name');
   var t = getTheme(document.body.dataset.theme || BOREAL_THEME);
-  if (el && t) el.textContent = t.label[lang];
+  if (el && t) el.textContent = t.label[lang] || t.label.en;
 }
 
 function setTheme(id) {
@@ -9004,6 +9172,8 @@ document.getElementById('theme-dots').addEventListener('click', function(e) {
   if (dot) setTheme(dot.dataset.themeId);
 });
 
+fillMissingFromEnglish();
+
 // Restore saved theme before the map initializes so it starts on the right basemap
 renderThemeDots();
 let savedTheme = DEFAULT_THEME;
@@ -9025,7 +9195,7 @@ function startMap() {
     var el = document.getElementById('park-map');
     if (el) {
       el.style.cssText = 'display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.85rem;letter-spacing:0.03em;';
-      el.textContent = 'Map requires an internet connection to load.';
+      el.textContent = T[lang].mapOffline;
     }
     return;
   }
@@ -9047,6 +9217,6 @@ if (document.readyState === 'loading') {
   requestAnimationFrame(startMap);
 }
 </script>
-<div class="pmr-license"><p>&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>. Source studies remain the property of their authors.</p></div>
+<div class="pmr-license"><p id="pmr-license-text">&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>. Source studies remain the property of their authors.</p></div>
 </body>
 </html>
