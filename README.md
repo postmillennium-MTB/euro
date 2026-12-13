@@ -13,7 +13,7 @@ A single-file interactive guide to mountain bike parks in Europe where a lift ca
 - Map of Europe with country-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge (World Cup venues, lift passes, drag lifts…)
 - **Mountain** view, three styles picked with the Style buttons and remembered on the device:
-  - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. Alps close-up or all of Europe, with a tilt slider.
+  - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. Alps close-up or all of Europe, with a tilt slider. Zoom with a pinch, the + and − buttons or Ctrl + scroll; once zoomed, drag to move around. Zoomed in, the spikes keep their size and spread apart, so a crowded cluster can be told apart.
   - **Summit crown**: a ring of peaks, one per park, grouped by country from west to east, or sorted tallest first.
   - **Classic**: pick parks and see their vertical drop as a skyline (the shared peak chart, same as the Canada, USA and New Zealand guides).
   Spike map and Summit crown follow the search, country and lift-pass filters, and draw every park on one shared scale. Their code is the same block in all four PMR park guides; only the `MV` settings object above it differs.
