@@ -6924,7 +6924,7 @@ const PARKS = [
   { id:233, province:'GB', slug:'nevis-range',
     name:{en:"Nevis Range"},
     city:{en:"Fort William, Highlands"},
-    coords:[56.8430, -5.0040], vertM:null, vertFt:null, vertEst:false, trailsLabel:"3",
+    coords:[56.8430, -5.0040], vertM:555, vertFt:1821, vertEst:false, trailsLabel:"3",
     season:{en:"Gondola uplift in the summer season; dates set each year (lower forest trails year-round)"},
     lift:{en:"Gondola with bike uplift"},
     badges:["wc", "worlds"],
@@ -6933,17 +6933,18 @@ const PARKS = [
     mapUrl:null,
     trailCount:3, trailKm:null, trailKmEst:false,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Season dates and vertical aren't on the bike page."},
+    unconfirmed:{en:"Season dates aren't on the bike page. The vertical is the 555 m drop of the 2.82 km World Cup downhill track from the gondola's top station at 655 m, as given by Undiscovered Scotland, not by the resort."},
     sources:[
       {label:"nevisrange.co.uk", url:"https://www.nevisrange.co.uk/bike/"},
       {label:"uci.org (2023 Worlds)", url:"https://www.uci.org/pressrelease/2023-uci-cycling-world-championships-fort-william-to-host-mountain-bike/2Wl5LHD1Zg0KZpbgpvXsT8"},
-      {label:"uci.org (2026 calendar)", url:"https://www.uci.org/pressrelease/the-uci-and-warner-bros-discovery-unveil-the-calendar-for-the-2026-whoop-uci/6FU08VZbYOFKIftHZjLPO7"}
+      {label:"uci.org (2026 calendar)", url:"https://www.uci.org/pressrelease/the-uci-and-warner-bros-discovery-unveil-the-calendar-for-the-2026-whoop-uci/6FU08VZbYOFKIftHZjLPO7"},
+      {label:"undiscoveredscotland.co.uk", url:"https://www.undiscoveredscotland.co.uk/fortwilliam/nevisrange/index.html"}
     ] },
 
   { id:234, province:'GB', slug:'glencoe-mountain',
     name:{en:"Glencoe Mountain"},
     city:{en:"Glencoe, Highlands"},
-    coords:[56.6310, -4.8280], vertM:null, vertFt:null, vertEst:false, trailsLabel:"2",
+    coords:[56.6310, -4.8280], vertM:340, vertFt:1115, vertEst:true, trailsLabel:"2",
     season:{en:"Mid May – late October, weather permitting"},
     lift:{en:"Access chairlift"},
     badges:[],
@@ -6952,16 +6953,19 @@ const PARKS = [
     mapUrl:null,
     trailCount:2, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The summer price list sells mountain bike tickets but neither it nor the bike page says in so many words that the chairlift carries bikes. The season is the resort's general summer window (dates for 2026 not published). No vertical published."},
+    unconfirmed:{en:"The summer price list sells mountain bike tickets but neither it nor the bike page says in so many words that the chairlift carries bikes. The season is the resort's general summer window (dates for 2026 not published). The vertical is an estimate: the access chairlift's top minus base station heights from Wikipedia (380 m at the car park to 720 m at the Plateau). Sources differ: the resort says the chairlift climbs to 2,200 ft (about 670 m), which would make it about 290 m, and Trailforks gives the Black DH a drop of 824 ft (about 250 m)."},
     sources:[
       {label:"glencoemountain.co.uk", url:"https://www.glencoemountain.co.uk/bike-trails/"},
-      {label:"glencoemountain.co.uk (summer prices)", url:"https://www.glencoemountain.co.uk/prices/"}
+      {label:"glencoemountain.co.uk (summer prices)", url:"https://www.glencoemountain.co.uk/prices/"},
+      {label:"wikipedia.org", url:"https://en.wikipedia.org/wiki/Glencoe_Ski_area"},
+      {label:"glencoemountain.co.uk (chairlift)", url:"https://www.glencoemountain.co.uk/chairlift-rides/"},
+      {label:"trailforks.com (Black DH)", url:"https://www.trailforks.com/trails/black-dh/"}
     ] },
 
   { id:235, province:'GB', slug:'cairngorm-mountain',
     name:{en:"Cairngorm Mountain Bike Park"},
     city:{en:"Aviemore, Cairngorms"},
-    coords:[57.1340, -3.6710], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[57.1340, -3.6710], vertM:130, vertFt:427, vertEst:true, trailsLabel:"—",
     season:{en:"Summer, once the snow season ends"},
     lift:{en:"Funicular (up to 6 bikes a train) to the middle station; two 100 m conveyors for the lower zone"},
     badges:[],
@@ -6970,10 +6974,11 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Trail count and vertical aren't published; the top trails need a short climb from the funicular."},
+    unconfirmed:{en:"Trail count isn't published. The vertical is a rough estimate: the funicular's drop from its middle station (765 m) to the base station (635 m), from Wikipedia. The top trails start a short climb above the middle station, so the true figure is somewhat higher."},
     sources:[
       {label:"cairngormmountain.co.uk", url:"https://www.cairngormmountain.co.uk/mountain-biking"},
-      {label:"hie.co.uk (August 2026)", url:"https://www.hie.co.uk/news-and-blogs/news/2026/august/07/cairngorm-mountain-reopens-following-wildfire-closure/"}
+      {label:"hie.co.uk (August 2026)", url:"https://www.hie.co.uk/news-and-blogs/news/2026/august/07/cairngorm-mountain-reopens-following-wildfire-closure/"},
+      {label:"wikipedia.org", url:"https://en.wikipedia.org/wiki/Cairngorm_Mountain_Railway"}
     ] },
 ];
 
