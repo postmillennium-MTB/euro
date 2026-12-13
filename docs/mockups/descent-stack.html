@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe parks descent stack</title>
+<meta name="claude:search" content="A design mockup for a bike park guide: pick lift-served mountain bike parks and their vertical drops stack into one tower, measured against the Eiffel Tower, Burj Khalifa, Ben Nevis, Mont Blanc and Everest. Presets, a laps counter and a running total. Looks like a vertical bar or tower chart with landmark lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EFEDE6,#111810);--card:light-dark(#FFFFFF,#1C2318);--ink:light-dark(#1F1D17,#F7F3E9);--dim:light-dark(#57544A,#B5B5B0);--line:light-dark(#D3CFC2,#44553B);--gold:light-dark(#8A6A1E,#D1B16A);--sky:light-dark(#E4E8EC,#16211A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,48px) max(5vw,16px) 36px}
+h1{font:800 clamp(30px,5vw,48px)/1.05 Outfit,system-ui,sans-serif;margin:6px 0 10px;letter-spacing:-.01em}
+.kick{font:600 14px Outfit,system-ui,sans-serif;color:var(--gold);margin:0}
+.lede{color:var(--dim);margin:0;max-width:64ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tower{background:var(--sky);border-radius:16px;padding:10px 0 0;overflow:hidden}
+#tw{display:block;width:100%;height:clamp(420px,70vh,640px)}
+#tw text{font-family:Inter,system-ui,sans-serif}
+.total{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 14px}
+.total b{font:800 clamp(34px,6vw,52px)/1 Outfit,system-ui,sans-serif}
+.total span{color:var(--dim)}
+.total em{font-style:normal;color:var(--gold);font-weight:600}
+h2{font:600 18px/1.2 Outfit,system-ui,sans-serif;margin:18px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:500 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+select{font-size:16px;border-radius:12px;flex:1 1 220px;padding:0 10px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.laps{display:flex;align-items:center;gap:10px}
+.laps output{font:800 22px Outfit,system-ui,sans-serif;min-width:2.5ch;text-align:center}
+.laps button{width:44px;padding:0;font-size:20px}
+ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 12px}
+li i{width:12px;height:12px;border-radius:3px}
+li .nm{font-weight:500;line-height:1.25}
+li .nm small{display:block;color:var(--dim);font-size:13px;font-weight:400}
+li .m{font:600 15px Outfit,system-ui,sans-serif;white-space:nowrap}
+li button{border:0;background:none;font-size:20px;color:var(--dim);padding:0}
+.empty{color:var(--dim)}
+footer{color:var(--dim);font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kick">Mountain view, mockup 2 of 2 · Europe lift-served parks</p>
+<h1>Five big Alpine laps drop more than Everest is tall</h1>
+<p class="lede">Pick parks and their vertical drops stack into one tower, top to bottom of each lift line, measured against famous heights. Add laps to see a full day.</p>
+<div class="grid">
+ <div class="tower"><svg id="tw" role="img" aria-label="Tower of stacked vertical drops with landmark heights"></svg></div>
+ <div>
+  <div class="total" id="total" aria-live="polite"></div>
+  <h2>Start from</h2>
+  <div class="row" id="presets">
+   <button type="button" id="p-giants" class="pri">Alpine giants</button>
+   <button type="button" id="p-each">Tallest in each country</button>
+   <button type="button" id="p-rand">Random five</button>
+   <button type="button" id="p-clear">Clear</button>
+  </div>
+  <h2>Add a park</h2>
+  <div class="row"><select id="pick" aria-label="Park to add"></select><button type="button" id="add">Add</button></div>
+  <h2>Laps at each park</h2>
+  <div class="laps"><button type="button" id="lm" aria-label="One lap fewer">−</button><output id="lv">1</output><button type="button" id="lp" aria-label="One lap more">+</button></div>
+  <h2>Your stack</h2>
+  <ol id="list"></ol>
+ </div>
+</div>
+<footer>Mockup built from the Europe guide's data, checked 12 December 2026: 81 of 207 parks publish a vertical drop, so only those can be stacked. A ~ marks an estimate. Landmark heights are rounded public figures: Eiffel Tower 330 m, Burj Khalifa 828 m, Ben Nevis 1,345 m, Mont Blanc about 4,806 m, Everest 8,849 m.</footer>
+</div>
+<script>
+{
+const D={"parks":[{"n":"Pal Arinsal Bike Park","town":"La Massana, La Massana parish","c":"AD","lat":42.545,"lng":1.515,"v":1000,"e":false,"km":60,"s":"Pal Arinsal Bike Park"},{"n":"360° Flow Trails Kitzbühel Kirchberg","town":"Kitzbühel / Kirchberg in Tirol, Tirol (Kitzbüheler Alpen)","c":"AT","lat":47.446,"lng":12.392,"v":1000,"e":false,"km":null,"s":"360° Flow Trails Kitzbühel Kirchberg"},{"n":"Flow Country Trail Bad Kleinkirchheim","town":"Bad Kleinkirchheim, Kärnten (Nockberge)","c":"AT","lat":46.813,"lng":13.797,"v":910,"e":false,"km":15,"s":"Flow Country Trail Bad Kleinkirchheim"},{"n":"Elferbahnen Bike (Stubai)","town":"Neustift im Stubai, Tirol (Stubaital)","c":"AT","lat":47.109,"lng":11.307,"v":790,"e":false,"km":null,"s":"Elferbahnen Bike"},{"n":"Bikepark Schladming (Planai)","town":"Schladming, Steiermark (Schladming-Dachstein)","c":"AT","lat":47.393,"lng":13.687,"v":596,"e":true,"km":42,"s":"Bikepark Schladming"},{"n":"Trailpark Hochjoch (Silvretta Montafon)","town":"Schruns, Vorarlberg (Montafon)","c":"AT","lat":47.08,"lng":9.919,"v":500,"e":false,"km":7,"s":"Trailpark Hochjoch"},{"n":"Nassfeld Trail World","town":"Tröpolach / Hermagor, Kärnten (Nassfeld-Pressegger See)","c":"AT","lat":46.616,"lng":13.305,"v":430,"e":true,"km":null,"s":"Nassfeld Trail World"},{"n":"Trail & Enduro Park Kraličák","town":"Staré Město (Stříbrnice / Štvanice), Olomouc Region (Olomoucký kraj), Králický Sněžník","c":"CZ","lat":50.17,"lng":16.9,"v":250,"e":true,"km":22,"s":"Trail & Enduro Park Kraličák"},{"n":"Ylläs Bike Park","town":"Ylläsjärvi (Kolari), Lapland","c":"FI","lat":67.55,"lng":24.23,"v":469,"e":true,"km":null,"s":"Ylläs Bike Park"},{"n":"Levi Bike Park","town":"Levi (Kittilä), Lapland","c":"FI","lat":67.8,"lng":24.81,"v":301,"e":true,"km":null,"s":"Levi Bike Park"},{"n":"Bike Park Alpe d'Huez","town":"L'Alpe d'Huez, Isère (Oisans, Grandes Rousses)","c":"FR","lat":45.0603,"lng":6.0714,"v":2610,"e":false,"km":35,"s":"Bike Park Alpe d'Huez"},{"n":"Bike Park Les 2 Alpes","town":"Les Deux Alpes, Isère (Oisans)","c":"FR","lat":45.0072,"lng":6.1217,"v":2300,"e":false,"km":103,"s":"Bike Park Les 2 Alpes"},{"n":"Cauterets Bike Park (Cirque du Lys)","town":"Cauterets, Hautes-Pyrénées","c":"FR","lat":42.89,"lng":-0.11,"v":1500,"e":false,"km":null,"s":"Cauterets Bike Park"},{"n":"Risoul Bike Park / Risoul VTT Camp","town":"Risoul 1850, Hautes-Alpes (Forêt Blanche)","c":"FR","lat":44.6207,"lng":6.6333,"v":1500,"e":false,"km":null,"s":"Risoul Bike Park / Risoul VTT Camp"},{"n":"Bike Park VTT et VTTAE Ax 3 Domaines","town":"Ax-les-Thermes, Ariège (Pyrénées)","c":"FR","lat":42.7012,"lng":1.8135,"v":1400,"e":false,"km":null,"s":"Bike Park VTT et VTTAE Ax 3 Domaines"},{"n":"Bike Park Vallée des Belleville","town":"Les Menuires, Savoie (Tarentaise, Les 3 Vallées)","c":"FR","lat":45.3244,"lng":6.5375,"v":1400,"e":true,"km":100,"s":"Bike Park Vallée des Belleville"},{"n":"Orcières Bike Park","town":"Orcières Merlette 1850, Hautes-Alpes (Champsaur)","c":"FR","lat":44.6853,"lng":6.3258,"v":1300,"e":true,"km":null,"s":"Orcières Bike Park"},{"n":"Bike Park Auron","town":"Auron (Saint-Étienne-de-Tinée), Alpes-Maritimes (Tinée)","c":"FR","lat":44.2248,"lng":6.9312,"v":1220,"e":false,"km":30,"s":"Bike Park Auron"},{"n":"Bike Park La Rosière","town":"La Rosière (Montvalezan), Savoie (Haute-Tarentaise, Espace San Bernardo)","c":"FR","lat":45.6288,"lng":6.8479,"v":1200,"e":false,"km":null,"s":"Bike Park La Rosière"},{"n":"Les Orres Bike Park","town":"Les Orres, Hautes-Alpes (Embrunais)","c":"FR","lat":44.5147,"lng":6.5514,"v":1000,"e":false,"km":null,"s":"Les Orres Bike Park"},{"n":"Bike Park Puy Saint Vincent","town":"Puy-Saint-Vincent, Hautes-Alpes (Pays des Écrins)","c":"FR","lat":44.8308,"lng":6.4878,"v":900,"e":false,"km":null,"s":"Bike Park Puy Saint Vincent"},{"n":"Valloire Galibier Bike Park","town":"Valloire, Savoie (Maurienne)","c":"FR","lat":45.1658,"lng":6.4292,"v":870,"e":true,"km":33,"s":"Valloire Galibier Bike Park"},{"n":"Le Corbier (Les Sybelles)","town":"Le Corbier (Villarembert), Savoie (Maurienne, Les Sybelles)","c":"FR","lat":45.2394,"lng":6.2714,"v":715,"e":false,"km":null,"s":"Le Corbier"},{"n":"Bike Park Les Carroz","town":"Les Carroz (Arâches-la-Frasse), Haute-Savoie (Grand Massif)","c":"FR","lat":46.0442,"lng":6.6322,"v":620,"e":false,"km":14,"s":"Bike Park Les Carroz"},{"n":"Montgenèvre Bike Park","town":"Montgenèvre, Hautes-Alpes (Briançonnais)","c":"FR","lat":44.9316,"lng":6.7219,"v":600,"e":true,"km":null,"s":"Montgenèvre Bike Park"},{"n":"Saint-Lary Bike Park","town":"Saint-Lary-Soulan (Pla d'Adet), Hautes-Pyrénées (Vallée d'Aure)","c":"FR","lat":42.82,"lng":0.32,"v":515,"e":true,"km":null,"s":"Saint-Lary Bike Park"},{"n":"Bike Park de Métabief","town":"Métabief, Doubs (Jura)","c":"FR","lat":46.7676,"lng":6.3566,"v":420,"e":false,"km":14.9,"s":"Bike Park de Métabief"},{"n":"Bikepark Hindelang (Hornbahn)","town":"Bad Hindelang, Bavaria (Allgäu Alps)","c":"DE","lat":47.4888,"lng":10.3638,"v":523,"e":false,"km":9,"s":"Bikepark Hindelang"},{"n":"Bikepark Todtnau","town":"Todtnau, Baden-Württemberg (Southern Black Forest)","c":"DE","lat":47.8294,"lng":7.9488,"v":450,"e":false,"km":7.9,"s":"Bikepark Todtnau"},{"n":"Bikepark Braunlage (Wurmberg)","town":"Braunlage, Lower Saxony (Harz)","c":"DE","lat":51.7333,"lng":10.6176,"v":398,"e":true,"km":null,"s":"Bikepark Braunlage"},{"n":"MTB Zone Bikepark Geisskopf","town":"Bischofsmais, Bavaria (Bavarian Forest, Lower Bavaria)","c":"DE","lat":48.934,"lng":13.0424,"v":260,"e":false,"km":20,"s":"MTB Zone Bikepark Geisskopf"},{"n":"MTB Zone Bikepark Willingen","town":"Willingen (Upland), Hesse (Upland / Sauerland)","c":"DE","lat":51.2912,"lng":8.6034,"v":250,"e":false,"km":15,"s":"MTB Zone Bikepark Willingen"},{"n":"Rennsteig Bikearena Steinach (Bikepark Silbersattel)","town":"Steinach, Thuringia (Thuringian Forest / Rennsteig)","c":"DE","lat":50.4571,"lng":11.094,"v":250,"e":false,"km":4,"s":"Rennsteig Bikearena Steinach"},{"n":"Rocky Mountain Bikepark Samerberg","town":"Samerberg (Grainbach), Bavaria (Chiemgau Alps, Upper Bavaria)","c":"DE","lat":47.7697,"lng":12.2354,"v":220,"e":false,"km":2.15,"s":"Rocky Mountain Bikepark Samerberg"},{"n":"Green Hill Bikepark","town":"Schmallenberg-Gellinghausen, North Rhine-Westphalia (Sauerland)","c":"DE","lat":51.24,"lng":8.36,"v":200,"e":false,"km":null,"s":"Green Hill Bikepark"},{"n":"SCOTT Bikepark Oberammergau","town":"Oberammergau, Bavaria (Ammergau Alps, Upper Bavaria)","c":"DE","lat":47.5986,"lng":11.0489,"v":200,"e":false,"km":null,"s":"SCOTT Bikepark Oberammergau"},{"n":"The Mother – Bikepark Winterberg","town":"Winterberg, North Rhine-Westphalia (Sauerland)","c":"DE","lat":51.1849,"lng":8.505,"v":190,"e":true,"km":15,"s":"The Mother – Bikepark Winterberg"},{"n":"MSB-X-Trail Bikepark St. Andreasberg","town":"Sankt Andreasberg (Braunlage), Lower Saxony (Harz)","c":"DE","lat":51.7077,"lng":10.5234,"v":180,"e":false,"km":null,"s":"MSB-X-Trail Bikepark St. Andreasberg"},{"n":"Racepark Schulenberg","town":"Schulenberg im Oberharz, Lower Saxony (Harz)","c":"DE","lat":51.847,"lng":10.4322,"v":150,"e":false,"km":null,"s":"Racepark Schulenberg"},{"n":"Bikepark Albstadt","town":"Albstadt-Tailfingen, Baden-Württemberg (Swabian Jura)","c":"DE","lat":48.2539,"lng":9.0308,"v":140,"e":false,"km":null,"s":"Bikepark Albstadt"},{"n":"Bikepark Hahnenklee","town":"Goslar-Hahnenklee, Lower Saxony (Harz)","c":"DE","lat":51.8593,"lng":10.3411,"v":140,"e":false,"km":null,"s":"Bikepark Hahnenklee"},{"n":"Trailpark Erbeskopf","town":"Hilscheid (Morbach area), Rhineland-Palatinate (Hunsrück)","c":"DE","lat":49.7297,"lng":7.0897,"v":140,"e":false,"km":null,"s":"Trailpark Erbeskopf"},{"n":"Bikepark Osternohe","town":"Schnaittach-Osternohe, Bavaria (Franconian Switzerland / Nürnberger Land)","c":"DE","lat":49.5847,"lng":11.3811,"v":136,"e":false,"km":6.5,"s":"Bikepark Osternohe"},{"n":"Bikewelt Schöneck","town":"Schöneck/Vogtl., Saxony (Vogtland)","c":"DE","lat":50.3881,"lng":12.3449,"v":130,"e":false,"km":null,"s":"Bikewelt Schöneck"},{"n":"Black Mountain Bikepark Elstra","town":"Elstra (Talpenberg), Saxony (Upper Lusatia, near Bautzen)","c":"DE","lat":51.2169,"lng":14.1176,"v":125,"e":false,"km":5.45,"s":"Black Mountain Bikepark Elstra"},{"n":"Bikepark Beerfelden","town":"Oberzent-Beerfelden, Hesse (Odenwald)","c":"DE","lat":49.5638,"lng":8.9883,"v":120,"e":false,"km":null,"s":"Bikepark Beerfelden"},{"n":"MIRO Bikepark Lenggries","town":"Lenggries, Bavaria (Brauneck, Tölzer Land)","c":"DE","lat":47.6761,"lng":11.5552,"v":120,"e":false,"km":null,"s":"MIRO Bikepark Lenggries"},{"n":"LOTTO Thüringen Bikepark Oberhof","town":"Oberhof, Thuringia (Thuringian Forest)","c":"DE","lat":50.7122,"lng":10.706,"v":110,"e":false,"km":10,"s":"LOTTO Thüringen Bikepark Oberhof"},{"n":"HeumödernTrails Treuchtlingen","town":"Treuchtlingen, Bavaria (Altmühltal, Middle Franconia)","c":"DE","lat":48.9564,"lng":10.8973,"v":80,"e":false,"km":null,"s":"HeumödernTrails Treuchtlingen"},{"n":"Pila Bike Park (Pila Bikeland)","town":"Pila / Aosta, Aosta Valley","c":"IT","lat":45.735,"lng":7.32,"v":2100,"e":false,"km":130,"s":"Pila Bike Park"},{"n":"Bormio Bike Park","town":"Bormio, Lombardy (Sondrio, Valtellina)","c":"IT","lat":46.467,"lng":10.371,"v":1800,"e":false,"km":null,"s":"Bormio Bike Park"},{"n":"Bardonecchia Bike Park","town":"Bardonecchia, Piedmont (Turin, Val di Susa)","c":"IT","lat":45.078,"lng":6.705,"v":1700,"e":true,"km":null,"s":"Bardonecchia Bike Park"},{"n":"Bike Park Kronplatz","town":"Brunico/Riscone (Reischach), Valdaora (Olang), San Vigilio, South Tyrol (Val Pusteria)","c":"IT","lat":46.786,"lng":11.962,"v":1202,"e":true,"km":34,"s":"Bike Park Kronplatz"},{"n":"La Thuile Bike Park","town":"La Thuile, Aosta Valley","c":"IT","lat":45.714,"lng":6.952,"v":1200,"e":true,"km":170,"s":"La Thuile Bike Park"},{"n":"Brixen Bikepark (Plose)","town":"Brixen/Bressanone (St. Andrä), South Tyrol (Eisack valley)","c":"IT","lat":46.705,"lng":11.68,"v":1000,"e":false,"km":null,"s":"Brixen Bikepark"},{"n":"Sauze d'Oulx Bike Park","town":"Sauze d'Oulx, Piedmont (Turin, Val di Susa, Vialattea)","c":"IT","lat":45.027,"lng":6.86,"v":1000,"e":false,"km":23,"s":"Sauze d'Oulx Bike Park"},{"n":"Cortina Bike Park Dolomiti","town":"Cortina d'Ampezzo, Veneto (Belluno, Dolomites)","c":"IT","lat":46.54,"lng":12.136,"v":800,"e":true,"km":36.6,"s":"Cortina Bike Park Dolomiti"},{"n":"Abetone Gravity Park","town":"Abetone (Abetone Cutigliano), Tuscany (Pistoia, Apennines)","c":"IT","lat":44.145,"lng":10.665,"v":700,"e":false,"km":null,"s":"Abetone Gravity Park"},{"n":"San Martino Bike Arena","town":"San Martino di Castrozza, Trentino (Primiero)","c":"IT","lat":46.262,"lng":11.802,"v":700,"e":true,"km":null,"s":"San Martino Bike Arena"},{"n":"Brenta Bike Park (Doss del Sabion)","town":"Pinzolo, Trentino (Val Rendena / Madonna di Campiglio area)","c":"IT","lat":46.16,"lng":10.765,"v":600,"e":true,"km":10.6,"s":"Brenta Bike Park"},{"n":"Hafjell Bike Park","town":"Øyer (Hafjell), near Lillehammer, Innlandet (Gudbrandsdalen)","c":"NO","lat":61.23,"lng":10.45,"v":586,"e":true,"km":25,"s":"Hafjell Bike Park"},{"n":"PKL Bike Park Mosorny Groń","town":"Zawoja, Lesser Poland Voivodeship (małopolskie), Beskid Żywiecki (Babia Góra area)","c":"PL","lat":49.6135,"lng":19.5525,"v":330,"e":false,"km":4,"s":"PKL Bike Park Mosorny Groń"},{"n":"Ośrodek Narciarski & Bike Park Nowa Osada","town":"Wisła, Silesian Voivodeship (śląskie), Beskid Śląski","c":"PL","lat":49.64,"lng":18.855,"v":196,"e":false,"km":8.6,"s":"Ośrodek Narciarski & Bike Park Nowa Osada"},{"n":"Riders Park Donovaly","town":"Donovaly, Banská Bystrica Region (Banskobystrický kraj), Veľká Fatra / Starohorské vrchy","c":"SK","lat":48.88,"lng":19.23,"v":240,"e":false,"km":null,"s":"Riders Park Donovaly"},{"n":"Bike Park Krvavec","town":"Cerklje na Gorenjskem (Krvavec), Upper Carniola (Gorenjska), Kamnik–Savinja Alps","c":"SI","lat":46.3005,"lng":14.5349,"v":1000,"e":false,"km":null,"s":"Bike Park Krvavec"},{"n":"Bike Park Pohorje Maribor","town":"Maribor, Styria (Štajerska), Pohorje","c":"SI","lat":46.533,"lng":15.597,"v":702,"e":false,"km":null,"s":"Bike Park Pohorje Maribor"},{"n":"Bike Park Kranjska Gora","town":"Kranjska Gora, Upper Carniola (Gorenjska), Julian Alps","c":"SI","lat":46.485,"lng":13.779,"v":300,"e":false,"km":null,"s":"Bike Park Kranjska Gora"},{"n":"Biketrails Flims Laax","town":"Laax / Flims / Falera, Graubünden","c":"CH","lat":46.8,"lng":9.25,"v":1200,"e":false,"km":null,"s":"Biketrails Flims Laax"},{"n":"Alpenbikepark Chur","town":"Chur (Brambrüesch), Graubünden","c":"CH","lat":46.85,"lng":9.533,"v":1000,"e":false,"km":null,"s":"Alpenbikepark Chur"},{"n":"Bikepark Champéry – Les Crosets (Région Dents du Midi)","town":"Champéry / Les Crosets, Valais (Portes du Soleil)","c":"CH","lat":46.183,"lng":6.867,"v":1000,"e":true,"km":14.4,"s":"Bikepark Champéry – Les Crosets"},{"n":"Vercorin flow trails","town":"Vercorin, Valais (Val d'Anniviers)","c":"CH","lat":46.2542,"lng":7.5344,"v":1000,"e":false,"km":null,"s":"Vercorin flow trails"},{"n":"Tracouet Bike Park – Flowtrail de l'Alpage","town":"Haute-Nendaz, Valais (4 Vallées)","c":"CH","lat":46.1684,"lng":7.2763,"v":900,"e":false,"km":5.7,"s":"Tracouet Bike Park – Flowtrail de l'Alpage"},{"n":"Verbier Bikepark","town":"Verbier / La Tzoumaz, Valais (4 Vallées)","c":"CH","lat":46.0961,"lng":7.2288,"v":880,"e":false,"km":18.9,"s":"Verbier Bikepark"},{"n":"Bikepark Crans-Montana","town":"Crans-Montana, Valais","c":"CH","lat":46.3119,"lng":7.4825,"v":800,"e":false,"km":7.5,"s":"Bikepark Crans-Montana"},{"n":"Leysin Bike Park","town":"Leysin, Vaud (Alpes vaudoises)","c":"CH","lat":46.3458,"lng":7.016,"v":700,"e":false,"km":null,"s":"Leysin Bike Park"},{"n":"Grütsch Trail","town":"Lauterbrunnen (Grütschalp), Bern (Jungfrau region)","c":"CH","lat":46.595,"lng":7.9075,"v":600,"e":false,"km":3,"s":"Grütsch Trail"},{"n":"Heartbeat Trail Beatenberg","town":"Beatenberg, Bern (Lake Thun)","c":"CH","lat":46.683,"lng":7.783,"v":520,"e":false,"km":2.7,"s":"Heartbeat Trail Beatenberg"},{"n":"Hörnli Trail Arosa (Bike Kingdom)","town":"Arosa, Graubünden","c":"CH","lat":46.783,"lng":9.683,"v":519,"e":false,"km":6.8,"s":"Hörnli Trail Arosa"},{"n":"Bikepark St-Luc","town":"Saint-Luc, Valais (Val d'Anniviers)","c":"CH","lat":46.217,"lng":7.6,"v":500,"e":false,"km":7,"s":"Bikepark St-Luc"},{"n":"BielTrail","town":"Biel/Bienne – Magglingen/Macolin, Bern (Jura foot)","c":"CH","lat":47.133,"lng":7.25,"v":452,"e":false,"km":2,"s":"BielTrail"},{"n":"Disentis Flow Trail","town":"Disentis/Mustér, Graubünden","c":"CH","lat":46.7,"lng":8.867,"v":289,"e":false,"km":null,"s":"Disentis Flow Trail"}],"prov":[{"id":"AD","name":"Andorra","color":"#CE557D"},{"id":"AT","name":"Austria","color":"#D63DBD"},{"id":"CZ","name":"Czechia","color":"#228BA0"},{"id":"FI","name":"Finland","color":"#8172CA"},{"id":"FR","name":"France","color":"#557DCE"},{"id":"DE","name":"Germany","color":"#75871D"},{"id":"IT","name":"Italy","color":"#15932A"},{"id":"NO","name":"Norway","color":"#358D6F"},{"id":"PL","name":"Poland","color":"#AF57DB"},{"id":"SK","name":"Slovakia","color":"#528D35"},{"id":"SI","name":"Slovenia","color":"#9E792E"},{"id":"CH","name":"Switzerland","color":"#CA5F49"}]};
+const P=D.parks, C=D.prov;
+const name=Object.fromEntries(C.map(c=>[c.id,c.name])), col=Object.fromEntries(C.map(c=>[c.id,c.color]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const MARKS=[['Eiffel Tower',330],['Burj Khalifa',828],['Ben Nevis',1345],['Mont Blanc',4806],['Everest',8849]];
+const byV=P.slice().sort((a,b)=>b.v-a.v);
+let stack=byV.slice(0,5), laps=1;
+const svg=document.getElementById('tw');
+const pick=document.getElementById('pick');
+pick.innerHTML='<option value="">Choose a park…</option>'+C.filter(c=>P.some(p=>p.c===c.id)).map(c=>`<optgroup label="${esc(c.name)}">`+P.filter(p=>p.c===c.id).sort((a,b)=>b.v-a.v).map(p=>`<option value="${P.indexOf(p)}">${esc(p.s)} · ${p.e?'~':''}${fmt(p.v)} m</option>`).join('')+'</optgroup>').join('');
+function draw(){
+  const W=svg.clientWidth||360, H=svg.clientHeight||520;
+  const segs=[];stack.forEach(p=>{for(let l=0;l<laps;l++)segs.push(p)});
+  const total=segs.reduce((a,p)=>a+p.v,0);
+  const nextMark=MARKS.find(m=>m[1]>total);
+  const top=Math.max(total*1.06,(nextMark?nextMark[1]:total)*1.04,1000);
+  const g=26, padT=22, Y=v=>H-g-(v/top)*(H-g-padT);
+  const tx=Math.min(W*0.3,150), tw=Math.min(W*0.2,96), lx=tx+tw+12;
+  let s=`<rect x="0" y="${H-g}" width="${W}" height="${g}" fill="var(--line)"/>`;
+  MARKS.filter(m=>m[1]<=top).forEach(m=>{const y=Y(m[1]);const hit=total>=m[1];
+    s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${hit?'var(--gold)':'var(--dim)'}" stroke-width="${hit?1.6:1}" stroke-dasharray="${hit?'':'4 5'}"/>`
+     +`<text x="10" y="${y-6}" font-size="13" font-weight="600" fill="${hit?'var(--gold)':'var(--dim)'}" paint-order="stroke" stroke="var(--sky)" stroke-width="4">${m[0]} ${fmt(m[1])} m</text>`});
+  let acc=0;
+  segs.forEach((p,i)=>{const y0=Y(acc), y1=Y(acc+p.v), h=y0-y1, c=col[p.c];
+    s+=`<rect x="${tx}" y="${y1}" width="${tw}" height="${Math.max(h-1.5,.5)}" fill="${c}" rx="${h>6?3:0}"/>`;
+    if(h>18){let d=`M${tx+tw*.82},${y1+5}`;const n=Math.max(1,Math.floor(h/12));for(let k=1;k<=n;k++){d+=` L${tx+(k%2?tw*.18:tw*.82)},${y1+5+k*(h-10)/n}`}
+      s+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round"/>`}
+    if(h>=15&&(i%laps===0)) s+=`<text x="${lx}" y="${(y0+y1)/2+4}" font-size="13" fill="currentColor" paint-order="stroke" stroke="var(--sky)" stroke-width="4">${esc(p.s.length>24?p.s.slice(0,23)+'…':p.s)} ${p.e?'~':''}${fmt(p.v)} m${laps>1?' ×'+laps:''}</text>`;
+    acc+=p.v});
+  if(total) s+=`<text x="${tx+tw/2}" y="${Y(total)-8}" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Outfit,sans-serif">${fmt(total)} m</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.color=getComputedStyle(document.body).color;svg.innerHTML=s;
+  const ev=total/8849, passed=MARKS.filter(m=>total>=m[1]).pop();
+  document.getElementById('total').innerHTML=total?`<b>${fmt(total)} m</b><span>of descent from ${segs.length} lap${segs.length>1?'s':''}</span><span><em>${(ev*100).toFixed(0)}% of Everest</em>${passed?' · past '+passed[0]:''}</span>`:'<span class="empty">Add a park to start the stack.</span>';
+  document.getElementById('list').innerHTML=stack.length?stack.map((p,i)=>`<li><i style="background:${col[p.c]}"></i><span class="nm">${esc(p.s)}<small>${esc(name[p.c])}</small></span><span class="m">${p.e?'~':''}${fmt(p.v)} m</span><button type="button" data-i="${i}" aria-label="Remove ${esc(p.s)}">×</button></li>`).join(''):'<li class="empty" style="display:block;padding:12px">Nothing stacked yet.</li>';
+  document.getElementById('lv').value=laps;
+}
+const setPri=id=>document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('pri',b.id===id));
+document.getElementById('p-giants').onclick=()=>{stack=byV.slice(0,5);setPri('p-giants');draw()};
+document.getElementById('p-each').onclick=()=>{stack=C.map(c=>byV.find(p=>p.c===c.id)).filter(Boolean).sort((a,b)=>b.v-a.v);setPri('p-each');draw()};
+document.getElementById('p-rand').onclick=()=>{const a=P.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}stack=a.slice(0,5).sort((x,y)=>y.v-x.v);setPri('p-rand');draw()};
+document.getElementById('p-clear').onclick=()=>{stack=[];setPri('');draw()};
+document.getElementById('add').onclick=()=>{const v=pick.value;if(v===''||stack.length>=20)return;const p=P[+v];if(!stack.includes(p))stack.push(p);setPri('');pick.value='';draw()};
+document.getElementById('lm').onclick=()=>{laps=Math.max(1,laps-1);draw()};
+document.getElementById('lp').onclick=()=>{laps=Math.min(10,laps+1);draw()};
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){stack.splice(+b.dataset.i,1);setPri('');draw()}});
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+draw();
+}
+</script>
+</body>
+</html>
