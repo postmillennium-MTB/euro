@@ -49,6 +49,10 @@ const args = process.argv.slice(2);
 const countOnly = args.includes('--count');
 let codes = args.filter(a => !a.startsWith('--'));
 if (args.includes('--all')) codes = LANGS.map(l => l.code).filter(c => c !== 'en');
+if (!codes.length && args.includes('--all')) {
+  console.log('Only English is in LANGS, so there is nothing to check.');
+  process.exit(0);
+}
 if (!codes.length) {
   console.log('Languages in LANGS: ' + LANGS.map(l => l.code).join(', '));
   console.log('Usage: node tools/check-langs.js <code> | --all');
