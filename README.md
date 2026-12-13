@@ -72,7 +72,7 @@ Three passes reach across parks and borders, and each has a badge:
 
 | Badge | Parks here | Checked against |
 |---|---|---|
-| 🎟 Gravity Card | 38 | The 2027 list of 36 destinations on gravity-card.com's bike parks page (read 12 December 2026). Silvretta Bike Arena (Ischgl and Samnaun) and 3 Länder Enduro Trails (Nauders and Schöneben) are one destination each there but two entries here, one per country. Bike Beats Alta Badia took the card in 2026 but is not on the 2027 list, so it is no longer badged; Wurbauerkogel is badged though its lift was paused, since it returns to the card for 2027 |
+| 🎟 Gravity Card | 39 | The 2027 list of 36 destinations on gravity-card.com's bike parks page (read 12 December 2026). Silvretta Bike Arena (Ischgl and Samnaun) and 3 Länder Enduro Trails (Nauders and Schöneben) are one destination each there but two entries here, one per country. Bike Beats Alta Badia took the card in 2026 but is not on the 2027 list, so it is no longer badged; Wurbauerkogel is badged though its lift was paused, since it returns to the card for 2027. Bike Park Krvavec (Slovenia) is badged on its own page's word that it joined the card in 2023, though it was not on the 2027 list |
 | 🎟 Magic Pass | 8 | Magic Pass's own list of resorts with free bike transport on the lifts (read December 2026; the page carries no season year) |
 | 🎟 Portes du Soleil | 6 | The Portes du Soleil's five listed bike parks: Les Gets, Morzine, Avoriaz, Châtel and Champéry – Les Crosets – Morgins |
 
@@ -101,6 +101,17 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 - **No road-trip planner.** The Canada guide's road-trip mode is not in this edition. The Europe road network it needs is built and reproducible (`tools/build_road_network_eu.py`), so it can be added later.
 - **No prices.** Lift prices change every season; the Canada guide shows none either.
 - **English only, for now.** The code is ready for more languages (see "Adding a language" below), but no other language has been added and the language menu stays hidden until one is.
+
+## Possible set-asides
+
+Still listed, but checked on 13 December 2026 with too little to show that a lift carried bikes there in 2026. Each card says what couldn't be confirmed. Set each one aside if nothing new turns up for 2027:
+
+- **Les Karellis** (France): the bike page still shows 2023 dates, and the 2026 summer guide mentions the Vinouve chairlift only for the Mountain Kart.
+- **Prato Nevoso** (Italy): no operator page and no sign of operation in 2025 or 2026; the tourism page lists the lifts only.
+- **Bike Park Stożek** (Poland): its own site would not load on 12 or 13 December, Trailforks was last updated in October 2025, and its last trail report is from October 2024.
+- **Špindlerův Mlýn** (Czechia): the resort's current pages have no bike park section, only cycle routes and bikes carried on all lifts; the downhill park rests on an undated rules PDF.
+- **Skimore Kongsberg** (Norway): no page says bikes ride the chairlift, and the bike-lift page now shows only membership prices. It may be a summer lift for hikers rather than a bike park.
+- **Iso-Syöte** (Finland): the resort's site has no bike park page, and the newest dated source is a 2022 newspaper article.
 
 ## Set aside
 
