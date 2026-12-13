@@ -20,6 +20,11 @@ page needs at runtime.
   `postmillennium-MTB/pmr-website`, folder `euro/`).
 - **Set aside / Not yet checked:** the README keeps the parks that were considered and
   left out, with the reason. Check there before adding a park.
+- **Languages:** English only for now, but built for more. Reader-facing text lives in
+  `T` or in `{en: …}` fields, never hard-coded in HTML or logic; numbers go through
+  `fmtNum()`, dates through `formatChecked()`, counts through `plural()`. `LANGS` lists
+  the languages; the menu (`#lang-select`) stays hidden until it has two. Don't add a
+  language until Jon says so. `node tools/check-langs.js xx` lists what a language lacks.
 
 ## Sister guides (four PMR park guides)
 

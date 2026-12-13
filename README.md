@@ -3,7 +3,7 @@
 **235 parks · 17 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
-Last update: 12 December 2026. First edition, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
+Last update: 13 December 2026. Every park re-checked country by country, and the code made ready for more languages (English is still the only one). First edition 12 December 2026, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
 
 ## What this tool does
 
@@ -29,30 +29,30 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 
 | Country | Parks | ✓ Verified | ◐ Partly verified | ○ Draft | Research passes |
 |---|---|---|---|---|---|
-| Switzerland | 29 | 17 | 12 | 0 | twice |
-| Germany | 26 | 13 | 13 | 0 | twice |
-| Poland | 16 | 10 | 5 | 1 | twice |
-| France | 48 | 21 | 26 | 1 | twice |
-| Austria | 24 | 15 | 9 | 0 | once |
-| Italy | 28 | 13 | 13 | 2 | once |
-| Slovenia | 4 | 3 | 1 | 0 | once |
-| Norway | 5 | 4 | 0 | 1 | once |
-| Andorra | 1 | 1 | 0 | 0 | once |
-| Finland | 7 | 4 | 2 | 1 | once |
-| Czechia | 13 | 3 | 10 | 0 | once |
-| Slovakia | 6 | 3 | 3 | 0 | once |
-| Sweden | 14 | 2 | 12 | 0 | once |
-| Spain | 5 | 1 | 4 | 0 | once |
-| United Kingdom | 3 | 2 | 1 | 0 | once |
-| Bulgaria | 4 | 0 | 4 | 0 | once |
-| Hungary | 2 | 0 | 2 | 0 | once |
-| **Total** | **235** | **112** | **117** | **6** | |
+| Switzerland | 29 | 16 | 13 | 0 | three times |
+| Germany | 26 | 12 | 14 | 0 | three times |
+| Poland | 16 | 10 | 5 | 1 | three times |
+| France | 48 | 24 | 23 | 1 | three times |
+| Austria | 24 | 16 | 8 | 0 | twice |
+| Italy | 28 | 14 | 13 | 1 | twice |
+| Slovenia | 4 | 3 | 1 | 0 | twice |
+| Norway | 5 | 4 | 0 | 1 | twice |
+| Andorra | 1 | 1 | 0 | 0 | twice |
+| Finland | 7 | 4 | 2 | 1 | twice |
+| Czechia | 13 | 6 | 7 | 0 | twice |
+| Slovakia | 6 | 4 | 2 | 0 | twice |
+| Sweden | 14 | 2 | 12 | 0 | twice |
+| Spain | 5 | 0 | 5 | 0 | twice |
+| United Kingdom | 3 | 2 | 1 | 0 | twice |
+| Bulgaria | 4 | 0 | 4 | 0 | twice |
+| Hungary | 2 | 0 | 2 | 0 | twice |
+| **Total** | **235** | **118** | **112** | **5** | |
 
-Switzerland, Germany, Poland and France were researched first and checked twice. The other thirteen countries had one pass, so their lists are more likely to miss a smaller park (see "Not yet checked" below).
+Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones.
 
 ## Data source and confidence
 
-Every park was checked on 12 December 2026 against its own website where it could be loaded, then against race reports (UCI, Cyclingnews, MTB-News, BIKE), regional tourism sites and Trailforks where the park doesn't publish a figure. Each card names its sources and lists what couldn't be confirmed.
+Every park was checked on 12 December 2026, and all but three re-checked on 13 December 2026, against its own website where it could be loaded, then against race reports (UCI, Cyclingnews, MTB-News, BIKE), regional tourism sites and Trailforks where the park doesn't publish a figure. Each card names its sources and lists what couldn't be confirmed.
 
 | Tier | Shown as | Meaning |
 |---|---|---|
@@ -60,7 +60,7 @@ Every park was checked on 12 December 2026 against its own website where it coul
 | `m` | ◐ Partly verified | Some figures come from secondary sources or conflict between the park's own pages; the card says which |
 | `l` | ○ Draft | The park exists and has a lift for bikes; figures still being researched |
 
-- **Vertical** is shown only where the park or its resort publishes one (99 of 235 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
+- **Vertical** is shown only where the park or its resort publishes one (107 of 235 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
 - **Trail distance** is shown only where a park publishes it. Many Alpine resorts publish a network length for the whole region, shared with neighbours; those are left out rather than shown as the park's own.
 - **Park pins are placed approximately.** Most pins in Austria, Italy, Norway, Finland, Czechia, Slovakia, Sweden, Spain, the United Kingdom, Bulgaria and Hungary sit on the village or resort centre, not the lift base. Switzerland, Germany, Poland and France pins were checked against official access pages, OpenStreetMap or Wikipedia where possible.
 - Fifteen parks have no official website the check could load (Bikepark Innsbruck, Kesselmann Bike Park, Kouty Bike Park, Colbricon Bike Park, FolgaRide Bike Park, Bike Park Stożek, Koninki Gravity Park, Bikepark Kálnica, Pamporovo Velo Park, the Vitosha Laleto downhill, the Lillafüred chairlift, Baqueira Beret, Cerler, Panticosa and Manzaneda). Their cards show no website button and rest on secondary sources.
@@ -83,8 +83,8 @@ Not checked: whether any French park takes the Gravity Card or Magic Pass. Singl
 | Badge | Meaning | Parks |
 |---|---|---|
 | 🚫 Closed | Not operating, temporarily or for good | 1 |
-| ⚡ New | Opened or added a major new section in 2025 or 2026 | 8 |
-| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 15 |
+| ⚡ New | Opened or added a major new section in 2025 or 2026 | 13 |
+| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 14 |
 | 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 8 |
 | 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 4 |
 | ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 16 |
@@ -100,7 +100,7 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 - **Most UK bike parks are left out on purpose.** BikePark Wales, Antur Stiniog, Revolution, Dyfi, FlyUp 417, Forest of Dean, Hopton and Bringewood, Rostrevor, Ae, Innerleithen, Okeford Hill, Dirt Farm, Hafod, Descend Hamsterley, Gawton, Woody's, Cwmcarn, BMCC, One Giant Leap and Moelfre take riders up by van, truck or tractor. That is shuttle uplift, so only the three Scottish resorts with a lift for bikes (Nevis Range, Glencoe, Cairngorm) are listed. The page says so under the map.
 - **No road-trip planner.** The Canada guide's road-trip mode is not in this edition. The Europe road network it needs is built and reproducible (`tools/build_road_network_eu.py`), so it can be added later.
 - **No prices.** Lift prices change every season; the Canada guide shows none either.
-- **English only.** Every text field keeps the `{en: …}` shape of the Canada guide, so French, German or Italian can be added later without rewriting the data.
+- **English only, for now.** The code is ready for more languages (see "Adding a language" below), but no other language has been added and the language menu stays hidden until one is.
 
 ## Set aside
 
@@ -179,7 +179,21 @@ Andorra: Grandvalira's 2026 summer plan lists an e-bike network, a new blue flow
 - **The peak chart** (`renderPeakChart`) is byte-identical in all four PMR park guides. Change it in all four or none.
 - **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in all four guides. What is Europe's own sits in the `MV` settings object just above it: the map frames (Alps and all of Europe, in degrees), the land shapes, country colours, the "~" before estimated verticals and how a park card opens. Change the shared block in all four guides or none, then run `tools/check-shared.py` (see Sister guides). `CLAUDE.md` has the same rules for Claude.
 - **Clustering:** nearby parks share a numbered bubble until zoom 9, because Alpine parks sit a few pixels apart at the whole-Europe view. Tap a bubble or a country button to separate them. A map popup links to the park's card.
+- **Languages:** see "Adding a language" below. Text the reader sees goes in `T` or in a `{en: …}` field, never straight into the HTML or the logic, and numbers and dates go through `fmtNum()` and `formatChecked()`.
 - Park text is injected without escaping. That's fine while this file is the only source; escape it if data ever comes from a form or feed.
+
+## Adding a language
+
+The page is English only, but everything that changes between languages now goes through one place, so a new language is data work, not a code change:
+
+1. Add it to `LANGS` (code, the name shown in the menu, and a locale such as `fr-FR` for number and date formats). The language menu appears as soon as `LANGS` has two entries; with English alone it stays hidden.
+2. Add a `T.xx` block. Any key it lacks is copied from English at start-up, so a half-done translation shows English in the gaps rather than breaking. Counts use `{one, other}` forms (see `searchCount`), picked by the browser's plural rules for that language.
+3. Add `xx` beside `en` in the text fields of `PARKS`, `PROVINCES` and `THEMES`, and a `NUM_WORDS.xx` list.
+4. Run `node tools/check-langs.js xx` to list what is still missing (it works before step 1 too, to size the job). Exit code 0 means complete.
+
+What already follows the language: every label and message, the page title, button names for screen readers, the "Other bike parks" row text, the licence line, the map's terrain credit and offline message, numbers (1,508 m in English, 1 508 m in French), the last-checked dates, units and the colon after a label (French puts a space before it). Search matches English and the chosen language. The choice is kept in the browser and in the link (`?lang=xx`), and the share button adds it.
+
+Two things inside the shared Mountain tab block still print numbers in English style (the spike map scale and the peak chart's level labels, both `toLocaleString('en')`). Change them in all four guides at once when a guide gets a second language. The Canada guide shows French a different way (one toggle button, French text in the data); the two can be brought together then.
 
 ## Sister guides
 
