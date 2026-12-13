@@ -6825,7 +6825,7 @@ const PARKS = [
    civil flag, without the arms. Hungary and Germany show their coats of arms in
    place of a flag (Jon's choice, 12 December 2026; Hungary's is the version in
    use since 1990, Germany's the federal eagle). Each is a
-   96 px tall WebP with a transparent background, shown taller than the flags
+   96 px tall WebP with a transparent background, shown 36 px tall, taller than the 16 px flags
    (`crest: true`). Drawn once as <symbol>s, so each card only references one. */
 const FLAGS = {
   AD: { w:25, h:17.5, svg:'<rect width="25" height="17.5" fill="#FEDD00"/><rect width="8" height="17.5" fill="#10069F"/><rect x="17" width="8" height="17.5" fill="#D50032"/><path d="M10.6,6.2h3.8v3.4q0,1.9-1.9,2.7q-1.9-0.8-1.9-2.7z" fill="#C7A12F" stroke="#7A5A12" stroke-width="0.35"/><path d="M12.5,6.2v6.1M10.6,9.1h3.8" stroke="#D50032" stroke-width="0.5"/>' },
@@ -7009,7 +7009,7 @@ function renderFlag(code) {
   const f = FLAGS[code];
   if (!f) return '';
   ensureFlagSprite();
-  const h = f.crest ? 30 : 16, w = Math.round(h * f.w / f.h * 10) / 10, name = provName(code);
+  const h = f.crest ? 36 : 16, w = Math.round(h * f.w / f.h * 10) / 10, name = provName(code);
   return `<svg class="card-flag${f.crest ? ' is-crest' : ''}" width="${w}" height="${h}" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${name}"><title>${name}</title><use href="#flag-${code}"/></svg>`;
 }
 
