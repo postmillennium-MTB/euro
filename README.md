@@ -108,9 +108,9 @@ Still listed, but checked on 13 December 2026 with too little to show that a lif
 
 - **Les Karellis** (France): the bike page still shows 2023 dates, and the 2026 summer guide mentions the Vinouve chairlift only for the Mountain Kart.
 - **Prato Nevoso** (Italy): no operator page and no sign of operation in 2025 or 2026; the tourism page lists the lifts only.
-- **Bike Park Stożek** (Poland): its own site would not load on 12 or 13 December, Trailforks was last updated in October 2025, and its last trail report is from October 2024.
+- **Bike Park Stożek** (Poland): its own site would not load on 12 or 13 December, even in a browser with access allowed, Trailforks was last updated in October 2025, and its last trail report is from October 2024.
 - **Špindlerův Mlýn** (Czechia): the resort's current pages have no bike park section, only cycle routes and bikes carried on all lifts; the downhill park rests on an undated rules PDF.
-- **Skimore Kongsberg** (Norway): no page says bikes ride the chairlift, and the bike-lift page now shows only membership prices. It may be a summer lift for hikers rather than a bike park.
+- **Skimore Kongsberg** (Norway): no page says bikes ride the chairlift. The old summer site now forwards to skimore.no, where the bike-lift page is gone, and the new page names the Formula G track as the main summer attraction, with cycling and bike rental at the top but no bike park or downhill trails (13 December 2026). It may be a summer lift for hikers rather than a bike park.
 - **Iso-Syöte** (Finland): the resort's site has no bike park page, and the newest dated source is a 2022 newspaper article.
 
 ## Set aside
