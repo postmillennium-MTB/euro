@@ -18,6 +18,11 @@ page needs at runtime.
   with an estimated vertical drop carry `vertEst` and show a "~" before the number.
 - **PMR site page:** postmillenniumrenaissance.com/euro/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `euro/`).
+- **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so links
+  carry their settings there: `#park=<slug>` opens a card, `#hungary` / `#hu` shows a country
+  (`applyHash()`), `&lang=xx` picks the language. Park slugs and country English names are
+  therefore public link targets: don't rename them without keeping the old one working.
+  Favorites are stored by slug in localStorage (`pmr-eu-parks-favorites`).
 - **Set aside / Not yet checked:** the README keeps the parks that were considered and
   left out, with the reason. Check there before adding a park.
 - **Languages:** English only for now, but built for more. Reader-facing text lives in
