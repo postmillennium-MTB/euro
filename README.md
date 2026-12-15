@@ -331,7 +331,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 When the guide needs a new icon, look in these sets first, in this order, so new icons match the line style of the ones already here (24 px grid, 2 px stroke, round ends, `currentColor`):
 
 - **Lucide** (lucide.dev, ISC License): the first choice; most of this guide's icons come from it.
-- **Tabler Icons** (tabler.io/icons, MIT License): when Lucide has nothing suitable. The Europe guide's Eiffel Tower mark is Tabler's `building-eiffel-tower`.
+- **Tabler Icons** (tabler.io/icons, MIT License): when Lucide has nothing suitable. Tabler's `building-eiffel-tower` was tried as the Europe guide's mark in December 2026 and replaced.
 - **Google Material Symbols** (fonts.google.com/icons, Apache License 2.0): when neither has it. Pick the Outlined style at a weight close to the 2 px stroke.
 
 Paste the icon into the file as inline SVG (nothing loaded from the network) and keep a one-line comment naming the set, the icon and its license.
