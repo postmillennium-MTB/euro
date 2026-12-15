@@ -973,7 +973,7 @@ body { transition: background 0.25s ease, color 0.25s ease; }
 @media (max-width: 560px) {
   .topbar { padding: 0 0.75rem; gap: 0.5rem; }
   .topbar-right { gap: 0.4rem; }
-  .topbar-brand #tb-brand { display: none; }  /* keep the Eiffel Tower mark, drop the words */
+  .topbar-brand #tb-brand { display: none; }  /* keep the castle / cable car mark, drop the words */
   .theme-dots { gap: 5px; }
 }
 
@@ -2045,7 +2045,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-left">
-    <span class="topbar-brand"><!-- Eiffel Tower mark: Tabler Icons "building-eiffel-tower", MIT License, (c) Pawel Kuna --><span class="maple" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 4c0 4.889 -2.292 12.111 -5 17"/><path d="M13 4c0 4.889 2.292 12.111 5 17"/><path d="M3 21h18"/><path d="M8 14h8"/><path d="M9 10h6"/><path d="M10 4h4"/><path d="M12 2v1.778"/><path d="M10 21s.27 -1.406 .667 -2c.333 -.5 .666 -1 1.333 -1s1 .5 1.333 1c.448 .672 .667 2 .667 2"/></svg></span> <span id="tb-brand">Europe MTB Parks</span></span>
+    <span class="topbar-brand"><!-- Brand mark: Lucide "cable-car" on odd days of the month, "castle" on even days (ISC License, Lucide Contributors); brandMarkForToday() swaps it by the reader's own date. The cable car is the default if scripts don't run. --><span class="maple" id="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 3h.01"/><path d="M14 2h.01"/><path d="m2 9 20-5"/><path d="M12 12V6.5"/><rect width="16" height="10" x="4" y="12" rx="3"/><path d="M9 12v5"/><path d="M15 12v5"/><path d="M4 17h16"/></svg></span> <span id="tb-brand">Europe MTB Parks</span></span>
   </div>
   <div class="topbar-right">
     <!-- swatch buttons are rendered from the THEMES registry by renderThemeDots() -->
@@ -9592,6 +9592,16 @@ function applyHash() {
   if (code) showCountry(code);
 }
 window.addEventListener('hashchange', applyHash);
+
+/* ══════ BRAND MARK — cable car on odd days of the month, castle on even days (Jon's choice, Dec 2026).
+   Uses the reader's own date, so it flips at their midnight. Icons: Lucide, ISC License. */
+const BRAND_MARK_CASTLE = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 5V3"/><path d="M14 5V3"/><path d="M15 21v-3a3 3 0 0 0-6 0v3"/><path d="M18 3v8"/><path d="M18 5H6"/><path d="M22 11H2"/><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9"/><path d="M6 3v8"/></svg>';
+const BRAND_MARK_CABLE_CAR = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 3h.01"/><path d="M14 2h.01"/><path d="m2 9 20-5"/><path d="M12 12V6.5"/><rect width="16" height="10" x="4" y="12" rx="3"/><path d="M9 12v5"/><path d="M15 12v5"/><path d="M4 17h16"/></svg>';
+function brandMarkForToday() {
+  const el = document.getElementById('brand-mark');
+  if (el) el.innerHTML = new Date().getDate() % 2 === 0 ? BRAND_MARK_CASTLE : BRAND_MARK_CABLE_CAR;
+}
+brandMarkForToday();
 
 /* ══════ SHARE — the phone's own share sheet where the browser has one, otherwise copy the link.
    Shares the PMR site page (text from T[lang].share); change SHARE_URL, canonical and og:url together.
