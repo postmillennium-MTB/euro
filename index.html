@@ -1114,6 +1114,9 @@ details[open] > summary .chev-up, .key-split-btn.open .chev-up { display: block;
 .map-collapse-btn .chev { width: 18px; height: 18px; display: block; }
 .map-note-more > summary { display: inline-flex; align-items: center; gap: 0.3rem; }
 .map-note-more .chev { width: 14px; height: 14px; }
+/* funicular / gondola icons in front of the Lift value (liftIcons) */
+.lift-icons { display: inline-flex; gap: 0.25rem; margin-right: 0.35rem; vertical-align: -0.2em; color: var(--gold); }
+.lift-icon { width: 1.15em; height: 1.15em; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* ═══════════════════════════════════════════════════════════ TOP BAR */
@@ -2403,6 +2406,7 @@ const T = {
     mapNote: `<strong>What counts?</strong> A park is in when a lift carries bikes up to built or signed downhill trails: a chairlift, gondola, cable car or funicular, or a drag lift.`,
     mapNoteMoreLabel: 'More on what counts',
     mapNoteMore: `Parks served by a drag lift are marked with a badge. Shuttle-only riding, pump tracks and trail centres without a bike lift are left out. This edition covers seventeen countries. Switzerland, Germany, Poland and France were researched twice; the other thirteen countries once, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
+    liftIcons: { funicular: 'Funicular', gondola: 'Gondola or cable car' },
     potd: { label: 'Bike park of the day', show: 'Show this park in the list', aria: 'Bike park of the day: {name}' },
     footerNote: `Last checked: 13 December 2026, against each park's own website (linked on every card), with race reports, regional tourism sites and mountain bike media where a park doesn't publish a figure. Each card shows how well its figures are verified and lists anything not yet confirmed. Trail counts, vertical and season dates change; check the park before you travel. Feet are converted from the published metres. Park pins are placed approximately.<br><br>
     Also see the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US</a>, <a href="https://www.postmillenniumrenaissance.com/parks-ca/" target="_blank" rel="noopener">Canada</a> and <a href="https://www.postmillenniumrenaissance.com/kiwi/" target="_blank" rel="noopener">New Zealand</a> lift-served bike park guides.`,
@@ -7449,6 +7453,19 @@ function provinceCount()        { return PROVINCE_ORDER.filter(function(p) { ret
    constants, so they are ready before the first render. */
 function chevronDown() { return '<svg class="chev chev-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>'; }
 function chevronUp() { return '<svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg>'; }
+/* Lift-type icons in front of a park's Lift value: Lucide "train-track" for a funicular,
+   Lucide "cable-car" for a gondola or cable car (ISC License; Jon's choice, Dec 2026).
+   Read from the English lift text, which every park has, so they show in every language. */
+const LIFT_FUNICULAR_RE = /funicular|funiculaire|standseilbahn/i;
+const LIFT_GONDOLA_RE = /gondola|cable ?car|cableway|aerial tram|seilbahn|télécabine|téléphérique|ovovia/i;
+function liftIcons(park) {
+  const en = (park.lift && park.lift.en) || '';
+  const tx = T[lang].liftIcons;
+  let out = '';
+  if (LIFT_FUNICULAR_RE.test(en)) out += '<svg class="lift-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="' + tx.funicular + '"><title>' + tx.funicular + '</title><path d="M2 17 17 2"/><path d="m2 14 8 8"/><path d="m5 11 8 8"/><path d="m8 8 8 8"/><path d="m11 5 8 8"/><path d="m14 2 8 8"/><path d="M7 22 22 7"/></svg>';
+  if (LIFT_GONDOLA_RE.test(en)) out += '<svg class="lift-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" role="img" aria-label="' + tx.gondola + '"><title>' + tx.gondola + '</title><path d="M10 3h.01"/><path d="M14 2h.01"/><path d="m2 9 20-5"/><path d="M12 12V6.5"/><rect width="16" height="10" x="4" y="12" rx="3"/><path d="M9 12v5"/><path d="M15 12v5"/><path d="M4 17h16"/></svg>';
+  return out ? '<span class="lift-icons">' + out + '</span>' : '';
+}
 function chevronPair() { return chevronDown() + chevronUp(); }
 
 function fill(template, values) {
@@ -7637,7 +7654,7 @@ function renderCard(park) {
     </div>
     <div class="stat">
       <div class="stat-label">${tx.lift}</div>
-      <div class="stat-val-sm">${lf}</div>
+      <div class="stat-val-sm">${liftIcons(park)}${lf}</div>
     </div>
     ${wcLine}${wdLine}
   </div>
@@ -9693,7 +9710,7 @@ function renderParkOfTheDay() {
     <div class="potd-stats">
       <div class="stat"><div class="stat-label">${tx.vert}</div><div class="stat-val-sm">${formatVertHtml(park)}</div></div>
       <div class="stat"><div class="stat-label">${tx.trails}</div><div class="stat-val-sm">${formatTrailsLabel(park.trailsLabel)}</div></div>
-      <div class="stat"><div class="stat-label">${tx.lift}</div><div class="stat-val-sm">${txt(park.lift)}</div></div>
+      <div class="stat"><div class="stat-label">${tx.lift}</div><div class="stat-val-sm">${liftIcons(park)}${txt(park.lift)}</div></div>
     </div>
     <button type="button" class="potd-show" onclick="openCard('${park.slug}')">${tx.potd.show}</button>`;
   if (det.hidden) {
