@@ -1660,6 +1660,8 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; align-items: start;
 }
 .story-row .origin-details { max-width: none; margin: 0; padding: 0; }
+.story-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.story-row .origin-details.potd-details { margin: 0; }
 .story-row .origin-inner { padding: 1.25rem 1.1rem; }
 .story-row .origin-timeline { padding: 0; }
 .story-row .tl-label { max-width: 70px; }
@@ -2184,6 +2186,9 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 <!-- END SISTER GUIDES ROW -->
 </header>
 
+<!-- STORY CALLOUT (same component as the Canada guide's origin story; text from T.en), left half; mini Mountain card, right half -->
+<div class="story-row">
+<div class="story-col">
 <!-- BIKE PARK OF THE DAY: one park a day, picked by the reader's own date (renderParkOfTheDay). Collapsed by default; the bar shimmers every 7 s while closed. -->
 <details class="origin-details potd-details" id="potd-details" hidden>
   <summary class="origin-summary" id="potd-summary">
@@ -2196,9 +2201,6 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   </summary>
   <div class="potd-body" id="potd-body"></div>
 </details>
-
-<!-- STORY CALLOUT (same component as the Canada guide's origin story; text from T.en), left half; mini Mountain card, right half -->
-<div class="story-row">
 <details class="origin-details" id="origin-details">
   <summary class="origin-summary" aria-label="The story so far">
     <div class="origin-sum-left">
@@ -2233,6 +2235,7 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   </div>
 </div>
 </details>
+</div><!-- /story-col -->
 <button type="button" class="mini-mv" id="mini-mv" onclick="miniMvOpen()">
   <span class="mini-mv-stage">
     <span class="mini-mv-layer is-on" id="mini-mv-spikes" aria-hidden="true"><svg id="mini-mv-svg-spikes" preserveAspectRatio="xMidYMid meet"></svg></span>
