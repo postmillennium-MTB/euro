@@ -326,6 +326,16 @@ To adopt either one, build it into the shared `MOUNTAIN TAB STYLES (shared)` blo
 
 Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlines and place names from Natural Earth (public domain). Terrain shading from Terrain Tiles on AWS Open Data (Mapzen/Tilezen), built from SRTM, GMTED2010, ETOPO1, EU-DEM (produced using Copernicus data and information funded by the European Union) and national elevation data including Kartverket (Norway, CC BY 4.0). Background patterns adapted from US Design Patents No. 12,657 and No. 268,339, both expired. Fonts from Google Fonts (the one outside request).
 
+## Icons
+
+When the guide needs a new icon, look in these sets first, in this order, so new icons match the line style of the ones already here (24 px grid, 2 px stroke, round ends, `currentColor`):
+
+- **Lucide** (lucide.dev, ISC License): the first choice; most of this guide's icons come from it.
+- **Tabler Icons** (tabler.io/icons, MIT License): when Lucide has nothing suitable. The Europe guide's Eiffel Tower mark is Tabler's `building-eiffel-tower`.
+- **Google Material Symbols** (fonts.google.com/icons, Apache License 2.0): when neither has it. Pick the Outlined style at a weight close to the 2 px stroke.
+
+Paste the icon into the file as inline SVG (nothing loaded from the network) and keep a one-line comment naming the set, the icon and its license.
+
 ## License
 
 PolyForm Noncommercial 1.0.0. See `LICENSE`.
