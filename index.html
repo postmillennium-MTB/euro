@@ -1106,6 +1106,14 @@ a:hover { text-decoration: underline; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
 details summary { list-style: none; }
 details summary::-webkit-details-marker { display: none; }
+/* Open / close arrows (chevronPair): the down arrow while closed, the up arrow while open. */
+.chev { width: 16px; height: 16px; display: block; }
+.chev-up { display: none; }
+details[open] > summary .chev-down, .key-split-btn.open .chev-down { display: none; }
+details[open] > summary .chev-up, .key-split-btn.open .chev-up { display: block; }
+.map-collapse-btn .chev { width: 18px; height: 18px; display: block; }
+.map-note-more > summary { display: inline-flex; align-items: center; gap: 0.3rem; }
+.map-note-more .chev { width: 14px; height: 14px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* ═══════════════════════════════════════════════════════════ TOP BAR */
@@ -1343,8 +1351,7 @@ details summary::-webkit-details-marker { display: none; }
 .key-split-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .key-split-btn.open { color: var(--text); border-color: var(--border-lit); }
 .key-split-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bk-chevron { font-size: 0.65rem; transition: transform 0.2s; flex: 0 0 auto; }
-.key-split-btn.open .bk-chevron { transform: rotate(180deg); }
+.bk-chevron { display: inline-flex; flex: 0 0 auto; }
 .mv-icon { font-size: 0.85rem; flex: 0 0 auto; }
 #mountain-view-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
 
@@ -1428,8 +1435,7 @@ details summary::-webkit-details-marker { display: none; }
 /* Alpine's pill background (--green-dim) is a mid-green, so the dark-theme
    light-green text fell to 1.4:1. Dark text on it measures 5.1:1. */
 body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
-.prov-chevron { color: var(--text-muted); font-size: 0.7rem; transition: transform 0.2s; }
-details[open] .prov-chevron { transform: rotate(180deg); }
+.prov-chevron { color: var(--text-muted); display: inline-flex; }
 
 .province-content {
   padding: 1rem; background: var(--bg); border-top: 1px solid var(--border);
@@ -1633,10 +1639,8 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   letter-spacing: 0.06em; color: var(--green); text-transform: uppercase;
 }
 .origin-sum-chevron {
-  font-size: 0.65rem; color: var(--text-dim);
-  transition: transform 0.2s; flex-shrink: 0;
+  display: inline-flex; color: var(--text-dim); flex-shrink: 0;
 }
-.origin-details[open] .origin-sum-chevron { transform: rotate(180deg); }
 .origin-details .origin-card {
   max-width: none; margin: 0; padding: 0;
 }
@@ -2137,7 +2141,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
       <svg class="potd-sum-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
       <span class="potd-sum-text"><span id="potd-sum-label">Bike park of the day</span><span class="potd-sum-name" id="potd-sum-name"></span></span>
     </div>
-    <span class="origin-sum-chevron" aria-hidden="true">▼</span>
+    <span class="origin-sum-chevron" aria-hidden="true"><svg class="chev chev-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg></span>
   </summary>
   <div class="potd-body" id="potd-body"></div>
 </details>
@@ -2149,7 +2153,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
       <span class="origin-sum-icon" aria-hidden="true">⛰</span>
       <span id="origin-sum-label">The story so far</span>
     </div>
-    <span class="origin-sum-chevron" aria-hidden="true">▼</span>
+    <span class="origin-sum-chevron" aria-hidden="true"><svg class="chev chev-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg></span>
   </summary>
   <div class="origin-card">
   <div class="origin-inner">
@@ -2201,7 +2205,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
     <button type="button" class="key-split-btn" id="badge-key-toggle"
             aria-expanded="false" aria-controls="badge-key-content" onclick="toggleBadgeKey()">
       <span class="key-split-label" id="bk-label">Badge Key</span>
-      <span class="bk-chevron" aria-hidden="true">▼</span>
+      <span class="bk-chevron" aria-hidden="true"><svg class="chev chev-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg></span>
     </button>
     <button type="button" class="key-split-btn" id="mountain-view-btn" onclick="goToMountainView()">
       <span class="key-split-label" id="mv-label">Mountain View</span>
@@ -2226,7 +2230,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
     <div class="map-right-controls">
       <!-- buttons rendered from PROVINCES (countries, zoomBtn:true) by renderZoomButtons() -->
       <div class="map-zoom-btns" id="map-zoom-btns"></div>
-      <button class="map-collapse-btn" id="map-collapse-btn" onclick="toggleMapSection()" aria-expanded="true" aria-label="Collapse map">−</button>
+      <button class="map-collapse-btn" id="map-collapse-btn" onclick="toggleMapSection()" aria-expanded="true" aria-label="Collapse map"><svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg></button>
     </div>
   </div>
   <div id="map-body">
@@ -7440,6 +7444,13 @@ function provinceCount()        { return PROVINCE_ORDER.filter(function(p) { ret
 
 /* Replaces {token} placeholders in a translation string.
    fill('{n} parks', {n: 28}) → '28 parks' */
+/* Open / close arrows: Lucide "chevron-down" (closed) and "chevron-up" (open), ISC License.
+   Each toggle carries both; CSS shows the one that matches its state. Functions, not
+   constants, so they are ready before the first render. */
+function chevronDown() { return '<svg class="chev chev-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>'; }
+function chevronUp() { return '<svg class="chev chev-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg>'; }
+function chevronPair() { return chevronDown() + chevronUp(); }
+
 function fill(template, values) {
   return String(template).replace(/\{(\w+)\}/g, function(match, key) {
     return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : match;
@@ -7759,7 +7770,7 @@ function renderParkAccordions() {
     </div>
     <div class="prov-right">
       <span class="prov-count">${parks.length}</span>
-      <span class="prov-chevron" aria-hidden="true">▼</span>
+      <span class="prov-chevron" aria-hidden="true">${chevronPair()}</span>
     </div>
   </summary>
   <div class="province-content">
@@ -7806,7 +7817,7 @@ function revealMapSection() {
   var btn  = document.getElementById('map-collapse-btn');
   if (body && body.hidden) {
     body.hidden = false;
-    if (btn) { btn.textContent = '−'; btn.setAttribute('aria-expanded', 'true'); }
+    if (btn) { btn.innerHTML = chevronUp(); btn.setAttribute('aria-expanded', 'true'); }
   }
   var section = document.querySelector('.map-section');
   if (section && section.scrollIntoView) {
@@ -7948,7 +7959,7 @@ function applyStaticText() {
   /* "What counts?": the first sentence shows; the rest opens under "More on what counts". Keeps the open state across language changes. */
   const mnWasOpen = !!document.querySelector('#map-note details[open]');
   document.getElementById('map-note').innerHTML = CABLE_CAR_ICON + fill(tx.mapNote, counts)
-    + '<details class="map-note-more"' + (mnWasOpen ? ' open' : '') + '><summary>' + tx.mapNoteMoreLabel + '</summary><p>' + fill(tx.mapNoteMore, counts) + '</p></details>';
+    + '<details class="map-note-more"' + (mnWasOpen ? ' open' : '') + '><summary>' + tx.mapNoteMoreLabel + chevronPair() + '</summary><p>' + fill(tx.mapNoteMore, counts) + '</p></details>';
   renderParkOfTheDay();
   document.getElementById('footer-note').innerHTML = tx.footerNote;
   document.getElementById('texture-credit').textContent = tx.textureCredit;
@@ -9226,7 +9237,7 @@ function toggleMapSection() {
   var expanded = btn.getAttribute('aria-expanded') === 'true';
   expanded = !expanded;
   body.hidden = !expanded;
-  btn.textContent = expanded ? '−' : '+';
+  btn.innerHTML = expanded ? chevronUp() : chevronDown();
   btn.setAttribute('aria-expanded', String(expanded));
   btn.setAttribute('aria-label', expanded ? T[lang].mapCollapse : T[lang].mapExpand);
   if (expanded && mapInstance) {
