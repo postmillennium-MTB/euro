@@ -2683,7 +2683,7 @@ const PARKS = [
   { id:8, province:'AT', slug:'3-lander-enduro-trails',
     name:{en:"3 Länder Enduro Trails (Nauders)"},
     city:{en:"Nauders, Tirol (Reschenpass; network extends into South Tyrol, IT)"},
-    coords:[46.8920, 10.5010], vertM:null, vertFt:null, vertEst:false, trailsLabel:"31",
+    coords:[46.8920, 10.5010], vertM:628, vertFt:2060, vertEst:false, trailsLabel:"31",
     season:{en:"14 May – October 2026, Schöneben gondola only until 16 August"},
     lift:{en:"6 lifts incl. Bergkastel and Mutzkopf (Nauders) plus Zirmbahn and Schöneben lifts"},
     badges:["gravitycard"],
@@ -2695,13 +2695,14 @@ const PARKS = [
     unconfirmed:{en:"Cross-border: the Schöneben/Haideralm side sits in Italy (IT agent should check). The page claims 31 trails but lists 25, and says 6 lifts in one place and 5 in another. The 2026 season start (Mutzkopf chairlift, 14 May) and the Schöneben end date come from a 2026 press release; the exact October closing day was not given. Vertical not published."},
     sources:[
       {label:"nauders.com", url:"https://www.nauders.com/en/Your-Nauders/In-Summer/Biking/Enduro-Bike"},
-      {label:"presse.tirol.at", url:"https://presse.tirol.at/app/uploads/2026/04/3-Laender-Enduro-Trails-Saisonstart-2026.pdf"}
+      {label:"presse.tirol.at", url:"https://presse.tirol.at/app/uploads/2026/04/3-Laender-Enduro-Trails-Saisonstart-2026.pdf"},
+      {label:"tyrol.com", url:"https://www.tyrol.com/activities/sport/hiking/mountain-lifts/bergkastelseilbahn"}
     ] },
 
   { id:9, province:'AT', slug:'alpen-bikepark-schneeberg',
     name:{en:"Alpen Bikepark Schneeberg"},
     city:{en:"Losenheim (Puchberg am Schneeberg), Niederösterreich (Wiener Alpen / Schneebergland)"},
-    coords:[47.7916, 15.8308], vertM:null, vertFt:null, vertEst:false, trailsLabel:"8",
+    coords:[47.7916, 15.8308], vertM:370, vertFt:1214, vertEst:true, trailsLabel:"8",
     season:{en:"15 May – 31 October 2026, daily from July to early September, Friday to Sunday otherwise"},
     lift:{en:"Schneeberg chairlift (Sesselbahn)"},
     badges:["new", "gravitycard"],
@@ -2715,7 +2716,9 @@ const PARKS = [
       {label:"alpen-bikepark.at", url:"https://alpen-bikepark.at/"},
       {label:"lower-austria.info", url:"https://www.lower-austria.info/excursions/alpen-bikepark-schneeberg"},
       {label:"noe.gv.at", url:"https://www.noe.gv.at/noe/Alpen_Bikepark_Schneeberg_eroeffnet_am_15._Mai_2026.html"},
-      {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"}
+      {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/schneeberg/ski-lifts/l86897/"},
+      {label:"alpen-bikepark.at", url:"https://alpen-bikepark.at/bikepark/bikelift/"}
     ] },
 
   { id:10, province:'AT', slug:'bike-park-zugspitze',
@@ -2779,21 +2782,23 @@ const PARKS = [
   { id:13, province:'AT', slug:'bikepark-innsbruck',
     name:{en:"Bikepark Innsbruck"},
     city:{en:"Mutters, Tirol (Innsbruck)"},
-    coords:[47.2320, 11.3830], vertM:null, vertFt:null, vertEst:false, trailsLabel:"8",
+    coords:[47.2320, 11.3830], vertM:636, vertFt:2087, vertEst:false, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Muttereralm-Bahnen (Muttereralmbahn gondola); Nockspitzbahn weekends only for one trail"},
     badges:["gravitycard"],
     note:{en:"Innsbruck's lift-served park on the Muttereralm above Mutters, reachable by the Stubaitalbahn tram; its downhill line has been used for Crankworx Innsbruck. Besides the trails it has a jump line, a rookie park, a pump track and a dual slalom."},
     url:"https://www.muttereralm.at/bikepark",
     mapUrl:null,
-    trailCount:8, trailKm:null, trailKmEst:false,
+    trailCount:8, trailKm:19, trailKmEst:true,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The park page (bikeparkinnsbruck.at redirects there) lists 8 trails, counting The Shot One I and II once, but gives no km, vertical, lift names or season dates. The Gravity Card page says almost 20 km. A weekend bike shuttle from Innsbruck ran 4 July – 13 September 2026. Lift details come from secondary pages."},
+    unconfirmed:{en:"The park page (bikeparkinnsbruck.at redirects there) lists 8 trails, counting The Shot One I and II once. Each trail page gives its length and drop: the vertical is The Chainless One (8.5 km, 1,597 m to 963 m, 636 m), and trail km is my sum of the nine gravity lines (18.97 km). The whole network spans 912 m, from 1,799 m to 887 m. No 2026 lift or season dates are published. A weekend bike shuttle from Innsbruck ran 4 July – 13 September 2026. Lift details come from secondary pages."},
     sources:[
       {label:"muttereralm.at", url:"https://www.muttereralm.at/bikepark"},
       {label:"tirol.at", url:"https://www.tirol.at/blog/b-sport/mtb-region-im-check-innsbruck"},
       {label:"gopass.travel", url:"https://gopass.travel/EN/innsbruck"},
-      {label:"gravity-card.com", url:"https://gravity-card.com/bikeparks/bikepark-innsbruck/?lang=en"}
+      {label:"gravity-card.com", url:"https://gravity-card.com/bikeparks/bikepark-innsbruck/?lang=en"},
+      {label:"muttereralm.at (trails)", url:"https://www.muttereralm.at/en/bikepark/trails"},
+      {label:"muttereralm.at (The Chainless One)", url:"https://www.muttereralm.at/en/bikepark/trails/the-chainless-one"}
     ] },
 
   { id:14, province:'AT', slug:'bikepark-lermoos-biberwier',
@@ -3365,13 +3370,13 @@ const PARKS = [
     coords:[50.7320, 15.6200], vertM:441, vertFt:1447, vertEst:true, trailsLabel:"—",
     season:{en:"—"},
     lift:{en:"Sv. Petr – Pláň six-seat chairlift (plus a separate expert trail from the Hromovka lift top station); bikes ride all resort lifts free"},
-    badges:[],
+    badges:["closed"],
     note:{en:"Krkonoše resort with a blue tourist trail, the red Freeride and Deep Forest trails and a black race line off the Pláň lift. The same slope hosts the Chinese Downhill bike-on-snow race each winter."},
     url:"https://www.skiareal.cz/fileadmin/user_upload/Bike_Park_rules.pdf",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-15',
-    unconfirmed:{en:"The vertical is an estimate: the Svatý Petr – Pláň six-seat chairlift's top minus base station heights (about 744 m to 1,185 m), which lift-world.info and skiresort.com both give as 441 m. The rules PDF is undated and does not name the bike lift. The resort's cycling page says bikes ride all lifts free but has no bike park section. 2025 and 2026 summer operation of the bike park and trail figures are not confirmed on a current official page; the town's bike park page shows only “Season 2022 – closed”."},
+    unconfirmed:{en:"The vertical is an estimate: the Svatý Petr – Pláň six-seat chairlift's top minus base station heights (about 744 m to 1,185 m), which lift-world.info and skiresort.com both give as 441 m. The rules PDF is undated and does not name the bike lift. The resort's cycling page says bikes ride all lifts free but has no bike park section. The bike park has been closed since 2022: the national tourism portal lists it as closed (uzavřeno) because of the works to link the Svatý Petr and Medvědín ski areas, which run through 2026, and the town's bike park page shows only “Season 2022 – closed”. In summer 2026 the lifts carry bikes free, but no bike park is run."},
     sources:[
       {label:"skiareal.cz", url:"https://www.skiareal.cz/fileadmin/user_upload/Bike_Park_rules.pdf"},
       {label:"skiareal.cz", url:"https://skiareal.cz/en/letni-zazitky/turistika/cyklotrasy"},
@@ -3501,7 +3506,7 @@ const PARKS = [
   { id:41, province:'FI', slug:'bike-park-laajis',
     name:{en:"Bike Park Laajis"},
     city:{en:"Jyväskylä (Laajavuori), Central Finland"},
-    coords:[62.2600, 25.7000], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[62.2600, 25.7000], vertM:100, vertFt:328, vertEst:true, trailsLabel:"—",
     season:{en:"May – October (per Visit Finland listing)"},
     lift:{en:"Ski lift on Laajavuori (not named)"},
     badges:[],
@@ -3513,7 +3518,8 @@ const PARKS = [
     unconfirmed:{en:"Trail count, km and season dates not published on the bike park page. The season months come from Visit Finland, not the park."},
     sources:[
       {label:"laajis.fi", url:"https://laajis.fi/en/bike-park/"},
-      {label:"visitfinland.com", url:"https://www.visitfinland.com/fr/produit/7cb179b5-44da-4077-a607-73133ce5be58/bike-park-laajis/"}
+      {label:"visitfinland.com", url:"https://www.visitfinland.com/fr/produit/7cb179b5-44da-4077-a607-73133ce5be58/bike-park-laajis/"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/resort/laajis/index.htm"}
     ] },
 
   { id:42, province:'FI', slug:'iso-syote-bike-park',
@@ -3541,7 +3547,7 @@ const PARKS = [
   { id:43, province:'FI', slug:'pyha-flow-dh',
     name:{en:"Pyhä Flow DH (Pyhä bike park)"},
     city:{en:"Pyhätunturi (Pelkosenniemi), Lapland"},
-    coords:[67.0200, 27.1700], vertM:null, vertFt:null, vertEst:false, trailsLabel:"1",
+    coords:[67.0200, 27.1700], vertM:278, vertFt:912, vertEst:true, trailsLabel:"1",
     season:{en:"19 June – 20 September 2026, Tuesday to Saturday to 8 August, then Wednesday to Sunday"},
     lift:{en:"PyhäExpress lift (the summer scenic lift)"},
     badges:[],
@@ -3554,13 +3560,14 @@ const PARKS = [
     sources:[
       {label:"pyha.fi", url:"https://www.pyha.fi/en/events/pyha-flow-dh-trail"},
       {label:"pyha.fi", url:"https://www.pyha.fi/en/skiresort/summer-activities-and-price-list"},
-      {label:"pyha.fi", url:"https://pyha.fi/en/node/1079"}
+      {label:"pyha.fi", url:"https://pyha.fi/en/node/1079"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/pyhae/ski-lifts/l88745/"}
     ] },
 
   { id:44, province:'FI', slug:'ruka-bike-park',
     name:{en:"Ruka Bike Park"},
     city:{en:"Ruka (Kuusamo), North Ostrobothnia"},
-    coords:[66.1700, 29.1400], vertM:null, vertFt:null, vertEst:false, trailsLabel:"10",
+    coords:[66.1700, 29.1400], vertM:135, vertFt:443, vertEst:true, trailsLabel:"10",
     season:{en:"Summer 2026, ended 20 September (start date not published)"},
     lift:{en:"Village-2-Valley gondola, Village Express chairlift, Vuosseli T-bar, Family Park magic carpet"},
     badges:[],
@@ -3572,13 +3579,14 @@ const PARKS = [
     unconfirmed:{en:"Km, vertical and season start not published. The route page lists 11 bike park trails including the Family Park."},
     sources:[
       {label:"ruka.fi", url:"https://www.ruka.fi/en/cycling/ruka-bike-park"},
-      {label:"ruka.fi", url:"https://www.ruka.fi/en/cycling/ruka-bike-park/routes"}
+      {label:"ruka.fi", url:"https://www.ruka.fi/en/cycling/ruka-bike-park/routes"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/ruka/ski-lifts/l105461/"}
     ] },
 
   { id:45, province:'FI', slug:'tahko-bike-park',
     name:{en:"Tahko Bike Park"},
     city:{en:"Tahko (Kuopio / Nilsiä), North Savo"},
-    coords:[63.2900, 28.0300], vertM:null, vertFt:null, vertEst:false, trailsLabel:"9",
+    coords:[63.2900, 28.0300], vertM:200, vertFt:656, vertEst:true, trailsLabel:"9",
     season:{en:"25 June – 31 July 2027, Friday and Saturday 11:00–18:00, plus some event weekends in August and September"},
     lift:{en:"Four-seat chairlift (the scenic lift), a button lift and a covered carpet lift"},
     badges:["lim"],
@@ -3592,7 +3600,8 @@ const PARKS = [
       {label:"tahkomountain.fi", url:"https://www.tahkomountain.fi/kesa/"},
       {label:"tahko.com", url:"https://www.tahko.com/en/companies/tahko-bike-park/"},
       {label:"tahko.com", url:"https://www.tahko.com/en/things-to-do/biking/"},
-      {label:"tahko.skiperformance.com", url:"https://tahko.skiperformance.com/en/products/bike-park-tickets/4782"}
+      {label:"tahko.skiperformance.com", url:"https://tahko.skiperformance.com/en/products/bike-park-tickets/4782"},
+      {label:"visitfinland.com", url:"https://visitfinland.com/en/product/79232a0e-1dc9-4840-a24b-f49208417b07/tahko-mountain-bike-park"}
     ] },
 
   { id:239, province:'FI', slug:'ounasvaara-bike-park',
@@ -4951,7 +4960,7 @@ const PARKS = [
   { id:116, province:'DE', slug:'bikepark-1024-ochsenkopf',
     name:{en:"Bikepark 1024 Ochsenkopf"},
     city:{en:"Warmensteinach (Fleckl) / Bischofsgrün, Bavaria (Fichtelgebirge, Upper Franconia)"},
-    coords:[50.0136, 11.8081], vertM:null, vertFt:null, vertEst:false, trailsLabel:"11",
+    coords:[50.0136, 11.8081], vertM:249, vertFt:817, vertEst:true, trailsLabel:"11",
     season:{en:"28 March – 8 November 2026 (lift summer season; Bikepark 1024 opened 28 August 2026)"},
     lift:{en:"Ochsenkopf Südbahn gondola (new 2024) with external bike racks"},
     badges:["new"],
@@ -4965,13 +4974,15 @@ const PARKS = [
       {label:"bikepark1024.de", url:"https://www.bikepark1024.de/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/ochsenkopf-auftakt-fuer-den-neuen-bikepark-1024/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
-      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"}
+      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
+      {label:"leitner.com", url:"https://www.leitner.com/en/company/references/detail/gd10-ochsenkopf-sued/"},
+      {label:"bahndampf.de", url:"https://www.bahndampf.de/erlebnisbahnen/deutschland/ochsenkopf-seilbahnen"}
     ] },
 
   { id:117, province:'DE', slug:'bikepark-arber',
     name:{en:"Bikepark Arber"},
     city:{en:"Bayerisch Eisenstein, Bavaria (Bavarian Forest)"},
-    coords:[49.1240, 13.1404], vertM:null, vertFt:null, vertEst:false, trailsLabel:"14",
+    coords:[49.1240, 13.1404], vertM:153, vertFt:502, vertEst:true, trailsLabel:"14",
     season:{en:"May – 8 November 2026, daily"},
     lift:{en:"Easyloop drag lift (lower section) + Sonnenhangbahn 6-seat chairlift with bike clips (from August 2026); 3 lifts listed"},
     badges:["new", "gravitycard"],
@@ -4988,13 +4999,14 @@ const PARKS = [
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/touren-tipps/bikepark-arber-neuer-bikepark-im-bayerischen-wald-eroffnung-im-mai-2025/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
-      {label:"gravity-card.com (bike parks list)", url:"https://www.gravity-card.com/gravity-card-bikeparks/?lang=en"}
+      {label:"gravity-card.com (bike parks list)", url:"https://www.gravity-card.com/gravity-card-bikeparks/?lang=en"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/7362/datas.htm"}
     ] },
 
   { id:118, province:'DE', slug:'bikepark-bodetal',
     name:{en:"Bikepark Bodetal"},
     city:{en:"Thale, Saxony-Anhalt (Harz)"},
-    coords:[51.7353, 11.0181], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[51.7353, 11.0181], vertM:244, vertFt:801, vertEst:true, trailsLabel:"6",
     season:{en:"March – 1 November 2026, daily (closed for the winter break until 25 December 2026)"},
     lift:{en:"Chairlift to the Rosstrappe"},
     badges:[],
@@ -5008,13 +5020,15 @@ const PARKS = [
       {label:"bikepark-bodetal.de", url:"https://www.bikepark-bodetal.de/"},
       {label:"harzinfo.de", url:"https://www.harzinfo.de/en/experiences/poi/bodetal-bike-park"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
-      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"}
+      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
+      {label:"bahndampf.de", url:"https://www.bahndampf.de/erlebnisbahnen/deutschland/sessellift-rosstrappe"},
+      {label:"wikipedia.org", url:"https://en.wikipedia.org/wiki/Rosstrappe_Chair_Lift"}
     ] },
 
   { id:119, province:'DE', slug:'bikepark-olpe',
     name:{en:"Bikepark Olpe (Fahlenscheid)"},
     city:{en:"Olpe, North Rhine-Westphalia (Sauerland)"},
-    coords:[51.0540, 7.9510], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[51.0540, 7.9510], vertM:91, vertFt:299, vertEst:true, trailsLabel:"—",
     season:{en:"Lift on weekends, weather permitting (trails open daily with a club trail permit)"},
     lift:{en:"Drag lift (Schlepplift) of the Fahlenscheid ski area"},
     badges:["surf", "lim"],
@@ -5028,7 +5042,9 @@ const PARKS = [
       {label:"bikeparkoe.com", url:"https://www.bikeparkoe.com/"},
       {label:"sauerland.com", url:"https://sauerland.com/en/neusta-pois/bikepark-fahlenscheid"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/place/olpe_fahlenscheid/index.htm"},
+      {label:"bikeparkoe.com", url:"https://bikeparkoe.com/liftistan/"}
     ] },
 
   // ─── HUNGARY ───────────────────────────────────────────────────────────
@@ -5306,7 +5322,7 @@ const PARKS = [
   { id:132, province:'IT', slug:'bike-beats-alta-badia-trails',
     name:{en:"Bike Beats – Alta Badia Trails (Movimënt)"},
     city:{en:"Corvara / San Cassiano, South Tyrol (Alta Badia)"},
-    coords:[46.5500, 11.8730], vertM:null, vertFt:null, vertEst:false, trailsLabel:"5",
+    coords:[46.5500, 11.8730], vertM:271, vertFt:889, vertEst:false, trailsLabel:"5",
     season:{en:"13 June – 4 October 2027"},
     lift:{en:"Piz Sorega gondola (San Cassiano) and Pralongià chairlift (Corvara)"},
     badges:[],
@@ -5319,7 +5335,9 @@ const PARKS = [
     sources:[
       {label:"altabadia.org", url:"https://www.altabadia.org/en/summer-holidays/activites-holidays-tips/bike-beats-trails-alta-badia.html"},
       {label:"mydolomiti.dolomitisuperski.com", url:"https://mydolomiti.dolomitisuperski.com/dam/jcr:e8a9c98e-8eba-42b5-8bab-bfa80e5e1738/DolomitiBikeGalaxy_GUIDE_100x150_FINAL.pdf"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
+      {label:"altabadia.org", url:"https://altabadia.org/en/tours/bike-beats-avna-trail.html"},
+      {label:"altabadia.org", url:"https://altabadia.org/en/tours/bike-beats-coer-trail.html"}
     ] },
 
   { id:133, province:'IT', slug:'bike-park-lavarone',
@@ -5388,7 +5406,7 @@ const PARKS = [
   { id:136, province:'IT', slug:'breuil-cervinia-bike-park',
     name:{en:"Breuil-Cervinia Bike Park"},
     city:{en:"Breuil-Cervinia, Aosta Valley (Valtournenche)"},
-    coords:[45.9340, 7.6300], vertM:null, vertFt:null, vertEst:false, trailsLabel:"100 km",
+    coords:[45.9340, 7.6300], vertM:789, vertFt:2589, vertEst:true, trailsLabel:"100 km",
     season:{en:"27 June – 6 September 2026"},
     lift:{en:"Cervino S.p.A. lifts (not named on bike page)"},
     badges:[],
@@ -5399,13 +5417,15 @@ const PARKS = [
     conf:'m', checked:'2026-12-13',
     unconfirmed:{en:"The lifts that carry bikes, the trail count and the vertical are not published. 'Over 100 km' is the operator's figure. The trail descriptions on the page date from 2022, and trail openings are confirmed day by day."},
     sources:[
-      {label:"cervinia.it", url:"https://www.cervinia.it/en/cosa-fare/bike-park"}
+      {label:"cervinia.it", url:"https://www.cervinia.it/en/cosa-fare/bike-park"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/place/breuil-cervinia/index.htm"},
+      {label:"remontees-mecaniques.net", url:"https://www.remontees-mecaniques.net/bdd/reportage-tcd6-plan-maison-leitner-933.html"}
     ] },
 
   { id:137, province:'IT', slug:'carosello-3000-mountain-park',
     name:{en:"Carosello 3000 Mountain Park"},
     city:{en:"Livigno, Lombardy (Sondrio, Valtellina)"},
-    coords:[46.5380, 10.1360], vertM:null, vertFt:null, vertEst:false, trailsLabel:"50 km",
+    coords:[46.5380, 10.1360], vertM:905, vertFt:2969, vertEst:false, trailsLabel:"50 km",
     season:{en:"20 June – 13 September 2026"},
     lift:{en:"Carosello 3000 gondola (Carosello I & II) to 3,000 m; tourism board also lists Livigno Centro–Costaccia gondola and Valandrea–Vetta chairlift for the Carosello/Sitas area"},
     badges:[],
@@ -5417,7 +5437,9 @@ const PARKS = [
     unconfirmed:{en:"Trail count not published. The operator says 50 km, while the Livigno Bike Zone page says more than 70 km for Carosello and Sitas combined."},
     sources:[
       {label:"skipasslivigno.com", url:"https://www.skipasslivigno.com/en/summer-feelings/mountain-park-carosello-3000/"},
-      {label:"1816bikezone.livigno.eu", url:"https://1816bikezone.livigno.eu/en/gravity"}
+      {label:"1816bikezone.livigno.eu", url:"https://1816bikezone.livigno.eu/en/gravity"},
+      {label:"carosello3000.com", url:"https://carosello3000.com/en/winter/stories/numeri-nuova-cabinovia"},
+      {label:"carosello3000.com", url:"https://www.carosello3000.com/en/summer/mountain-top/gondola"}
     ] },
 
   { id:138, province:'IT', slug:'colbricon-bike-park',
@@ -5428,7 +5450,7 @@ const PARKS = [
     lift:{en:"Colbricon Express gondola"},
     badges:[],
     note:{en:"Small beginner-focused park opened in 2022, with the flow trails Inventum and Paludis and a Jump Line for experienced riders. It shares the San Martino Gravity Pass with the San Martino Bike Arena."},
-    url:"https://www.sanmartino.com/EN/colbricon-bike-park/",
+    url:"https://www.sanmartinorolle.it/colbricon-bike-park/",
     mapUrl:null,
     trailCount:3, trailKm:5.8, trailKmEst:true,
     conf:'m', checked:'2026-12-15',
@@ -5445,7 +5467,7 @@ const PARKS = [
   { id:139, province:'IT', slug:'courmayeur-mont-blanc-bike-area',
     name:{en:"Courmayeur Mont Blanc Bike Area"},
     city:{en:"Courmayeur, Aosta Valley (Mont Blanc)"},
-    coords:[45.7940, 6.9720], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[45.7940, 6.9720], vertM:400, vertFt:1312, vertEst:false, trailsLabel:"6",
     season:{en:"27 June – 30 August 2026"},
     lift:{en:"Dolonne gondola, Val Veny cable car, Zerotta chairlift"},
     badges:[],
@@ -5454,7 +5476,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:6, trailKm:9.5, trailKmEst:true,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The page does not say which of the three lifts carry bikes. Trail km is my sum of the six gravity trails (the e-bike tours add about 21 km). Vertical not published."},
+    unconfirmed:{en:"The page does not say which of the three lifts carry bikes. Trail km is my sum of the six gravity trails (the e-bike tours add about 21 km). The vertical is the Mont Blanc trail’s 400 m, which the page labels elevation gain (dislivello) rather than drop."},
     sources:[
       {label:"courmayeur-montblanc.com", url:"https://www.courmayeur-montblanc.com/en/summer-activities/bike-area/"}
     ] },
@@ -5504,7 +5526,7 @@ const PARKS = [
   { id:142, province:'IT', slug:'madebike-park',
     name:{en:"Madebike Park"},
     city:{en:"Madesimo, Lombardy (Sondrio, Valchiavenna)"},
-    coords:[46.4370, 9.3580], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[46.4370, 9.3580], vertM:340, vertFt:1115, vertEst:false, trailsLabel:"—",
     season:{en:"4 July – 6 September 2026, weekends in late June"},
     lift:{en:"Larici cable car (Madesimo – Alpe Groppera)"},
     badges:[],
@@ -5517,13 +5539,14 @@ const PARKS = [
     sources:[
       {label:"madesimo.eu", url:"https://www.madesimo.eu/en/experiences/madebike-park"},
       {label:"skiareavalchiavenna.it", url:"https://www.skiareavalchiavenna.it/wp-content/uploads/2026/06/Calendario_prezzi_Estate2026_EN.pdf"},
-      {label:"tuttobiciweb.it", url:"https://www.tuttobiciweb.it/article/2026/04/14/1776097035/cycling-downhill-mountain-bike-lombardy-world-cup-e-bike?lang=en"}
+      {label:"tuttobiciweb.it", url:"https://www.tuttobiciweb.it/article/2026/04/14/1776097035/cycling-downhill-mountain-bike-lombardy-world-cup-e-bike?lang=en"},
+      {label:"madesimo.eu", url:"https://www.madesimo.eu/app/uploads/2024/06/cartina_Madebike-2024.pdf"}
     ] },
 
   { id:143, province:'IT', slug:'mottolino-bike-park',
     name:{en:"Mottolino Bike Park"},
     city:{en:"Livigno, Lombardy (Sondrio, Valtellina)"},
-    coords:[46.5380, 10.1360], vertM:null, vertFt:null, vertEst:false, trailsLabel:"14",
+    coords:[46.5380, 10.1360], vertM:566, vertFt:1857, vertEst:true, trailsLabel:"14",
     season:{en:"13 June – 27 September 2026"},
     lift:{en:"Mottolino gondola (cable car) from Livigno"},
     badges:["gravitycard"],
@@ -5539,7 +5562,9 @@ const PARKS = [
       {label:"tuttobiciweb.it", url:"https://www.tuttobiciweb.it/article/2026/06/06/1780685770/mountain-bike-bike-park-mottolino-cycling-outdoor-activities?lang=en"},
       {label:"1816bikezone.livigno.eu", url:"https://1816bikezone.livigno.eu/en/gravity"},
       {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/mottolino-bikepark/?lang=en"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/24815/datas.htm"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/4416/datas.htm"}
     ] },
 
   { id:144, province:'IT', slug:'paganella-bike-park',
@@ -5647,9 +5672,9 @@ const PARKS = [
   { id:149, province:'NO', slug:'hemsedal-bike-park',
     name:{en:"Hemsedal Bike Park"},
     city:{en:"Hemsedal, Buskerud (Hallingdal)"},
-    coords:[60.8540, 8.5450], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[60.8540, 8.5450], vertM:501, vertFt:1644, vertEst:true, trailsLabel:"4",
     season:{en:"Daily from 27 June 2026 (closing date not published)"},
-    lift:{en:"Hollvin Express chairlift (SkiStar, 2026); the destination site names the Lodge Express"},
+    lift:{en:"Lodge Express six-seat chairlift (SkiStar's summer lift page); SkiStar's bike park page names the Hollvin Express"},
     badges:[],
     note:{en:"SkiStar's Hemsedal summer park is built around long flow trails such as the 10.5 km Silverstone and the 7 km Sentrumsstien, plus a smaller jump and flow area at Tottelia. Riders need a HemsedalPasset."},
     url:"https://www.skistar.com/en/ski-destinations/hemsedal/summer-in-hemsedal/activities/biking/hemsedal-bike-park/",
@@ -5661,7 +5686,9 @@ const PARKS = [
       {label:"skistar.com", url:"https://www.skistar.com/en/ski-destinations/hemsedal/summer-in-hemsedal/activities/biking/hemsedal-bike-park/"},
       {label:"skistar.com", url:"https://skistar.com/en/ski-destinations/hemsedal/summer-in-hemsedal/activities/biking/lift-accessed-cycling"},
       {label:"skistar.com (summer opening 2026)", url:"https://www.skistar.com/en/Summer/summer-opening/"},
-      {label:"hemsedal.com", url:"https://hemsedal.com/en/skistar-hemsedal/sommerheis"}
+      {label:"hemsedal.com", url:"https://hemsedal.com/en/skistar-hemsedal/sommerheis"},
+      {label:"skistar.com", url:"https://www.skistar.com/en/ski-destinations/hemsedal/summer-in-hemsedal/lifts-weather/"},
+      {label:"skistar.com", url:"https://www.skistar.com/en/ski-destinations/hemsedal/summer-in-hemsedal/opening-times/"}
     ] },
 
   { id:150, province:'NO', slug:'skigeilo-lift-based-cycling',
@@ -5686,7 +5713,7 @@ const PARKS = [
   { id:152, province:'NO', slug:'trysil-bike-arena',
     name:{en:"Trysil Bike Arena"},
     city:{en:"Trysil, Innlandet"},
-    coords:[61.3100, 12.2200], vertM:null, vertFt:null, vertEst:false, trailsLabel:"20+ km",
+    coords:[61.3100, 12.2200], vertM:385, vertFt:1263, vertEst:true, trailsLabel:"20+ km",
     season:{en:"5 June – 11 October 2026, daily 20 June – 16 August and 26 September – 4 October, otherwise mostly weekends"},
     lift:{en:"Fjellekspressen chairlift"},
     badges:[],
@@ -5698,7 +5725,8 @@ const PARKS = [
     unconfirmed:{en:"Trail count and vertical not published. Season dates come from trysil.com (the destination site), not SkiStar."},
     sources:[
       {label:"skistar.com", url:"https://skistar.com/en/ski-destinations/trysil/summer-in-trysil/Cycling/trysil-bike-arena"},
-      {label:"trysil.com", url:"https://www.trysil.com/en/trail-biking/Summer-Open-lift/"}
+      {label:"trysil.com", url:"https://www.trysil.com/en/trail-biking/Summer-Open-lift/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/trysil/ski-lifts/l88220/"}
     ] },
 
   { id:236, province:'NO', slug:'skimore-drammen-bikepark',
@@ -5876,7 +5904,7 @@ const PARKS = [
   { id:158, province:'PL', slug:'bike-park-stozek',
     name:{en:"Bike Park Stożek"},
     city:{en:"Wisła, Silesian Voivodeship (śląskie), Beskid Śląski"},
-    coords:[49.6038, 18.8345], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[49.6038, 18.8345], vertM:240, vertFt:787, vertEst:true, trailsLabel:"6",
     season:{en:"10 March – 20 November (per Trailforks)"},
     lift:{en:"Chairlift (per Trailforks)"},
     badges:[],
@@ -5889,13 +5917,15 @@ const PARKS = [
     sources:[
       {label:"trailforks.com", url:"https://www.trailforks.com/region/bike-park-sto-ek"},
       {label:"vislowresort.wa.profitroom.com", url:"https://vislowresort.wa.profitroom.com/en/attractions/downhill-in-the-beskids"},
-      {label:"mountain-forecast.com", url:"https://www.mountain-forecast.com/bike-parks/Bike-Park-Stozek"}
+      {label:"mountain-forecast.com", url:"https://www.mountain-forecast.com/bike-parks/Bike-Park-Stozek"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/stozek-wisla/ski-lifts/l102215/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/stozek-wisla/test-result/lifts-cable-cars/"}
     ] },
 
   { id:159, province:'PL', slug:'bike-park-sotwiny-arena',
     name:{en:"Bike Park Słotwiny Arena"},
     city:{en:"Krynica-Zdrój, Lesser Poland Voivodeship (małopolskie), Beskid Sądecki"},
-    coords:[49.4329, 20.9357], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[49.4329, 20.9357], vertM:161, vertFt:528, vertEst:true, trailsLabel:"4",
     season:{en:"Spring – autumn"},
     lift:{en:"Chairlift with bike hooks (6-seat per Trailforks)"},
     badges:[],
@@ -5910,13 +5940,15 @@ const PARKS = [
       {label:"slotwinyarena.pl", url:"https://slotwinyarena.pl/opis-tras-rowerowych/"},
       {label:"slotwinyarena.pl", url:"https://slotwinyarena.pl/cennik/cennik-karnetow-rowerowych-2026/"},
       {label:"narowery.visitmalopolska.pl", url:"https://narowery.visitmalopolska.pl/en_GB/bike-park-slotwiny-arena"},
-      {label:"trailforks.com", url:"https://www.trailforks.com/region/s-otwiny-arena-45231"}
+      {label:"trailforks.com", url:"https://www.trailforks.com/region/s-otwiny-arena-45231"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/slotwiny-arena/ski-lifts/l100537/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/slotwiny-arena/"}
     ] },
 
   { id:160, province:'PL', slug:'czarna-gora-bike-park',
     name:{en:"Czarna Góra Bike Park (NS Bikes)"},
     city:{en:"Sienna (Stronie Śląskie), Lower Silesian Voivodeship (dolnośląskie), Masyw Śnieżnika"},
-    coords:[50.2583, 16.8244], vertM:null, vertFt:null, vertEst:false, trailsLabel:"19",
+    coords:[50.2583, 16.8244], vertM:380, vertFt:1247, vertEst:false, trailsLabel:"19",
     season:{en:"7 May – 30 October (per Trailforks)"},
     lift:{en:"2 chairlifts: Luxtorpeda and Efka (both carry bikes)"},
     badges:[],
@@ -5930,7 +5962,9 @@ const PARKS = [
       {label:"czarnagora.pl", url:"https://czarnagora.pl/lato"},
       {label:"bikeparks.nsbikes.com", url:"https://bikeparks.nsbikes.com/bike-park-czarna-gora-ns-bike"},
       {label:"trailforks.com", url:"https://www.trailforks.com/region/czarna-gora-bike-park/"},
-      {label:"rowertour.com", url:"https://www.rowertour.com/blog/najlepsze-bike-parki-w-polsce-ktore-trzeba-odwiedzic"}
+      {label:"rowertour.com", url:"https://www.rowertour.com/blog/najlepsze-bike-parki-w-polsce-ktore-trzeba-odwiedzic"},
+      {label:"czarnaperla.czarnagora.pl", url:"https://www.czarnaperla.czarnagora.pl/bike-park"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/czarna-gora-sienna/ski-lifts/l102619/"}
     ] },
 
   { id:161, province:'PL', slug:'family-bike-park-zieleniec',
@@ -5955,7 +5989,7 @@ const PARKS = [
   { id:162, province:'PL', slug:'gravity-park-kotelnica-biaczanska',
     name:{en:"Gravity Park Kotelnica Białczańska"},
     city:{en:"Białka Tatrzańska, Lesser Poland Voivodeship (małopolskie), Podhale / Spisz"},
-    coords:[49.3947, 20.1050], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[49.3947, 20.1050], vertM:203, vertFt:666, vertEst:true, trailsLabel:"6",
     season:{en:"From 4 June 2026, weekends only from September (end date not published)"},
     lift:{en:"The Summer Lift chairlift at Kotelnica (carries bikes, not e-bikes)"},
     badges:["new"],
@@ -5973,13 +6007,15 @@ const PARKS = [
       {label:"bialkatatrzanska.pl", url:"https://bialkatatrzanska.pl/en/news/joy-ride-festival-2026-coming-this-august/"},
       {label:"bialkatatrzanska.pl", url:"https://bialkatatrzanska.pl/en/news/poland-s-first-dual-slalom-track-is-coming-to-kotelnica/"},
       {label:"bialkatatrzanska.pl", url:"https://bialkatatrzanska.pl/en/news/green-means-go-a-new-trail-is-coming-to-gravity-park-in-summer-2027/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Bia%C5%82ka_Tatrza%C5%84ska"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Bia%C5%82ka_Tatrza%C5%84ska"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/bialka-tatrzanska-kotelnica-kaniowka-bania/ski-lifts/l97296/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/nl/lifts/10003/datas.htm"}
     ] },
 
   { id:163, province:'PL', slug:'joy-ride-bike-park-kluszkowce',
     name:{en:"Joy Ride Bike Park Kluszkowce (Czorsztyn-Ski)"},
     city:{en:"Kluszkowce, Lesser Poland Voivodeship (małopolskie), Pieniny / Lake Czorsztyn (Wdżar)"},
-    coords:[49.4598, 20.3156], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[49.4598, 20.3156], vertM:150, vertFt:492, vertEst:true, trailsLabel:"4",
     season:{en:"May long weekend – end of summer, weekends and daily in the summer holidays"},
     lift:{en:"Chairlift on Wdżar (bike ride tickets and day passes sold)"},
     badges:[],
@@ -5994,7 +6030,9 @@ const PARKS = [
       {label:"czorsztyn-ski.com.pl", url:"https://www.czorsztyn-ski.com.pl"},
       {label:"bialkatatrzanska.pl", url:"https://bialkatatrzanska.pl/en/news/joy-ride-festival-2026-coming-this-august/"},
       {label:"narowery.visitmalopolska.pl", url:"https://narowery.visitmalopolska.pl/en/bike-park-kluszkowce"},
-      {label:"trailforks.com", url:"https://www.trailforks.com/region/joy-ride-bike-park-kluszkowce"}
+      {label:"trailforks.com", url:"https://www.trailforks.com/region/joy-ride-bike-park-kluszkowce"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/czorsztyn-kluszkowce/ski-lifts/l123955/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/czorsztyn-kluszkowce/ski-lifts/l100242/"}
     ] },
 
   { id:164, province:'PL', slug:'koninki-gravity-park',
@@ -6020,7 +6058,7 @@ const PARKS = [
   { id:165, province:'PL', slug:'pkl-bike-park-gora-zar',
     name:{en:"PKL Bike Park Góra Żar"},
     city:{en:"Międzybrodzie Żywieckie (Czernichów), Silesian Voivodeship (śląskie), Beskid Mały"},
-    coords:[49.7870, 19.2251], vertM:null, vertFt:null, vertEst:false, trailsLabel:"5",
+    coords:[49.7870, 19.2251], vertM:311, vertFt:1020, vertEst:true, trailsLabel:"5",
     season:{en:"From 4 April 2026 (end date not published)"},
     lift:{en:"Funicular (kolej linowo-terenowa) to the summit; bikes carried"},
     badges:[],
@@ -6035,13 +6073,14 @@ const PARKS = [
       {label:"pkl.pl", url:"https://www.pkl.pl/post/gora-zar/atrakcje/trasy-downhillowe-gora-zar.html?setlang=2"},
       {label:"media.pkl.pl", url:"https://media.pkl.pl/451970-sezon-rowerowy-na-gorze-zar-rusza-pelna-para-sprawdzcie-kalendarz-pelen-rowerowych-wydarzen"},
       {label:"media.pkl.pl", url:"https://media.pkl.pl/418512-adrenalina-na-dwoch-kolkach-sprawdz-ulubione-trasy-downhillowe-i-ruszaj-na-zjazd"},
-      {label:"slaskie.travel", url:"https://slaskie.travel/actively/3775/gora-zar"}
+      {label:"slaskie.travel", url:"https://slaskie.travel/actively/3775/gora-zar"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/gora-zar-miedzybrodzie-zywieckie/ski-lifts/l99590/"}
     ] },
 
   { id:166, province:'PL', slug:'pkl-bike-park-palenica',
     name:{en:"PKL Bike Park Palenica"},
     city:{en:"Szczawnica, Lesser Poland Voivodeship (małopolskie), Pieniny"},
-    coords:[49.4228, 20.4828], vertM:null, vertFt:null, vertEst:false, trailsLabel:"2",
+    coords:[49.4228, 20.4828], vertM:263, vertFt:863, vertEst:true, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Palenica chairlift (bikes carried, per PKL)"},
     badges:[],
@@ -6054,13 +6093,14 @@ const PARKS = [
     sources:[
       {label:"pkl.pl", url:"https://www.pkl.pl/palenica/bike-trails.html?setlang=2"},
       {label:"media.pkl.pl", url:"https://media.pkl.pl/418512-adrenalina-na-dwoch-kolkach-sprawdz-ulubione-trasy-downhillowe-i-ruszaj-na-zjazd"},
-      {label:"pl.wikipedia.org", url:"https://pl.wikipedia.org/wiki/Szczawnica"}
+      {label:"pl.wikipedia.org", url:"https://pl.wikipedia.org/wiki/Szczawnica"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/9408/datas.htm"}
     ] },
 
   { id:167, province:'PL', slug:'szczyrk-bike-park-by-trek',
     name:{en:"Szczyrk Bike Park by TREK"},
     city:{en:"Szczyrk, Silesian Voivodeship (śląskie), Beskid Śląski"},
-    coords:[49.6965, 18.9965], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[49.6965, 18.9965], vertM:410, vertFt:1345, vertEst:false, trailsLabel:"6",
     season:{en:"From 1 May 2026, closed by 12 November"},
     lift:{en:"10-person gondola (A1) to Hala Skrzyczeńska (1,000 m) and 6-seat chairlift (B5) to Zbójnicka Kopa (1,205 m), both carrying bikes"},
     badges:["wc", "gravitycard"],
@@ -6078,13 +6118,15 @@ const PARKS = [
       {label:"szczyrkowski.pl", url:"https://www.szczyrkowski.pl/en/attractions/cableway-in-summer"},
       {label:"uci.org", url:"https://www.uci.org/pressrelease/the-uci-and-warner-bros-discovery-unveil-the-calendar-for-the-2026-whoop-uci/6FU08VZbYOFKIftHZjLPO7"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
-      {label:"slaskie.travel", url:"https://slaskie.travel/poi/1012125/szczyrk-mountain-resort"}
+      {label:"slaskie.travel", url:"https://slaskie.travel/poi/1012125/szczyrk-mountain-resort"},
+      {label:"leitner.com", url:"https://www.leitner.com/en/company/references/detail/gd10-parkovisko-hala-skryczenska/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/szczyrk-mountain-resort/ski-lifts/l102357/"}
     ] },
 
   { id:168, province:'PL', slug:'wisa-soszow-ski-bike-arena',
     name:{en:"Wisła Soszów Ski & Bike Arena"},
     city:{en:"Wisła, Silesian Voivodeship (śląskie), Beskid Śląski"},
-    coords:[49.6423, 18.8164], vertM:null, vertFt:null, vertEst:false, trailsLabel:"7",
+    coords:[49.6423, 18.8164], vertM:183, vertFt:600, vertEst:true, trailsLabel:"7",
     season:{en:"Summer 2026 (dates not published)"},
     lift:{en:"4-seat chairlift H0 (815 m); Trailforks notes bikes up to 18 kg, no e-bikes"},
     badges:[],
@@ -6097,7 +6139,9 @@ const PARKS = [
     sources:[
       {label:"wislaskiarena.pl", url:"https://wislaskiarena.pl/"},
       {label:"wislaskiarena.pl", url:"https://wislaskiarena.pl/wisla-soszow-ski-bike-arena/"},
-      {label:"trailforks.com", url:"https://www.trailforks.com/region/bike-park-wis-asoszow-59132/"}
+      {label:"trailforks.com", url:"https://www.trailforks.com/region/bike-park-wis-asoszow-59132/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/soszow-jawornik-wisla/ski-lifts/l101455/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/soszow-jawornik-wisla/ski-lifts/"}
     ] },
 
   // ─── SLOVAKIA ──────────────────────────────────────────────────────────
@@ -6124,7 +6168,7 @@ const PARKS = [
   { id:170, province:'SK', slug:'bike-park-jasna',
     name:{en:"Bike Park Jasná"},
     city:{en:"Demänovská Dolina (Jasná, Chopok north), Žilina Region (Žilinský kraj), Low Tatras"},
-    coords:[48.9717, 19.5847], vertM:null, vertFt:null, vertEst:false, trailsLabel:"2",
+    coords:[48.9717, 19.5847], vertM:225, vertFt:738, vertEst:false, trailsLabel:"2",
     season:{en:"From 18 July 2026 (closing date not published); next season summer 2027"},
     lift:{en:"A6 Biela Púť – Priehyba cable car (main bike lift); A1, A2, A4, A5 also carry bikes for certain ticket holders"},
     badges:["new"],
@@ -6137,7 +6181,9 @@ const PARKS = [
     sources:[
       {label:"jasna.sk", url:"https://www.jasna.sk/en/activities/summer-activities/bike-park"},
       {label:"jasna.sk", url:"https://www.jasna.sk/en/activities/events/bike-slide-jasna-park-opening"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Jasn%C3%A1"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Jasn%C3%A1"},
+      {label:"jasna.sk", url:"https://jasna.sk/fileadmin/resort_upload/jasna/trate_a_zariadenia_a4_2025_en.pdf"},
+      {label:"jasna.sk", url:"https://jasna.sk/en/hory/winter-preperation/a-new-cable-car-between-biela-put-and-priehyba"}
     ] },
 
   { id:171, province:'SK', slug:'bike-park-kubinska-hola',
@@ -6183,7 +6229,7 @@ const PARKS = [
   { id:173, province:'SK', slug:'bikepark-vratna-paseky',
     name:{en:"Bikepark Vrátna Paseky"},
     city:{en:"Terchová (Vrátna dolina), Žilina Region (Žilinský kraj), Malá Fatra"},
-    coords:[49.2200, 19.0450], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[49.2200, 19.0450], vertM:382, vertFt:1253, vertEst:true, trailsLabel:"—",
     season:{en:"Summer, daily 11:00–18:00"},
     lift:{en:"Paseky chairlift (Leitner, adapted for carrying bikes)"},
     badges:[],
@@ -6195,13 +6241,15 @@ const PARKS = [
     unconfirmed:{en:"Trail count, lengths, vertical and 2026 season dates not published. The official pages describe a green flow trail, a red enduro trail and a skill zone; entry needs a 4-hour or season summer chairlift ticket."},
     sources:[
       {label:"vratna.sk", url:"https://vratna.sk/bikepark-vratna-paseky/"},
-      {label:"vratna.sk", url:"https://vratna.sk/en/activity/bike-park-green-trail/"}
+      {label:"vratna.sk", url:"https://vratna.sk/en/activity/bike-park-green-trail/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/vratna/ski-lifts/l91183/"},
+      {label:"remontees-mecaniques.net", url:"https://remontees-mecaniques.net/bdd/reportage-tsf4-paseky-doppelmayr-2576.html"}
     ] },
 
   { id:174, province:'SK', slug:'malino-brdo-bike-park',
     name:{en:"Malinô Brdo Bike Park"},
     city:{en:"Ružomberok, Žilina Region (Žilinský kraj), Veľká Fatra"},
-    coords:[49.0698, 19.2725], vertM:null, vertFt:null, vertEst:false, trailsLabel:"10",
+    coords:[49.0698, 19.2725], vertM:423, vertFt:1388, vertEst:false, trailsLabel:"10",
     season:{en:"May – October, daily in July and August"},
     lift:{en:"8-seat gondola (bikes carried); chairlift to the upper trails"},
     badges:[],
@@ -6304,7 +6352,7 @@ const PARKS = [
   { id:178, province:'SI', slug:'bike-park-kope',
     name:{en:"Bike Park Kope"},
     city:{en:"Kope (near Slovenj Gradec / Mislinja), Carinthia (Koroška), Pohorje"},
-    coords:[46.5029, 15.2111], vertM:null, vertFt:null, vertEst:false, trailsLabel:"16",
+    coords:[46.5029, 15.2111], vertM:210, vertFt:689, vertEst:true, trailsLabel:"16",
     season:{en:"May – autumn, closed for winter until May 2027"},
     lift:{en:"Three lifts: chairlifts including Kopnik (slovenia-outdoor names the Pungart chairlift) and an EasyLoop tow lift on Velika Kopa"},
     badges:[],
@@ -6316,7 +6364,8 @@ const PARKS = [
     unconfirmed:{en:"The official page does not say which lifts carry bikes. Exact 2026 season dates and vertical are not published."},
     sources:[
       {label:"kope.si", url:"https://www.kope.si/en/aktivnosti-na-kopah/bike-park/"},
-      {label:"slovenia-outdoor.com", url:"https://slovenia-outdoor.com/en/experiences/cycling/bike-parks/"}
+      {label:"slovenia-outdoor.com", url:"https://slovenia-outdoor.com/en/experiences/cycling/bike-parks/"},
+      {label:"leitner.com", url:"https://leitner.com/en/company/references/detail/cf4-kopnik"}
     ] },
 
   { id:240, province:'SI', slug:'bike-park-rogla',
@@ -6374,7 +6423,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:13, trailKm:31, trailKmEst:false,
     conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The 678 m is the Guineu trail's drop, not a full lift vertical. The count of 13 circuits is from La Molina's 2025 season page; the 2026 page says 8 downhill trails in its heading but lists 7, plus a cross-country circuit, a kids' circuit and a freestyle area. The 2026 page doesn't say which lifts carry bikes."},
+    unconfirmed:{en:"The 678 m is the Guineu trail's drop, not a full lift vertical. The count of 13 circuits is from La Molina's 2025 season page; the 2026 page says 8 downhill trails in its heading but lists 7, plus a cross-country circuit, a kids' circuit and a freestyle area; those 7 descents add up to about 18.2 km (my sum). The 2026 page doesn't say which lifts carry bikes."},
     sources:[
       {label:"pirineu365.cat (2026)", url:"https://www.pirineu365.cat/en/summer/lamolina/experiences/bike-park/"},
       {label:"lamolina.cat (2025 season)", url:"https://www.lamolina.cat/en/summer/news/news/la-molina-summer-season-bike-park"},
@@ -6386,7 +6435,7 @@ const PARKS = [
   { id:229, province:'ES', slug:'baqueira-beret',
     name:{en:"Baqueira Beret"},
     city:{en:"Baqueira, Val d'Aran (Lleida)"},
-    coords:[42.6997, 0.9333], vertM:null, vertFt:null, vertEst:false, trailsLabel:"11",
+    coords:[42.6997, 0.9333], vertM:405, vertFt:1329, vertEst:false, trailsLabel:"11",
     season:{en:"1 July – 6 September 2026, daily 10:00 to 18:00, Clòt der Os chairlift to 30 August"},
     lift:{en:"Bosque and Clòt der Os chairlifts"},
     badges:[],
@@ -6399,7 +6448,9 @@ const PARKS = [
     sources:[
       {label:"nevasport.com (June 2026)", url:"https://www.nevasport.com/noticias/art/70917/que-se-puede-hacer-en-baqueira-durante-los-meses-de-verano/"},
       {label:"nevasport.com (September 2026)", url:"https://www.nevasport.com/noticias/art/71267/baqueira-cierra-un-verano-con-crecimiento-consolidando-su-modelo-estival/"},
-      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"}
+      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"},
+      {label:"nevasport.com", url:"https://www.nevasport.com/noticias/art/68981/Baqueira-abre-el-verano-con-mas-actividades-y-nuevo-mapa-de-rutas/"},
+      {label:"remontees-mecaniques.net", url:"https://www.remontees-mecaniques.net/bdd/reportage-2069.html"}
     ] },
 
   { id:230, province:'ES', slug:'cerler-bike-park',
@@ -6443,7 +6494,7 @@ const PARKS = [
   { id:232, province:'ES', slug:'manzaneda-bike-park',
     name:{en:"Manzaneda Bike Park"},
     city:{en:"Manzaneda, Ourense (Galicia)"},
-    coords:[42.2620, -7.3060], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[42.2620, -7.3060], vertM:250, vertFt:820, vertEst:true, trailsLabel:"4",
     season:{en:"Summer to 12 October 2026"},
     lift:{en:"Chairlifts with bike racks"},
     badges:["new"],
@@ -6456,7 +6507,9 @@ const PARKS = [
     sources:[
       {label:"xunta.gal (June 2026)", url:"https://www.xunta.gal/es/notas-de-prensa/-/nova/026041/estacion-manzaneda-ultima-programacion-para-temporada-verano-con-una-amplia-agenda"},
       {label:"hosteltur.com (June 2026)", url:"https://www.hosteltur.com/176570_manzaneda-acelera-su-transformacion-hacia-un-destino-turistico-activo-los-365-dias.html"},
-      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"}
+      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/manzaneda/ski-lifts/l94674/"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/manzaneda/"}
     ] },
 
   // ─── SWEDEN ────────────────────────────────────────────────────────────
@@ -6671,7 +6724,7 @@ const PARKS = [
   { id:219, province:'SE', slug:'ale-bike-park',
     name:{en:"Ale Bike Park (Alebacken)"},
     city:{en:"Ale, near Gothenburg"},
-    coords:[57.9300, 12.0800], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[57.9300, 12.0800], vertM:55, vertFt:180, vertEst:true, trailsLabel:"—",
     season:{en:"Spring to autumn (dates not given)"},
     lift:{en:"Drag lifts"},
     badges:["comm", "surf"],
@@ -6682,7 +6735,8 @@ const PARKS = [
     conf:'m', checked:'2026-12-13',
     unconfirmed:{en:"Vertical, trail count, opening days and which lift runs for bikes not published."},
     sources:[
-      {label:"alebacken.nu", url:"https://alebacken.nu"}
+      {label:"alebacken.nu", url:"https://alebacken.nu"},
+      {label:"vastsverige.com", url:"https://www.vastsverige.com/gotaalv/produkter/alebacken/"}
     ] },
 
   { id:220, province:'SE', slug:'isaberg-lift-biking',
@@ -7017,7 +7071,7 @@ const PARKS = [
   { id:193, province:'CH', slug:'aletsch-arena-aletsch-enduro-and-wurzenbord-flowtrail',
     name:{en:"Aletsch Arena – Aletsch Enduro and Wurzenbord Flowtrail"},
     city:{en:"Bettmeralp / Riederalp / Fiesch, Valais (Aletsch)"},
-    coords:[46.3830, 8.0830], vertM:null, vertFt:null, vertEst:false, trailsLabel:"8",
+    coords:[46.3830, 8.0830], vertM:260, vertFt:853, vertEst:false, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Summer lifts Moosfluh gondola, Bettmerhorn gondola and Wurzenbord chairlift, plus feeder cable cars/gondolas from Mörel, Betten and Fiesch"},
     badges:[],
@@ -7030,13 +7084,14 @@ const PARKS = [
     sources:[
       {label:"enduro.aletscharena.ch", url:"https://enduro.aletscharena.ch/en/ride/offer/bike-transport"},
       {label:"aletscharena.ch", url:"https://www.aletscharena.ch/en/here-now/live/news/article/what-mountain-bike-trails-are-there-in-the-aletsch-arena"},
-      {label:"aletscharena.ch", url:"https://www.aletscharena.ch/en/planning-booking/tour/flowtrail-wurzenbord"}
+      {label:"aletscharena.ch", url:"https://www.aletscharena.ch/en/planning-booking/tour/flowtrail-wurzenbord"},
+      {label:"enduro.aletscharena.ch", url:"https://enduro.aletscharena.ch/en/ride/trail/flowtrail-wurzenbord"}
     ] },
 
   { id:194, province:'CH', slug:'bike-kingdom-park-lenzerheide',
     name:{en:"Bike Kingdom Park Lenzerheide"},
     city:{en:"Lenzerheide, Graubünden"},
-    coords:[46.7407, 9.5557], vertM:null, vertFt:null, vertEst:false, trailsLabel:"5",
+    coords:[46.7407, 9.5557], vertM:402, vertFt:1319, vertEst:true, trailsLabel:"5",
     season:{en:"14 May 2026 – autumn, weekends first, daily from 4 June"},
     lift:{en:"Lifts from the Rothorn valley station plus the Urdenbahn (full bike-lift list not published on the park page)"},
     badges:["wc", "worlds", "gravitycard"],
@@ -7054,13 +7109,15 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
       {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"},
-      {label:"pedelec-elektro-fahrrad.de", url:"https://pedelec-elektro-fahrrad.de/news/season-opening-2026-das-bike-kingdom-startet-mit-starken-events/663237/"}
+      {label:"pedelec-elektro-fahrrad.de", url:"https://pedelec-elektro-fahrrad.de/news/season-opening-2026-das-bike-kingdom-startet-mit-starken-events/663237/"},
+      {label:"arosalenzerheide.swiss", url:"https://arosalenzerheide.swiss/microsites-assets/bike-kingdom/pdf/bike-kingdom-panoramakarte.pdf"},
+      {label:"remontees-mecaniques.net", url:"https://www.remontees-mecaniques.net/bdd/reportage-4263.html"}
     ] },
 
   { id:195, province:'CH', slug:'bike-park-bellwald',
     name:{en:"Bike Park Bellwald"},
     city:{en:"Bellwald, Valais (Goms)"},
-    coords:[46.4330, 8.1500], vertM:null, vertFt:null, vertEst:false, trailsLabel:"7",
+    coords:[46.4330, 8.1500], vertM:433, vertFt:1421, vertEst:false, trailsLabel:"7",
     season:{en:"23 May – October 2026"},
     lift:{en:"Chairlift from the valley station to Alpe Richinen"},
     badges:["comm"],
@@ -7073,13 +7130,14 @@ const PARKS = [
     sources:[
       {label:"bikeparkbellwald.com", url:"https://www.bikeparkbellwald.com/"},
       {label:"valais.ch", url:"https://www.valais.ch/en/explore/activities/mountain-bike/bikeparks/bikepark-bellwald"},
-      {label:"switzerlanding.com", url:"https://switzerlanding.com/best-bike-parks/"}
+      {label:"switzerlanding.com", url:"https://switzerlanding.com/best-bike-parks/"},
+      {label:"bellwald.ch", url:"https://bellwald.ch/en/tour/vast-furious"}
     ] },
 
   { id:196, province:'CH', slug:'bikepark-morgins',
     name:{en:"Bikepark Morgins (Région Dents du Midi)"},
     city:{en:"Morgins, Valais (Portes du Soleil)"},
-    coords:[46.2382, 6.8519], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[46.2382, 6.8519], vertM:492, vertFt:1614, vertEst:false, trailsLabel:"4",
     season:{en:"27 June – 30 August 2026"},
     lift:{en:"Morgins gondola (TC Morgins)"},
     badges:["pds"],
@@ -7093,13 +7151,14 @@ const PARKS = [
       {label:"regiondentsdumidi.ch", url:"https://www.regiondentsdumidi.ch/en/recreation/bike/bikepark"},
       {label:"regiondentsdumidi.ch", url:"https://www.regiondentsdumidi.ch/files/RDDM_BIKEPARK_2026_BD.pdf"},
       {label:"regiondentsdumidi.ch", url:"https://www.regiondentsdumidi.ch/files/PLAN-BIKEPARK-PDS-RDDM-2025.pdf"},
-      {label:"en.portesdusoleil.com", url:"https://en.portesdusoleil.com/in-summer/our-5-bikeparks/champery-les-crosets-morgins-bikepark"}
+      {label:"en.portesdusoleil.com", url:"https://en.portesdusoleil.com/in-summer/our-5-bikeparks/champery-les-crosets-morgins-bikepark"},
+      {label:"remontees-mecaniques.net", url:"https://remontees-mecaniques.net/bdd/reportage-tcd10-de-morgins-garaventa-9385.html"}
     ] },
 
   { id:197, province:'CH', slug:'bikepark-wiriehorn',
     name:{en:"Bikepark Wiriehorn"},
     city:{en:"Diemtigtal (Zwischenflüh), Bern (Bernese Oberland)"},
-    coords:[46.6121, 7.5319], vertM:null, vertFt:null, vertEst:false, trailsLabel:"6",
+    coords:[46.6121, 7.5319], vertM:434, vertFt:1424, vertEst:true, trailsLabel:"6",
     season:{en:"14 May – 15 November 2026, Thursday to Sunday to 28 June, daily 2 July – 11 October, weekends 17 October – 15 November"},
     lift:{en:"Chairlift (bikes hung on the chair)"},
     badges:["magic"],
@@ -7112,7 +7171,9 @@ const PARKS = [
     sources:[
       {label:"wiriehorn.ch", url:"http://wiriehorn.ch/bikepark"},
       {label:"interlaken.swiss", url:"https://www.interlaken.swiss/en/experiences/poi/bikepark-wiriehorn"},
-      {label:"magicpass.ch", url:"https://www.magicpass.ch/fr/page/transport-gratuit-des-velos-3951"}
+      {label:"magicpass.ch", url:"https://www.magicpass.ch/fr/page/transport-gratuit-des-velos-3951"},
+      {label:"remontees-mecaniques.net", url:"https://www.remontees-mecaniques.net/bdd/reportage-8149.html"},
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/wiriehorn/ski-lifts/l94519/"}
     ] },
 
   { id:198, province:'CH', slug:'bikertrails-flumserberg',
@@ -7135,7 +7196,7 @@ const PARKS = [
   { id:199, province:'CH', slug:'corviglia-flow-trails',
     name:{en:"Corviglia Flow Trails"},
     city:{en:"St. Moritz, Graubünden (Engadin)"},
-    coords:[46.4970, 9.8380], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[46.4970, 9.8380], vertM:465, vertFt:1526, vertEst:false, trailsLabel:"4",
     season:{en:"—"},
     lift:{en:"Corviglia funicular and cableways (day tickets include bike transport)"},
     badges:[],
@@ -7146,13 +7207,14 @@ const PARKS = [
     conf:'v', checked:'2026-12-13',
     unconfirmed:{en:"Season dates and the lengths of three of the four trails are not published. The page was read from a stored copy."},
     sources:[
-      {label:"engadin.ch", url:"https://engadin.ch/en/mountains/corviglia/bike"}
+      {label:"engadin.ch", url:"https://engadin.ch/en/mountains/corviglia/bike"},
+      {label:"graubuenden.ch", url:"https://www.graubuenden.ch/en/tours/olympia-flow-trail"}
     ] },
 
   { id:200, province:'CH', slug:'davos-klosters-mountains',
     name:{en:"Davos Klosters Mountains"},
     city:{en:"Klosters / Davos, Graubünden"},
-    coords:[46.8830, 9.8830], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[46.8830, 9.8830], vertM:590, vertFt:1936, vertEst:false, trailsLabel:"—",
     season:{en:"End of May – mid-October, Gotschna Freeride end of June – mid-October"},
     lift:{en:"Parsenn, Gotschna, Jakobshorn, Rinerhorn and Madrisa lifts"},
     badges:[],
@@ -7163,13 +7225,14 @@ const PARKS = [
     conf:'v', checked:'2026-12-13',
     unconfirmed:{en:"The page says 'four' mountains but names five. No vertical or built-trail count is published. Dates for 2026 not published."},
     sources:[
-      {label:"davosklostersmountains.ch", url:"https://www.davosklostersmountains.ch/en/mountains/summer/summer-activities/biking"}
+      {label:"davosklostersmountains.ch", url:"https://www.davosklostersmountains.ch/en/mountains/summer/summer-activities/biking"},
+      {label:"davos.ch", url:"https://davos.ch/en/activities/on-the-bike/mountain-bike/gotschna-freeride-piste"}
     ] },
 
   { id:201, province:'CH', slug:'engelberg-bike-only-trails',
     name:{en:"Engelberg bike-only trails (Jochpass / Gerschnialp)"},
     city:{en:"Engelberg, Obwalden"},
-    coords:[46.8210, 8.4090], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[46.8210, 8.4090], vertM:440, vertFt:1444, vertEst:false, trailsLabel:"4",
     season:{en:"July – October, Jochpass trails"},
     lift:{en:"Jochpass chairlift (Jochpass trails); Gerschnialp access"},
     badges:[],
@@ -7186,7 +7249,7 @@ const PARKS = [
   { id:202, province:'CH', slug:'flowtrail-grachen',
     name:{en:"Flowtrail Grächen"},
     city:{en:"Grächen, Valais"},
-    coords:[46.1670, 7.8170], vertM:null, vertFt:null, vertEst:false, trailsLabel:"1",
+    coords:[46.1670, 7.8170], vertM:358, vertFt:1175, vertEst:false, trailsLabel:"1",
     season:{en:"—"},
     lift:{en:"Gondolas (not named; page says they carry rider and bike)"},
     badges:[],
@@ -7197,13 +7260,14 @@ const PARKS = [
     conf:'m', checked:'2026-12-13',
     unconfirmed:{en:"Lift name, descent and season are not stated."},
     sources:[
-      {label:"graechen.ch", url:"https://graechen.ch/en/Activities/Mountain-bike/Flowtrail"}
+      {label:"graechen.ch", url:"https://graechen.ch/en/Activities/Mountain-bike/Flowtrail"},
+      {label:"graechen.ch", url:"https://www.graechen.ch/en/Activities/Tours/561-Flowtrail-Grachen_t_1401"}
     ] },
 
   { id:203, province:'CH', slug:'loichi-trail-lauchernalp',
     name:{en:"Loichi-Trail Lauchernalp"},
     city:{en:"Wiler, Valais (Lötschental)"},
-    coords:[46.4110, 7.7742], vertM:null, vertFt:null, vertEst:false, trailsLabel:"1",
+    coords:[46.4110, 7.7742], vertM:148, vertFt:486, vertEst:false, trailsLabel:"1",
     season:{en:"Mid-June – end of October"},
     lift:{en:"Chairlift Lauchernalp – Stafel"},
     badges:["magic"],
@@ -7215,7 +7279,8 @@ const PARKS = [
     unconfirmed:{en:"No operator page loaded. Bike carriage is confirmed only through the Magic Pass list. Vertical and dates for 2026 not published."},
     sources:[
       {label:"valais.ch", url:"https://www.valais.ch/fr/explorer/activites/vtt/flowtrails/loichi-trail-lauchernalp"},
-      {label:"magicpass.ch", url:"https://www.magicpass.ch/fr/page/transport-gratuit-des-velos-3951"}
+      {label:"magicpass.ch", url:"https://www.magicpass.ch/fr/page/transport-gratuit-des-velos-3951"},
+      {label:"loetschental.ch", url:"https://www.loetschental.ch/en/activities/biking/bike-trails-loetschental/loichitrail-flowtrail-lauchernalp-338"}
     ] },
 
   { id:204, province:'CH', slug:'silvretta-bike-arena-samnaun',
@@ -7261,7 +7326,7 @@ const PARKS = [
   { id:206, province:'CH', slug:'villars-gryon-flow-trails',
     name:{en:"Villars-Gryon flow trails"},
     city:{en:"Villars-sur-Ollon, Vaud (Alpes vaudoises)"},
-    coords:[46.2956, 7.0556], vertM:null, vertFt:null, vertEst:false, trailsLabel:"2",
+    coords:[46.2956, 7.0556], vertM:566, vertFt:1857, vertEst:false, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Grand Chamossaire chairlift (Grand Chamossaire trail); lift for Les Chaux not stated"},
     badges:["magic"],
