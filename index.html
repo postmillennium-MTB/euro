@@ -1644,6 +1644,42 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
 
+/* ════════════════════════════════════ "WHAT COUNTS?" MORE */
+.map-note-more { margin-top: 0.45rem; }
+.map-note-more > summary {
+  cursor: pointer; color: var(--gold); font-weight: 600; font-size: 0.78rem; width: fit-content;
+}
+.map-note-more > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.map-note-more > p { margin: 0.45rem 0 0; }
+
+/* ════════════════════════════════════ BIKE PARK OF THE DAY
+   Reuses the story callout's summary bar; the body is a small card. */
+.origin-details.potd-details { margin-bottom: 0.75rem; }
+.potd-sum-icon { width: 18px; height: 18px; color: var(--green); flex: 0 0 auto; }
+.potd-sum-text { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; flex-wrap: wrap; }
+#potd-sum-label {
+  font-family: var(--font-d); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.06em; color: var(--green); text-transform: uppercase;
+}
+.potd-sum-name { font-size: 0.85rem; color: var(--text-dim); }
+.potd-details[open] .potd-sum-name { display: none; }
+.potd-body {
+  background: var(--bg-origin); border: 1px solid var(--border-accent); border-top: none;
+  border-radius: 0 0 var(--r-lg) var(--r-lg); padding: 0.4rem 1.25rem 1rem;
+}
+.potd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.potd-name { font-family: var(--font-d); font-size: 1.15rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+.potd-city { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem; }
+.potd-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.7rem; }
+.potd-stats .stat-label { font-size: 0.68rem; }
+.potd-show {
+  margin-top: 0.85rem; background: var(--bg-raised); color: var(--text);
+  border: 1px solid var(--border-lit); border-radius: var(--r-sm);
+  padding: 0.45rem 0.85rem; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.potd-show:hover { background: var(--bg-hover); }
+.potd-show:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
 /* ════════════════════════════════════ MAP COLLAPSE */
 .map-right-controls {
   display: flex; align-items: flex-end; gap: 0.5rem; padding-bottom: 8px;
@@ -2093,6 +2129,19 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 <!-- END SISTER GUIDES ROW -->
 </header>
 
+<!-- BIKE PARK OF THE DAY: one park a day, picked by the reader's own date (renderParkOfTheDay). Open unless the reader closed it. -->
+<details class="origin-details potd-details" id="potd-details" open hidden>
+  <summary class="origin-summary" id="potd-summary">
+    <div class="origin-sum-left">
+      <!-- Lucide "calendar-days", ISC License -->
+      <svg class="potd-sum-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+      <span class="potd-sum-text"><span id="potd-sum-label">Bike park of the day</span><span class="potd-sum-name" id="potd-sum-name"></span></span>
+    </div>
+    <span class="origin-sum-chevron" aria-hidden="true">▼</span>
+  </summary>
+  <div class="potd-body" id="potd-body"></div>
+</details>
+
 <!-- STORY CALLOUT (same component as the Canada guide's origin story; text from T.en) -->
 <details class="origin-details" id="origin-details">
   <summary class="origin-summary" aria-label="The story so far">
@@ -2347,7 +2396,10 @@ const T = {
     noDistance: '—',
     noVert: '—',
     btnNZ: 'Europe',
-    mapNote: `<strong>What counts?</strong> A park is in when a lift carries bikes up to built or signed downhill trails: a chairlift, gondola, cable car or funicular, or a drag lift (marked with a badge). Shuttle-only riding, pump tracks and trail centres without a bike lift are left out. This edition covers seventeen countries. Switzerland, Germany, Poland and France were researched twice; the other thirteen countries once, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
+    mapNote: `<strong>What counts?</strong> A park is in when a lift carries bikes up to built or signed downhill trails: a chairlift, gondola, cable car or funicular, or a drag lift.`,
+    mapNoteMoreLabel: 'More on what counts',
+    mapNoteMore: `Parks served by a drag lift are marked with a badge. Shuttle-only riding, pump tracks and trail centres without a bike lift are left out. This edition covers seventeen countries. Switzerland, Germany, Poland and France were researched twice; the other thirteen countries once, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
+    potd: { label: 'Bike park of the day', show: 'Show this park in the list', aria: 'Bike park of the day: {name}' },
     footerNote: `Last checked: 13 December 2026, against each park's own website (linked on every card), with race reports, regional tourism sites and mountain bike media where a park doesn't publish a figure. Each card shows how well its figures are verified and lists anything not yet confirmed. Trail counts, vertical and season dates change; check the park before you travel. Feet are converted from the published metres. Park pins are placed approximately.<br><br>
     Also see the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US</a>, <a href="https://www.postmillenniumrenaissance.com/parks-ca/" target="_blank" rel="noopener">Canada</a> and <a href="https://www.postmillenniumrenaissance.com/kiwi/" target="_blank" rel="noopener">New Zealand</a> lift-served bike park guides.`,
     noResults: 'No parks match your filters.',
@@ -7893,7 +7945,11 @@ function applyStaticText() {
   document.getElementById('bk-label').textContent = tx.bkLabel;
   document.getElementById('mv-label').textContent = tx.mvLabel;
   renderZoomButtons();
-  document.getElementById('map-note').innerHTML = CABLE_CAR_ICON + fill(tx.mapNote, counts);
+  /* "What counts?": the first sentence shows; the rest opens under "More on what counts". Keeps the open state across language changes. */
+  const mnWasOpen = !!document.querySelector('#map-note details[open]');
+  document.getElementById('map-note').innerHTML = CABLE_CAR_ICON + fill(tx.mapNote, counts)
+    + '<details class="map-note-more"' + (mnWasOpen ? ' open' : '') + '><summary>' + tx.mapNoteMoreLabel + '</summary><p>' + fill(tx.mapNoteMore, counts) + '</p></details>';
+  renderParkOfTheDay();
   document.getElementById('footer-note').innerHTML = tx.footerNote;
   document.getElementById('texture-credit').textContent = tx.textureCredit;
   document.getElementById('map-credit').innerHTML = tx.mapCredit;
@@ -9592,6 +9648,53 @@ function applyHash() {
   if (code) showCountry(code);
 }
 window.addEventListener('hashchange', applyHash);
+
+/* ══════ BIKE PARK OF THE DAY — one open park a day, the same for everyone on the same date.
+   Day number (reader's own date) times a step that shares no factor with the pool size walks
+   through every park before any repeats. Closing the card is remembered on this device. */
+function parkOfTheDay(d) {
+  const pool = PARKS.filter(p => p.badges.indexOf('closed') === -1).sort((a, b) => a.id - b.id);
+  if (!pool.length) return null;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  let step = 97;
+  while (gcd(step, pool.length) !== 1) step += 2;
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return pool[(day * step) % pool.length];
+}
+function renderParkOfTheDay() {
+  const det = document.getElementById('potd-details');
+  if (!det) return;
+  const park = parkOfTheDay(new Date());
+  if (!park) { det.hidden = true; return; }
+  const tx = T[lang];
+  const nm = txt(park.name);
+  document.getElementById('potd-sum-label').textContent = tx.potd.label;
+  document.getElementById('potd-sum-name').textContent = nm;
+  document.getElementById('potd-summary').setAttribute('aria-label', fill(tx.potd.aria, { name: nm }));
+  document.getElementById('potd-body').innerHTML = `
+    <div class="potd-head">
+      <div>
+        <div class="potd-name">${nm}</div>
+        <div class="potd-city">${txt(park.city)} · ${provName(park.province)}</div>
+      </div>
+      ${renderFlag(park.province)}
+    </div>
+    <div class="potd-stats">
+      <div class="stat"><div class="stat-label">${tx.vert}</div><div class="stat-val-sm">${formatVertHtml(park)}</div></div>
+      <div class="stat"><div class="stat-label">${tx.trails}</div><div class="stat-val-sm">${formatTrailsLabel(park.trailsLabel)}</div></div>
+      <div class="stat"><div class="stat-label">${tx.lift}</div><div class="stat-val-sm">${txt(park.lift)}</div></div>
+    </div>
+    <button type="button" class="potd-show" onclick="openCard('${park.slug}')">${tx.potd.show}</button>`;
+  if (det.hidden) {
+    let closed = false;
+    try { closed = localStorage.getItem('pmr-eu-potd-closed') === '1'; } catch (e) {}
+    det.open = !closed;
+    det.hidden = false;
+    det.addEventListener('toggle', function() {
+      try { if (det.open) localStorage.removeItem('pmr-eu-potd-closed'); else localStorage.setItem('pmr-eu-potd-closed', '1'); } catch (e) {}
+    });
+  }
+}
 
 /* ══════ BRAND MARK — cable car on odd days of the month, castle on even days (Jon's choice, Dec 2026).
    Uses the reader's own date, so it flips at their midnight. Icons: Lucide, ISC License. */
