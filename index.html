@@ -1665,23 +1665,24 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 .story-row .tl-label { max-width: 70px; }
 .mini-mv {
   position: relative; display: block; width: 100%; padding: 0; margin: 0; overflow: hidden;
-  background: var(--map-water); border: 1px solid var(--border-accent); border-radius: var(--r-lg);
+  background: none; border: 0; border-radius: var(--r-lg);
   color: var(--text); font: inherit; cursor: pointer; text-align: left;
-  transition: border-color 0.15s;
 }
-.mini-mv:hover { border-color: var(--gold); }
+.mini-mv:hover .mini-mv-cap span:last-child { color: var(--gold); }
 .mini-mv:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.mini-mv-stage { display: block; position: relative; width: 100%; height: 150px; }
+.mini-mv-stage { display: block; position: relative; width: 100%; height: 170px; }
 .mini-mv-layer { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; }
 .mini-mv-layer.is-on { opacity: 1; }
 .mini-mv-layer svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* the land fades out at its edges instead of ending in a hard border */
+#mini-mv-svg-spikes { -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); }
 .mini-mv-cap {
   box-sizing: border-box; position: relative; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between;
-  gap: 0.5rem; padding: 0.3rem 0.65rem; background: var(--bg-origin); border-top: 1px solid var(--border-accent);
+  gap: 0.5rem; padding: 0.3rem 0.25rem; background: none;
   font-family: var(--font-d); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green);
 }
 .mini-mv-cap span:last-child { color: var(--text-dim); }
-@media (max-width: 600px) { .story-row { grid-template-columns: 1fr; } .mini-mv-stage { height: 150px; } }
+@media (max-width: 600px) { .story-row { grid-template-columns: 1fr; } .mini-mv-stage { height: 170px; } }
 @media (prefers-reduced-motion: reduce) { .mini-mv-layer { transition: none; } }
 
 /* ════════════════════════════════════ "WHAT COUNTS?" MORE */
@@ -2234,7 +2235,7 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 </details>
 <button type="button" class="mini-mv" id="mini-mv" onclick="miniMvOpen()">
   <span class="mini-mv-stage">
-    <span class="mini-mv-layer is-on" id="mini-mv-spikes" aria-hidden="true"><svg id="mini-mv-svg-spikes" preserveAspectRatio="xMidYMax slice"></svg></span>
+    <span class="mini-mv-layer is-on" id="mini-mv-spikes" aria-hidden="true"><svg id="mini-mv-svg-spikes" preserveAspectRatio="xMidYMid meet"></svg></span>
     <span class="mini-mv-layer" id="mini-mv-crown" aria-hidden="true"><svg id="mini-mv-svg-crown" preserveAspectRatio="xMidYMid meet"></svg></span>
   </span>
   <span class="mini-mv-cap"><span id="mini-mv-name">Spike map</span><span id="mini-mv-go">Open</span></span>
@@ -10091,13 +10092,16 @@ fillMissingFromEnglish();
    chart's state (zoom, tilt, frame), so the state is saved and put back around each draw. Labels,
    the scale and tap targets are stripped (the whole card is one button). If this works well it can
    move into the shared block for all four guides. */
-var MINI_MV = { styles: ['spikes', 'crown'], i: 0, timer: null, tilt: 62, frame: 'alps' };
+var MINI_MV = { styles: ['spikes', 'crown'], i: 0, timer: null, tilt: 62, frame: 'alps',
+  maxVert: 1400 };   // parks above this (metres) are left out of the mini card: a few resort-wide figures would dwarf the rest
 
 function miniMvDraw() {
   var card = document.getElementById('mini-mv');
   if (!card || typeof drawSpikeMap !== 'function') return;
-  var parks = MV.all();
+  var all = MV.all;
+  var parks = all().filter(function(p) { return MV.vertM(p) <= MINI_MV.maxVert; });
   var saved = { zoom: mvZoom, tilt: mvTilt, frame: mvFrame };
+  MV.all = function() { return parks; };          // so the shared code scales spikes to the tallest park shown here
   var realCore = document.getElementById('mv-core'), realClip = document.getElementById('mv-clip');
   if (realCore) realCore.id = 'mv-core-hold';       // drawSummitCrown writes into #mv-core
   if (realClip) realClip.id = 'mv-clip-hold';
@@ -10113,10 +10117,12 @@ function miniMvDraw() {
       }
       svg.innerHTML = svg.innerHTML.replace(/mv-clip/g, 'mini-clip-' + st);   // ids must stay unique in the page
       Array.prototype.slice.call(svg.querySelectorAll('.mv-hit, text')).forEach(function(el) { el.remove(); });
+      var sc = svg.querySelector('g[aria-hidden="true"]'); if (sc) sc.remove();   // the scale box
+      var bg = svg.querySelector('rect[fill="var(--map-water)"]'); if (bg) bg.remove();   // no backdrop: the map sits on the page
       if (st === 'crown') svg.setAttribute('viewBox', '25 25 550 550');   // trim the empty margin so the ring fills the card
     });
   } finally {
-    mvZoom = saved.zoom; mvTilt = saved.tilt; mvFrame = saved.frame;
+    MV.all = all; mvZoom = saved.zoom; mvTilt = saved.tilt; mvFrame = saved.frame;
     if (realCore) realCore.id = 'mv-core';
     if (realClip) realClip.id = 'mv-clip';
   }
