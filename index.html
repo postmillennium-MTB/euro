@@ -1651,6 +1651,42 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
 
+/* ════════════════════════════════════ STORY + MINI MOUNTAIN CARD (Europe trial, Dec 2026)
+   The story bar takes the left half of the row; the right half is a small Spike map that
+   fades to the Summit crown every 7 s. Tapping it opens the Mountain tab in the style showing.
+   Stacks on phones. Code: MINI MOUNTAIN CARD in the script. */
+.story-row {
+  max-width: 860px; margin: 0 auto 1.5rem; padding: 0 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; align-items: start;
+}
+.story-row .origin-details { max-width: none; margin: 0; padding: 0; }
+.story-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.story-row .origin-details.potd-details { margin: 0; }
+.story-row .origin-inner { padding: 1.25rem 1.1rem; }
+.story-row .origin-timeline { padding: 0; }
+.story-row .tl-label { max-width: 70px; }
+.mini-mv {
+  position: relative; display: block; width: 100%; padding: 0; margin: 0; overflow: hidden;
+  background: none; border: 0; border-radius: var(--r-lg);
+  color: var(--text); font: inherit; cursor: pointer; text-align: left;
+}
+.mini-mv:hover .mini-mv-cap span:last-child { color: var(--gold); }
+.mini-mv:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mini-mv-stage { display: block; position: relative; width: 100%; height: 170px; }
+.mini-mv-layer { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; }
+.mini-mv-layer.is-on { opacity: 1; }
+.mini-mv-layer svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* the land fades out at its edges instead of ending in a hard border */
+#mini-mv-svg-spikes { -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); }
+.mini-mv-cap {
+  box-sizing: border-box; position: relative; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem; padding: 0.3rem 0.25rem; background: none;
+  font-family: var(--font-d); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green);
+}
+.mini-mv-cap span:last-child { color: var(--text-dim); }
+@media (max-width: 600px) { .story-row { grid-template-columns: 1fr; } .mini-mv-stage { height: 170px; } }
+@media (prefers-reduced-motion: reduce) { .mini-mv-layer { transition: none; } }
+
 /* ════════════════════════════════════ "WHAT COUNTS?" MORE */
 .map-note-more { margin-top: 0.45rem; }
 .map-note-more > summary {
@@ -2150,6 +2186,9 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 <!-- END SISTER GUIDES ROW -->
 </header>
 
+<!-- STORY CALLOUT (same component as the Canada guide's origin story; text from T.en), left half; mini Mountain card, right half -->
+<div class="story-row">
+<div class="story-col">
 <!-- BIKE PARK OF THE DAY: one park a day, picked by the reader's own date (renderParkOfTheDay). Collapsed by default; the bar shimmers every 7 s while closed. -->
 <details class="origin-details potd-details" id="potd-details" hidden>
   <summary class="origin-summary" id="potd-summary">
@@ -2162,8 +2201,6 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   </summary>
   <div class="potd-body" id="potd-body"></div>
 </details>
-
-<!-- STORY CALLOUT (same component as the Canada guide's origin story; text from T.en) -->
 <details class="origin-details" id="origin-details">
   <summary class="origin-summary" aria-label="The story so far">
     <div class="origin-sum-left">
@@ -2198,6 +2235,15 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   </div>
 </div>
 </details>
+</div><!-- /story-col -->
+<button type="button" class="mini-mv" id="mini-mv" onclick="miniMvOpen()">
+  <span class="mini-mv-stage">
+    <span class="mini-mv-layer is-on" id="mini-mv-spikes" aria-hidden="true"><svg id="mini-mv-svg-spikes" preserveAspectRatio="xMidYMid meet"></svg></span>
+    <span class="mini-mv-layer" id="mini-mv-crown" aria-hidden="true"><svg id="mini-mv-svg-crown" preserveAspectRatio="xMidYMid meet"></svg></span>
+  </span>
+  <span class="mini-mv-cap"><span id="mini-mv-name">Spike map</span><span id="mini-mv-go">Open</span></span>
+</button>
+</div><!-- /story-row -->
 
 <!-- CONTROLS -->
 <div class="controls">
@@ -2481,6 +2527,8 @@ const T = {
     mountainStyleCrown: 'Summit crown',
     mountainStyleClassic: 'Classic',
     spikeAlps: 'Alps close-up',
+    miniOpen: 'Open',
+    miniAria: 'Open the Mountain tab as a {style}',
     spikeEurope: 'All of Europe',
     spikeTilt: 'Tilt',
     spikeAria: 'Tilted map of Europe with a spike rising from each park; spike height is the park’s vertical drop',
@@ -8142,6 +8190,7 @@ function applyStaticText() {
     if (g) { a.title = g.title; a.setAttribute('aria-label', g.aria); }
   });
   document.getElementById('origin-sum-label').textContent = tx.originEyebrow;
+  if (typeof miniMvText === 'function') miniMvText();
   const sum = document.querySelector('#origin-details > summary');
   if (sum) sum.setAttribute('aria-label', tx.originEyebrow);
   document.getElementById('tab-map-label').textContent = tx.tabMap;
@@ -10038,6 +10087,94 @@ document.getElementById('theme-dots').addEventListener('click', function(e) {
 });
 
 fillMissingFromEnglish();
+
+/* ══════════════════════════════════════════════════ MINI MOUNTAIN CARD (Europe trial, Dec 2026)
+   NOT part of the shared Mountain block. A small Spike map beside the story bar that fades to the
+   Summit crown every 7 s; a tap opens the Mountain tab in whichever style is showing. It draws with
+   the shared drawSpikeMap / drawSummitCrown, so it follows their improvements; those read the big
+   chart's state (zoom, tilt, frame), so the state is saved and put back around each draw. Labels,
+   the scale and tap targets are stripped (the whole card is one button). If this works well it can
+   move into the shared block for all four guides. */
+var MINI_MV = { styles: ['spikes', 'crown'], i: 0, timer: null, tilt: 62, frame: 'alps',
+  maxVert: 1400 };   // parks above this (metres) are left out of the mini card: a few resort-wide figures would dwarf the rest
+
+function miniMvDraw() {
+  var card = document.getElementById('mini-mv');
+  if (!card || typeof drawSpikeMap !== 'function') return;
+  var all = MV.all;
+  var parks = all().filter(function(p) { return MV.vertM(p) <= MINI_MV.maxVert; });
+  var saved = { zoom: mvZoom, tilt: mvTilt, frame: mvFrame };
+  MV.all = function() { return parks; };          // so the shared code scales spikes to the tallest park shown here
+  var realCore = document.getElementById('mv-core'), realClip = document.getElementById('mv-clip');
+  if (realCore) realCore.id = 'mv-core-hold';       // drawSummitCrown writes into #mv-core
+  if (realClip) realClip.id = 'mv-clip-hold';
+  try {
+    MINI_MV.styles.forEach(function(st) {
+      var svg = document.getElementById('mini-mv-svg-' + st), stage = svg.parentNode;
+      if (!stage.clientWidth) return;
+      if (st === 'spikes') {
+        mvZoom = { k: 1, u: 0.5, v: 0.5, frame: null }; mvTilt = MINI_MV.tilt; mvFrame = MINI_MV.frame;
+        drawSpikeMap(svg, parks, null);
+      } else {
+        drawSummitCrown(svg, parks, null);
+      }
+      svg.innerHTML = svg.innerHTML.replace(/mv-clip/g, 'mini-clip-' + st);   // ids must stay unique in the page
+      Array.prototype.slice.call(svg.querySelectorAll('.mv-hit, text')).forEach(function(el) { el.remove(); });
+      var sc = svg.querySelector('g[aria-hidden="true"]'); if (sc) sc.remove();   // the scale box
+      var bg = svg.querySelector('rect[fill="var(--map-water)"]'); if (bg) bg.remove();   // no backdrop: the map sits on the page
+      if (st === 'crown') svg.setAttribute('viewBox', '25 25 550 550');   // trim the empty margin so the ring fills the card
+    });
+  } finally {
+    MV.all = all; mvZoom = saved.zoom; mvTilt = saved.tilt; mvFrame = saved.frame;
+    if (realCore) realCore.id = 'mv-core';
+    if (realClip) realClip.id = 'mv-clip';
+  }
+}
+
+function miniMvText() {
+  var tx = T[lang], st = MINI_MV.styles[MINI_MV.i];
+  var name = st === 'spikes' ? tx.mountainStyleSpikes : tx.mountainStyleCrown;
+  var card = document.getElementById('mini-mv');
+  if (!card) return;
+  document.getElementById('mini-mv-name').textContent = name;
+  document.getElementById('mini-mv-go').textContent = tx.miniOpen + ' \u2192';
+  card.setAttribute('aria-label', fill(tx.miniAria, { style: name }));
+}
+
+function miniMvShow(i) {
+  MINI_MV.i = i;
+  MINI_MV.styles.forEach(function(st, k) {
+    document.getElementById('mini-mv-' + st).classList.toggle('is-on', k === i);
+  });
+  miniMvText();
+}
+
+function miniMvTick() {
+  if (document.hidden) return;
+  var card = document.getElementById('mini-mv');
+  if (card && (card.matches(':hover') || card.contains(document.activeElement))) return;   // don't swap under a pointer
+  miniMvShow((MINI_MV.i + 1) % MINI_MV.styles.length);
+}
+
+function miniMvOpen() {
+  var st = MINI_MV.styles[MINI_MV.i];
+  if (typeof setMountainStyle === 'function') setMountainStyle(st);   // also remembers the choice, like the Style buttons
+  goToMountainView();
+}
+
+(function miniMvInit() {
+  var card = document.getElementById('mini-mv');
+  if (!card) return;
+  var w = 0, t = null;
+  function redraw() { var cw = card.clientWidth; if (cw && cw !== w) { w = cw; miniMvDraw(); } }
+  if (window.ResizeObserver) new ResizeObserver(function() { clearTimeout(t); t = setTimeout(redraw, 80); }).observe(card);
+  else window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(redraw, 120); });
+  requestAnimationFrame(redraw);
+  /* Reduced motion: no automatic fade; the card stays on the Spike map. */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) MINI_MV.timer = setInterval(miniMvTick, 7000);
+  miniMvText();
+})();
 
 // Restore saved theme before the map initializes so it starts on the right basemap
 renderThemeDots();
