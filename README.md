@@ -76,11 +76,11 @@ Three passes reach across parks and borders, and each has a badge:
 
 | Badge | Parks here | Checked against |
 |---|---|---|
-| 🎟 Gravity Card | 39 | The 2027 list of 36 destinations on gravity-card.com's bike parks page (read 12 December 2026). Silvretta Bike Arena (Ischgl and Samnaun) and 3 Länder Enduro Trails (Nauders and Schöneben) are one destination each there but two entries here, one per country. Bike Beats Alta Badia took the card in 2026 but is not on the 2027 list, so it is no longer badged; Wurbauerkogel is badged though its lift was paused, since it returns to the card for 2027. Bike Park Krvavec (Slovenia) is badged on its own page's word that it joined the card in 2023, though it was not on the 2027 list |
-| 🎟 Magic Pass | 8 | Magic Pass's own list of resorts with free bike transport on the lifts (read December 2026; the page carries no season year) |
+| 🎟 Gravity Card | 38 | The 2027 list of 36 destinations on gravity-card.com's bike parks page (read 12 December 2026). Silvretta Bike Arena (Ischgl and Samnaun) and 3 Länder Enduro Trails (Nauders and Schöneben) are one destination each there but two entries here, one per country. Bike Beats Alta Badia took the card in 2026 but is not on the 2027 list, so it is no longer badged; Wurbauerkogel is badged though its lift was paused, since it returns to the card for 2027. Bike Park Krvavec (Slovenia) is not badged: its own page still says it joined the card in 2023, but it is not on the list (checked again 15 December 2026) |
+| 🎟 Magic Pass | 9 | Magic Pass's own list of resorts with free bike transport on the lifts (read December 2026; the page carries no season year) |
 | 🎟 Portes du Soleil | 6 | The Portes du Soleil's five listed bike parks: Les Gets, Morzine, Avoriaz, Châtel and Champéry – Les Crosets – Morgins |
 
-Not checked: whether any French park takes the Gravity Card or Magic Pass. Single-operator tickets (PKL's shared ticket for Góra Żar, Palenica and Mosorny Groń in Poland, the Val di Sole Bike Pass, Livigno, the 3 Länder Bike Card) are mentioned in park notes, not badged. Loam Pass is North America only and doesn't appear.
+French parks were checked on 15 December 2026. None is on the Gravity Card list. Of the French resorts on Magic Pass's bike transport list, only Métabief is in this guide, and it is badged; Bernex, Les Habères and Monts Jura are on that list but not yet in the guide. The four French Portes du Soleil parks take neither pass. Single-operator tickets (PKL's shared ticket for Góra Żar, Palenica and Mosorny Groń in Poland, the Val di Sole Bike Pass, Livigno, the 3 Länder Bike Card) are mentioned in park notes, not badged. Loam Pass is North America only and doesn't appear.
 
 ## Badges
 
