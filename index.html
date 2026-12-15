@@ -1670,6 +1670,20 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 }
 .potd-sum-name { font-size: 0.85rem; color: var(--text-dim); }
 .potd-details[open] .potd-sum-name { display: none; }
+/* Shimmer: a soft band of light sweeps across the closed bar for about 1.2 s, once every 7 s.
+   Stops when the card is open; the reduced-motion rule turns it off for readers who ask for less motion. */
+.potd-details > summary { position: relative; overflow: hidden; }
+.potd-details:not([open]) > summary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%);
+  transform: translateX(-120%); pointer-events: none;
+  animation: potd-shimmer 7s ease-in-out 1s infinite;
+}
+@keyframes potd-shimmer {
+  0%   { transform: translateX(-120%); }
+  17%  { transform: translateX(260%); }
+  100% { transform: translateX(260%); }
+}
 .potd-body {
   background: var(--bg-origin); border: 1px solid var(--border-accent); border-top: none;
   border-radius: 0 0 var(--r-lg) var(--r-lg); padding: 0.4rem 1.25rem 1rem;
@@ -2136,8 +2150,8 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 <!-- END SISTER GUIDES ROW -->
 </header>
 
-<!-- BIKE PARK OF THE DAY: one park a day, picked by the reader's own date (renderParkOfTheDay). Open unless the reader closed it. -->
-<details class="origin-details potd-details" id="potd-details" open hidden>
+<!-- BIKE PARK OF THE DAY: one park a day, picked by the reader's own date (renderParkOfTheDay). Collapsed by default; the bar shimmers every 7 s while closed. -->
+<details class="origin-details potd-details" id="potd-details" hidden>
   <summary class="origin-summary" id="potd-summary">
     <div class="origin-sum-left">
       <!-- Lucide "calendar-days", ISC License -->
@@ -9713,14 +9727,11 @@ function renderParkOfTheDay() {
       <div class="stat"><div class="stat-label">${tx.lift}</div><div class="stat-val-sm">${liftIcons(park)}${txt(park.lift)}</div></div>
     </div>
     <button type="button" class="potd-show" onclick="openCard('${park.slug}')">${tx.potd.show}</button>`;
+  /* Starts collapsed on every visit (Jon, Dec 2026); the bar shimmers every 7 s until opened. */
   if (det.hidden) {
-    let closed = false;
-    try { closed = localStorage.getItem('pmr-eu-potd-closed') === '1'; } catch (e) {}
-    det.open = !closed;
+    det.open = false;
     det.hidden = false;
-    det.addEventListener('toggle', function() {
-      try { if (det.open) localStorage.removeItem('pmr-eu-potd-closed'); else localStorage.setItem('pmr-eu-potd-closed', '1'); } catch (e) {}
-    });
+    try { localStorage.removeItem('pmr-eu-potd-closed'); } catch (e) {}  /* key from the first version */
   }
 }
 
