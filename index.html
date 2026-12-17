@@ -799,6 +799,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --badge-lim-bg: #2E1004; --badge-lim-fg: #E09977; --badge-lim-bd: #A54A1C;
   --badge-gravitycard-bg: #0A2E18; --badge-gravitycard-fg: #5DCE86; --badge-gravitycard-bd: #298047;
   --badge-magic-bg: #0A1E30; --badge-magic-fg: #67B6DE; --badge-magic-bd: #2C6CA2;
+  --badge-loop-bg: #1F1236; --badge-loop-fg: #CDB6F5; --badge-loop-bd: #7A52C7;
   --badge-pds-bg: #1E2E04; --badge-pds-fg: #A8D848; --badge-pds-bd: #597E17;
 
   --text:         #F7F3E9;
@@ -1401,6 +1402,9 @@ details[open] > summary .chev-up, .key-split-btn.open .chev-up { display: block;
 .badge--lim         { background: var(--badge-lim-bg);         color: var(--badge-lim-fg);         border-color: var(--badge-lim-bd); }
 .badge--gravitycard { background: var(--badge-gravitycard-bg); color: var(--badge-gravitycard-fg); border-color: var(--badge-gravitycard-bd); }
 .badge--magic       { background: var(--badge-magic-bg);       color: var(--badge-magic-fg);       border-color: var(--badge-magic-bd); }
+.badge--loop        { background: var(--badge-loop-bg);        color: var(--badge-loop-fg);        border-color: var(--badge-loop-bd); }
+.badge svg { width: 12px; height: 12px; flex: none; }
+.badge--loop { text-transform: none; letter-spacing: 0.02em; }
 .badge--pds         { background: var(--badge-pds-bg);         color: var(--badge-pds-fg);         border-color: var(--badge-pds-bd); }
 
 /* ═══════════════════════════════════════════════════════════ ACCORDIONS */
@@ -2377,7 +2381,7 @@ const THEMES = [
    The canonical badge list and its display order. Used by both the Badge Key
    panel and the Stats filter pills — previously this array was written out
    twice, so adding a badge to one and not the other left it unfilterable. */
-const BADGE_ORDER = ['closed','new','wc','worlds','comm','surf','lim','gravitycard','magic','pds'];
+const BADGE_ORDER = ['closed','new','wc','worlds','comm','surf','loop','lim','gravitycard','magic','pds'];
 
 /* ══════════════════════════════════════════════════ LANGUAGES
    One entry per language the guide offers. English is the only one today.
@@ -2498,6 +2502,7 @@ const T = {
       worlds: '🌍 UCI Worlds',
       comm:   '🤝 Community/Non-Profit',
       surf:   '⚠️ Surface Lift',
+      loop:   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-bounce" aria-hidden="true" focusable="false"><path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293"/><circle cx="19" cy="6" r="3"/></svg> easyLOOP',
       lim:    '⏱ Limited Uplift',
       gravitycard: '🎟 Gravity Card',
       magic:  '🎟 Magic Pass',
@@ -2510,6 +2515,7 @@ const T = {
       worlds: 'Has hosted the UCI Mountain Bike World Championships',
       comm:   'Community-owned, publicly operated, or run by a club or non-profit',
       surf:   'Uses a surface or drag lift, not a chairlift or gondola',
+      loop:   'Drag lift fitted with the easyLOOP system, which tows the bike by its stem so riders can lap the trails without a shuttle',
       lim:    'Lift access is limited: specific days, times, or ride counts only',
       gravitycard: 'Accepts the Gravity Card, one season pass for many bike parks in several countries (2027 partner list)',
       magic:  'Accepts the Magic Pass, a season pass for many mostly Swiss resorts, where the bike lifts are included',
@@ -2976,7 +2982,7 @@ const PARKS = [
     coords:[47.7780, 13.2380], vertM:68, vertFt:222, vertEst:true, trailsLabel:"7",
     season:{en:"From 27 June 2026"},
     lift:{en:"T-bar / drag lift (Schilift Kesselmann)"},
-    badges:["surf", "new"],
+    badges:["surf", "new", "loop"],
     note:{en:"Small new park near Salzburg, officially opened on 27 June 2026, using the Kesselmann ski drag lift as bike uplift. Trails include green trails, jump lines, a red single track and blue flow trails."},
     url:"https://www.schilift-kesselmann.at/bikepark",
     mapUrl:null,
@@ -3562,7 +3568,7 @@ const PARKS = [
     coords:[62.2600, 25.7000], vertM:100, vertFt:328, vertEst:true, trailsLabel:"—",
     season:{en:"May – October (per Visit Finland listing)"},
     lift:{en:"Ski lift on Laajavuori (not named)"},
-    badges:[],
+    badges:["loop"],
     note:{en:"An urban lift-served park on the Laajavuori ski hill on the edge of Jyväskylä, with a lift climb of just over 100 m and trails from easy to difficult for downhill, enduro and cross-country riding. A new trail, Omega, was built for the 2022 season."},
     url:"https://laajis.fi/en/bike-park/",
     mapUrl:null,
@@ -3623,7 +3629,7 @@ const PARKS = [
     coords:[66.1700, 29.1400], vertM:135, vertFt:443, vertEst:true, trailsLabel:"10",
     season:{en:"Summer 2026, ended 20 September (start date not published)"},
     lift:{en:"Village-2-Valley gondola, Village Express chairlift, Vuosseli T-bar, Family Park magic carpet"},
-    badges:[],
+    badges:["loop"],
     note:{en:"Ten graded downhill trails (green to one black) served by a gondola, a chairlift and a T-bar, plus a separate beginner Family Park. It hosts Finnish championship and Funduro events, and won the Bike Park of the Year title in 2023."},
     url:"https://www.ruka.fi/en/cycling/ruka-bike-park",
     mapUrl:"https://www.ruka.fi/en/skiresort/summer-map",
@@ -4728,7 +4734,7 @@ const PARKS = [
     coords:[51.2400, 8.3600], vertM:200, vertFt:656, vertEst:false, trailsLabel:"11",
     season:{en:"Spring – 8 November 2026, Friday to Sunday"},
     lift:{en:"easyLOOP T-bar"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Opened in 2022 with a Canadian-style trail mix on a Sauerland slope served by an easyLOOP drag lift."},
     url:"https://www.greenhill-bikepark.de/",
     mapUrl:null,
@@ -4749,7 +4755,7 @@ const PARKS = [
     coords:[47.5986, 11.0489], vertM:200, vertFt:656, vertEst:false, trailsLabel:"6",
     season:{en:"April – 15 November 2026, mainly weekends (weekdays vary)"},
     lift:{en:"Two drag lifts (Schlepplifte)"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Ski-slope park at the Kolben area using the existing drag lifts, with natural technical lines and built flow lines."},
     url:"http://www.bikepark-oberammergau.de/",
     mapUrl:null,
@@ -4812,7 +4818,7 @@ const PARKS = [
     coords:[51.8470, 10.4322], vertM:150, vertFt:492, vertEst:false, trailsLabel:"—",
     season:{en:"Late March – November, weekends, bridge days and holidays (2026: open 31 October and 1 November, then weekends until snow)"},
     lift:{en:"T-bar (per BIKE 2019)"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Race-oriented Harz hill on a small ski slope, marking 20 years of trails: downhill, freeride, a biker-cross and meadow slalom, with races run by Racement."},
     url:"https://www.outdoorwerkstatt.eu/",
     mapUrl:null,
@@ -4835,7 +4841,7 @@ const PARKS = [
     coords:[48.2539, 9.0308], vertM:140, vertFt:459, vertEst:false, trailsLabel:"5",
     season:{en:"Late March – 1 November 2026, weekends and holidays (plus Fridays and bridge days May–September)"},
     lift:{en:"T-bar (per BIKE 2019; official site mentions a lift without naming its type)"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Compact Swabian Jura park with short flow, jump and mini-downhill lines; separate from the Albstadt XC World Cup course in the Bullentäle."},
     url:"https://www.bikepark-albstadt.de/",
     mapUrl:null,
@@ -4877,7 +4883,7 @@ const PARKS = [
     coords:[49.7297, 7.0897], vertM:140, vertFt:459, vertEst:false, trailsLabel:"—",
     season:{en:"Spring – 15 November 2026, Saturdays and Sundays"},
     lift:{en:"T-bar (per BIKE 2019)"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Weekend-only park on the ski slope of the Erbeskopf, the highest summit in Rhineland-Palatinate."},
     url:"https://www.trailpark-erbeskopf.de/",
     mapUrl:null,
@@ -4896,7 +4902,7 @@ const PARKS = [
     coords:[49.5847, 11.3811], vertM:136, vertFt:446, vertEst:false, trailsLabel:"6",
     season:{en:"April – 1 November 2026, weekends, plus winter days when conditions allow"},
     lift:{en:"Drag lift (Schlepplift) at the Schlossberg"},
-    badges:["surf"],
+    badges:["surf", "loop"],
     note:{en:"Popular park near Nuremberg (built 2014) on the Schlossberg ski slope, with downhill, freeride, North Shore and root trails; known for big annual events."},
     url:"https://www.bikepark-osternohe.de/",
     mapUrl:null,
@@ -4937,7 +4943,7 @@ const PARKS = [
     coords:[51.2169, 14.1176], vertM:125, vertFt:410, vertEst:false, trailsLabel:"5",
     season:{en:"April or May – 15 November 2026, Saturdays, Sundays and holidays"},
     lift:{en:"Drag lift (Schlepplift)"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Weekend park on the Schwarzenberg near Bautzen with five lines from park line to jump and flow line, plus a separate asphalt pump track."},
     url:"https://www.black-mountain-bikepark.de/",
     mapUrl:null,
@@ -4976,7 +4982,7 @@ const PARKS = [
     coords:[47.6761, 11.5552], vertM:120, vertFt:394, vertEst:false, trailsLabel:"—",
     season:{en:"Late April or May – mid-October 2026, weekends (next season from May 2027)"},
     lift:{en:"Drag lift with easyLOOP bike system"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Small park at the foot of the Brauneck with the popular Bavarian A-Line plus flow and natural lines."},
     url:"https://www.bikepark-lenggries.com/",
     mapUrl:null,
@@ -5019,7 +5025,7 @@ const PARKS = [
     coords:[48.9564, 10.8973], vertM:65, vertFt:213, vertEst:true, trailsLabel:"—",
     season:{en:"Lift on selected days, 28 March – 8 November 2026 (calendar at heumoedernlift.de); trails open year-round"},
     lift:{en:"Heumödernlift: 305 m drag lift (built 2023) with the EasyLoop handlebar hook system for bikes"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Free-to-ride trail network that opened in 2019 and has been maintained since 2021 by the HeumödernTrails e.V. club, with a bike lift running on selected days. It hosted the start of the 2026 Enduro One season."},
     url:"https://www.heumoederntrails.de/",
     mapUrl:null,
@@ -5062,7 +5068,7 @@ const PARKS = [
     coords:[49.1240, 13.1404], vertM:153, vertFt:502, vertEst:true, trailsLabel:"14",
     season:{en:"May – 8 November 2026, daily"},
     lift:{en:"Easyloop drag lift (lower section) + Sonnenhangbahn 6-seat chairlift with bike clips (from August 2026); 3 lifts listed"},
-    badges:["new", "gravitycard"],
+    badges:["new", "gravitycard", "loop"],
     note:{en:"Opened in May 2025 on the Großer Arber with flow and jump lines built by Trailtech. A second section of seven trails on the Sonnenhang chairlift added longer, more natural lines in August 2026."},
     url:"https://www.bikepark-arber.de/",
     mapUrl:"https://bikepark-arber.de/trailmap/",
@@ -5108,7 +5114,7 @@ const PARKS = [
     coords:[51.0540, 7.9510], vertM:91, vertFt:299, vertEst:true, trailsLabel:"—",
     season:{en:"Lift on weekends, weather permitting (trails open daily with a club trail permit)"},
     lift:{en:"Drag lift (Schlepplift) of the Fahlenscheid ski area"},
-    badges:["surf", "lim"],
+    badges:["surf", "lim", "loop"],
     note:{en:"Joint project of the TV Olpe club's frOEriders section and the Fahlenscheid ski area, with road gaps and North Shore features that have chicken lines."},
     url:"https://www.bikeparkoe.com/",
     mapUrl:null,
@@ -5738,7 +5744,7 @@ const PARKS = [
     coords:[61.2300, 10.4500], vertM:586, vertFt:1923, vertEst:false, trailsLabel:"19",
     season:{en:"19 June – 10 October 2027, daily 28 June – 8 August and 4–10 October, otherwise weekends"},
     lift:{en:"Gondola and Moseterheisen chairlift"},
-    badges:["worlds"],
+    badges:["worlds", "loop"],
     note:{en:"Large Norwegian lift park run by Alpinco, with trails from green to black and a 586 m climb on the gondola. It hosted the 2014 UCI Mountain Bike and Trials World Championships, where Gee Atherton won the elite men's downhill."},
     url:"https://www.alpinco.com/en/hafjell/hafjell-bike-park",
     mapUrl:null,
@@ -5859,7 +5865,7 @@ const PARKS = [
     coords:[59.8389, 10.6617], vertM:70, vertFt:230, vertEst:true, trailsLabel:"3",
     season:{en:"2026: opened 21 June, then Wednesdays 17:00–19:00 from mid-August; last day 4 October. 2025 ran most Sundays, 18 May – 26 October"},
     lift:{en:"Ski tow fitted with EasyLoop hooks that clip to the bike's stem; riders aged 10 and up (10–12 with an adult)"},
-    badges:['comm','surf','lim'],
+    badges:['comm','surf','lim', "loop"],
     note:{en:"Small club-run bike park on a community ski hill, built by Nesodden Sykkelklubb with Brattbakken Alpin and the municipality. Lift-served riding began in September 2022. Blue machine-built run down the slalom slope, red technical trail with jumps in the forest, black trail on the west side."},
     url:"https://www.nesoddensykkel.no/brattbakken/",
     mapUrl:null,
@@ -6236,7 +6242,7 @@ const PARKS = [
     coords:[48.8800, 19.2300], vertM:240, vertFt:787, vertEst:false, trailsLabel:"10",
     season:{en:"From 27 June 2026, Friday to Sunday 10:00–17:00"},
     lift:{en:"Buly Expres four-seat chairlift with bike carriers + EasyLoop on three lifts; conveyor for kids' trails"},
-    badges:["new"],
+    badges:["new", "loop"],
     note:{en:"New Gravity Logic-designed park that opened in June 2026 with ten trails (forest, meadow and kids' lines). About 20 trails are planned within two years, with Bike Republic Sölden as a partner."},
     url:"https://www.parksnow.sk/en/summer/RIDERS-PARK-Summer-activities/",
     mapUrl:null,
@@ -6397,7 +6403,7 @@ const PARKS = [
     coords:[46.5330, 15.5970], vertM:702, vertFt:2303, vertEst:false, trailsLabel:"12",
     season:{en:"April – November 2026, season passes valid 1 April – 30 November, Gravity Card valid 4 April – 8 November"},
     lift:{en:"Pohorska vzpenjača cable car (lower, mid and upper stations) + Ruška, Areh and Videc chairlifts/lifts (Areh also with EasyLoop), skills-park conveyor"},
-    badges:["wc", "gravitycard"],
+    badges:["wc", "gravitycard", "loop"],
     note:{en:"City-edge park on the Pohorje hills above Maribor, with a downhill course in international use since 1999. It hosted UCI Downhill World Cup rounds, including 2019 and 2021. Twelve trails from the 5.2 km Flow Line to the 2 km World Cup DH, plus a skills park."},
     url:"https://www.visitpohorje.si/en/bike-park-mariborsko-pohorje/",
     mapUrl:"https://www.visitpohorje.si/pdf/Bike%20park%20Pohorje%20Maribor%20-%20zmeljevid%20prog%202026%20-%20B1_tisk.pdf",
@@ -6419,7 +6425,7 @@ const PARKS = [
     coords:[46.4850, 13.7790], vertM:300, vertFt:984, vertEst:false, trailsLabel:"—",
     season:{en:"—"},
     lift:{en:"Vitranc 1 four-seat chairlift to the top of the park + Brsnina T-bar fitted with EasyLoop bike hooks"},
-    badges:["new"],
+    badges:["new", "loop"],
     note:{en:"One of Slovenia's longest-running bike parks, open since 2004 on the lower slopes of the Vitranc World Cup ski hill. The Veetranz DH track hosts national and international races each year, including the 2025 final of the iXS European Downhill Cup. Mix of DH, North Shore, jump and flow lines plus a family trail; the Brsnina Trails, served by the T-bar, and the Smokey and rebuilt North Shore lines are new for 2026."},
     url:"https://kranjska-gora.si/en/activities/bike-park-kranjska-gora",
     mapUrl:null,
@@ -6439,7 +6445,7 @@ const PARKS = [
     coords:[46.5029, 15.2111], vertM:210, vertFt:689, vertEst:true, trailsLabel:"16",
     season:{en:"May – autumn, closed for winter until May 2027"},
     lift:{en:"Three lifts: chairlifts including Kopnik (slovenia-outdoor names the Pungart chairlift) and an EasyLoop tow lift on Velika Kopa"},
-    badges:[],
+    badges:["loop"],
     note:{en:"Pohorje ski area with a growing network of 16 trails (13 km) in five zones on the Pungart and Velika Kopa sides, from green family trails to the double-black Hammer Line and a Pro Line with big wooden jumps. It hosts the Flat Out Days festival (next edition 3–10 July 2027)."},
     url:"https://www.kope.si/en/aktivnosti-na-kopah/bike-park/",
     mapUrl:null,
@@ -6604,7 +6610,7 @@ const PARKS = [
     coords:[63.3990, 13.0810], vertM:853, vertFt:2799, vertEst:false, trailsLabel:"40",
     season:{en:"5 June – 27 September 2026, weekends only to 14 June, daily 19 June – 30 August, then Thursday to Sunday"},
     lift:{en:"Kabinbanan cable car, VM8:an chairlift, Stjärnliften and Gondolen (2026 timetable); Hummelliften and the Bergbanan funicular are also listed"},
-    badges:[],
+    badges:["loop"],
     note:{en:"SkiStar's park on Åreskutan, with up to 853 m of vertical, the most of any Swedish park in this guide. About 40 trails from green to black, plus an 18-trail cross-country trail park lower down."},
     url:"https://www.skistar.com/en/Summer/summer-in-are/biking/are-bike-park/",
     mapUrl:null,
