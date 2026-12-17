@@ -1587,6 +1587,8 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   border-radius: var(--r); font-size: 0.8rem; color: var(--text-dim); line-height: 1.55;
 }
 .map-note strong { color: var(--text-dim); font-weight: 600; }
+.wc-list { margin: 0.3rem 0 0.3rem 1.1rem; padding: 0; }
+.wc-list li { margin: 0.1rem 0; }
 /* cable-car glyph in front of the "no lift-served parks" note.
    Uses currentColor so it tracks whatever the active theme sets. */
 .map-note-icon {
@@ -2467,9 +2469,9 @@ const T = {
     noDistance: '—',
     noVert: '—',
     btnNZ: 'Europe',
-    mapNote: `<strong>What counts?</strong> A park is in when a lift carries bikes up to built or signed downhill trails: a chairlift, gondola, cable car or funicular, or a drag lift.`,
+    mapNote: `<strong>What counts?</strong> A lift that carries bikes up to built or signed downhill trails:<ul class="wc-list"><li>Chairlifts: yes</li><li>Gondolas: yes</li><li>Surface lifts (drag lifts such as T-bars and platters): yes</li><li>Funiculars: yes</li><li>easyLOOPsystem: yes</li><li>Shuttles: no</li></ul>`,
     mapNoteMoreLabel: 'More on what counts',
-    mapNoteMore: `Parks served by a drag lift are marked with a badge. Shuttle-only riding, pump tracks and trail centres without a bike lift are left out. This edition covers seventeen countries. Switzerland, Germany, Poland and France were researched twice; the other thirteen countries once, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
+    mapNoteMore: `Parks served by a drag lift carry the Surface Lift badge, and those using the easyLOOP system carry an easyLOOP badge. Pump tracks and trail centres without a bike lift are left out, and so is shuttle-only riding. This edition covers seventeen countries. Switzerland, Germany, Poland and France were researched twice; the other thirteen countries once, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
     liftIcons: { funicular: 'Funicular', gondola: 'Gondola or cable car' },
     potd: { label: 'Bike park of the day', show: 'Show this park in the list', aria: 'Bike park of the day: {name}' },
     footerNote: `Last checked: 13 December 2026, against each park's own website (linked on every card), with race reports, regional tourism sites and mountain bike media where a park doesn't publish a figure. Each card shows how well its figures are verified and lists anything not yet confirmed. Trail counts, vertical and season dates change; check the park before you travel. Feet are converted from the published metres. Park pins are placed approximately.<br><br>
@@ -3107,6 +3109,24 @@ const PARKS = [
       {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
+  { id:254, province:'AT', slug:'muhlwald-trails-zoblen',
+    name:{en:"Mühlwald Trails (Zöblen)"},
+    city:{en:"Zöblen, Tannheimer Tal, Tirol"},
+    coords:[47.4982, 10.5241], vertM:null, vertFt:null, vertEst:false, trailsLabel:"3",
+    season:{en:"2025: Sundays, Tuesdays and Wednesdays 11:00–17:00 (2026 hours not found)"},
+    lift:{en:"Mühlhanglift drag lift (Schlepplift), bikes only"},
+    badges:["surf"],
+    note:{en:"Three 500 m lines opened in 2020: the flowy Ponten Line and the harder Zirleseck and Rohnen Lines, served by their own bike drag lift. Sold by the ride (10-ride ticket €10 in 2025)."},
+    url:"https://www.tannheimertal.com/en/pontenline---muhlwaldtrails-t3722",
+    mapUrl:null,
+    trailCount:3, trailKm:1.5, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"Season hours and price are the 2025 figures; none were found for 2026. No vertical is published. The operator (Tannheimer Bergbahnen) has a pin on the easyLOOP system's map, but no page read says easyLOOP is on this lift, so there is no easyLOOP badge. The coordinates are that operator's pin in Tannheim, a few km from Zöblen, not the lift."},
+    sources:[
+      {label:"tannheimertal.com", url:"https://www.tannheimertal.com/en/pontenline---muhlwaldtrails-t3722"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+    ] },
+
   // ─── BULGARIA ──────────────────────────────────────────────────────────
 
   { id:222, province:'BG', slug:'borovets-bike-park',
@@ -3538,6 +3558,25 @@ const PARKS = [
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-polevsko"},
       {label:"singltreky.cz", url:"https://singltreky.cz/bikepark-polevsko/"},
       {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/polevsko/ski-lifts/l101272/"}
+    ] },
+
+  { id:255, province:'CZ', slug:'heipark-tosovice',
+    name:{en:"Heipark Tošovice"},
+    city:{en:"Tošovice, Moravian-Silesian Region (Oderské vrchy)"},
+    coords:[49.6932, 17.8390], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    season:{en:"From 27 March 2026 (partly open); Friday–Sunday 09:00–16:00 per a listing, Thursday–Sunday per the old resort site"},
+    lift:{en:"Ski-area bike-park lift (type not confirmed); single rides and 2-hour passes sold"},
+    badges:[],
+    note:{en:"Family gravity park beside the ski area, with a green trail, a blue trail, a Canadian-style jump line, harder downhill lines (including Huge Hugo) and a 400 m pump track."},
+    url:"https://www.heipark.cz/bikepark",
+    mapUrl:null,
+    trailCount:null, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"The current site describes the park as gravity downhill and names trails but does not name the lift or give trail counts, lengths or a vertical; the bike-lift ticket prices and hours come from the old resort site and a third-party listing (undated). A skiresort.info lift listing gives a T-bar with a 50 m rise, so the vertical is probably small. No easyLOOP mention was found; the operator's pin on the easyLOOP system's map is the only link."},
+    sources:[
+      {label:"heipark.cz", url:"https://www.heipark.cz/bikepark"},
+      {label:"heipark-old.spaneco.com (prices)", url:"https://www.heipark-old.spaneco.com/en/leto/cenik.php"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
   // ─── FINLAND ───────────────────────────────────────────────────────────
@@ -4591,6 +4630,43 @@ const PARKS = [
       {label:"vars.com", url:"https://www.vars.com/app/uploads/vars/2026/06/WEB-Plan-VTT-Vars-2026.pdf"},
       {label:"vars.com", url:"https://www.vars.com/app/uploads/vars/2026/06/WEB-Brochure-ete-2026.pdf"},
       {label:"remontees-mecaniques.net", url:"https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-mayt-leitner-8747.html"}
+    ] },
+
+  { id:251, province:'FR', slug:'combe-saint-pierre-bike-park',
+    name:{en:"Bike Park de la Combe Saint-Pierre"},
+    city:{en:"Charquemont, Doubs (Haut-Doubs, Jura)"},
+    coords:[47.2008, 6.8405], vertM:160, vertFt:525, vertEst:true, trailsLabel:"4",
+    season:{en:"Summer, 7 days a week (one listing says open all year); check with the operator"},
+    lift:{en:"Ski-hill téléski (drag lift) fitted with the easyLOOP system, serving the downhill trails"},
+    badges:["surf", "loop"],
+    note:{en:"Leisure station in the Haut-Doubs with four downhill and enduro trails served by a drag lift, plus a 536 m pump track and a jump line with an airbag. A tourism listing says the lift runs the easyLOOP system."},
+    url:"https://www.francevelotourisme.com/pratique/loueurs-reparateurs-de-velo/station-de-loisirs-de-la-combe-saint-pierre-bike-park",
+    mapUrl:null,
+    trailCount:4, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"The 160 m vertical and the split of two red and two green trails of about 1 km each come from one third-party listing; the tourism board lists four enduro trails served by the lift and does not give a vertical. The easyLOOP detail is from one listing and from the operator's pin on the easyLOOP system's map. The operator's own site was not read, so season, prices and the current trail count are unconfirmed. Coordinates are the pin on that map."},
+    sources:[
+      {label:"francevelotourisme.com", url:"https://www.francevelotourisme.com/pratique/loueurs-reparateurs-de-velo/station-de-loisirs-de-la-combe-saint-pierre-bike-park"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+    ] },
+
+  { id:256, province:'FR', slug:'bike-park-bernex',
+    name:{en:"Bike Park Bernex"},
+    city:{en:"Bernex, Haute-Savoie (Chablais, near Lake Geneva)"},
+    coords:[46.3561, 6.6897], vertM:400, vertFt:1312, vertEst:true, trailsLabel:"5",
+    season:{en:"4 July – 30 August 2026 per the tourism listing (another guide says 6 September)"},
+    lift:{en:"Pré Richard chairlift, the only summer lift (also used by hikers)"},
+    badges:[],
+    note:{en:"Chablais bike park below the Dent d'Oche, served by one chairlift, with five downhill trails. Uphill bike ticket €8 in 2026, sold by the operator SRMB."},
+    url:"https://hautesavoiemontblanc-tourisme.com/offres/bike-park-bernex-bernex-fr-5833201/",
+    mapUrl:null,
+    trailCount:5, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"The roughly 400 m vertical and the five trails come from a ski guide (guide-ski.fr), not the operator; the tourism listing gives dates and the ticket price only. Season end date differs between sources. No easyLOOP mention was found for this park; the operator (SRMB) has a pin on the easyLOOP system's map, perhaps for a drag lift elsewhere in its area."},
+    sources:[
+      {label:"hautesavoiemontblanc-tourisme.com", url:"https://hautesavoiemontblanc-tourisme.com/offres/bike-park-bernex-bernex-fr-5833201/"},
+      {label:"guide-ski.fr", url:"https://guide-ski.fr/bernex-ete/"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
   // ─── GERMANY ───────────────────────────────────────────────────────────
@@ -7506,6 +7582,43 @@ const PARKS = [
       {label:"matterhornparadise.ch", url:"https://www.matterhornparadise.ch/en/experience/biking/bike-trails"},
       {label:"valais.ch", url:"https://www.valais.ch/fr/explorer/activites/vtt/flowtrails"},
       {label:"zermatt.swiss (Riffelberg Flowtrail)", url:"https://zermatt.swiss/en/p/riffelberg-flowtrail-d3-01tVj000005EwNsIAK"}
+    ] },
+
+  { id:252, province:'CH', slug:'bikepark-valbirse',
+    name:{en:"BikePark Valbirse"},
+    city:{en:"Valbirse, Bernese Jura (near Malleray and Tavannes)"},
+    coords:[47.2301, 7.2709], vertM:null, vertFt:null, vertEst:false, trailsLabel:"3",
+    season:{en:"—"},
+    lift:{en:"Orvales ski drag lift (téléski), refitted to tow riders"},
+    badges:["surf", "loop", "magic"],
+    note:{en:"Small Bernese Jura park that opened in 2023 and saved the Orvales ski lift: three tracks (blue, red, black) by professional builders, with the lift also reopening for skiing when snow allows. Accepts the Magic Pass."},
+    url:"https://j3l.ch/en/P115607/things-to-do/sport-leisure/mountain-bike/bikepark-valbirse",
+    mapUrl:null,
+    trailCount:3, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"The park's own site (bikeparkvalbirse.ch) refused automated access, so this rests on tourism listings and local press. No vertical, track lengths or season dates were found. The easyLOOP badge rests on the operator's pin on the easyLOOP system's map; no page read names the system. Coordinates are that pin."},
+    sources:[
+      {label:"j3l.ch", url:"https://j3l.ch/en/P115607/things-to-do/sport-leisure/mountain-bike/bikepark-valbirse"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+    ] },
+
+  { id:253, province:'CH', slug:'marbachegg-flowtrail',
+    name:{en:"Marbachegg Flowtrail"},
+    city:{en:"Marbach, Luzern (Entlebuch UNESCO Biosphere)"},
+    coords:[46.8500, 7.8957], vertM:586, vertFt:1923, vertEst:false, trailsLabel:"2",
+    season:{en:"Summer lift season; gondola daily 8:30–17:30"},
+    lift:{en:"Marbachegg gondola (bikes carried)"},
+    badges:["magic"],
+    note:{en:"Gondola-served Entlebuch park with the 3.9 km Clientis Flowtrail from the mountain station to the valley station, and the 1 km CKW Jumptrail (opened 2021). The Magic Pass covers summer bike transport."},
+    url:"https://www.marbachegg.ch/",
+    mapUrl:null,
+    trailCount:2, trailKm:3.9, trailKmEst:false,
+    conf:'m', checked:'2026-12-17',
+    unconfirmed:{en:"The 586 m is the flowtrail's own descent (1,470 m to 884 m, per the Luzern tourism page); the 3.9 km trail length is the flowtrail only, so the trail length shown is that one trail only. The two trails counted are the flowtrail and the Jumptrail. The operator's pin on the easyLOOP system's map suggests a drag lift somewhere in the operation, but no page read says where, so there is no easyLOOP badge. Coordinates are that pin."},
+    sources:[
+      {label:"luzern.com (Flowtrail)", url:"https://www.luzern.com/en/tour/clientis-flowtrail-marbachegg"},
+      {label:"luzern.com (Jumptrail)", url:"https://www.luzern.com/en/tour/ckw-jumptrail-marbachegg"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
   // ─── UNITED KINGDOM ────────────────────────────────────────────────────
