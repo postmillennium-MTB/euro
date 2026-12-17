@@ -1,6 +1,6 @@
 # Europe Lift-Served MTB Parks
 
-**255 parks · 17 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
+**261 parks · 17 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
 Last update: 16 December 2026 (nine parks added from Magic Pass's summer destination list; see "Lift passes"). Every park re-checked country by country, and the code made ready for more languages (English is still the only one). First edition 12 December 2026, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
@@ -34,24 +34,24 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 
 | Country | Parks | ✓ Verified | ◐ Partly verified | ○ Draft | Research passes |
 |---|---|---|---|---|---|
-| Switzerland | 33 | 16 | 15 | 2 | three times |
+| Switzerland | 33 | 16 | 16 | 1 | three times |
 | Germany | 26 | 12 | 14 | 0 | three times |
 | Poland | 16 | 10 | 5 | 1 | four times |
-| France | 51 | 25 | 26 | 0 | three times |
-| Austria | 24 | 17 | 7 | 0 | twice |
+| France | 52 | 25 | 27 | 0 | three times |
+| Austria | 26 | 17 | 9 | 0 | twice |
 | Italy | 30 | 15 | 14 | 1 | twice |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
 | Norway | 7 | 5 | 2 | 0 | four times |
 | Andorra | 1 | 1 | 0 | 0 | three times |
 | Finland | 8 | 6 | 2 | 0 | three times |
-| Czechia | 17 | 7 | 9 | 1 | three times |
+| Czechia | 18 | 7 | 10 | 1 | three times |
 | Slovakia | 7 | 5 | 2 | 0 | three times |
-| Sweden | 15 | 2 | 13 | 0 | three times |
+| Sweden | 17 | 2 | 15 | 0 | three times |
 | Spain | 5 | 0 | 5 | 0 | three times |
 | United Kingdom | 3 | 2 | 1 | 0 | three times |
 | Bulgaria | 4 | 0 | 4 | 0 | three times |
 | Hungary | 2 | 0 | 2 | 0 | three times |
-| **Total** | **255** | **126** | **124** | **5** | |
+| **Total** | **261** | **126** | **131** | **4** | |
 
 Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones.
 
@@ -65,7 +65,7 @@ Every park was checked on 12 December 2026, and all but three re-checked on 13 D
 | `m` | ◐ Partly verified | Some figures come from secondary sources or conflict between the park's own pages; the card says which |
 | `l` | ○ Draft | The park exists and has a lift for bikes; figures still being researched |
 
-- **Vertical** is shown where the park or its resort publishes one, or where lift station heights give a fair estimate (247 of 255 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the original 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. So do 9 of the 10 Czech parks that publish no vertical, from the lift station heights in lift-world.info, skiresort.com or the resort's own lift data; Monínec uses its Family Trail's 210 m drop, because no station heights were found. Bikepark Kareš has three drag lifts and no source says which carries bikes, so its 92 m assumes the longest. In Scotland, Nevis Range shows the 555 m drop of its World Cup downhill track. Glencoe and Cairngorm show estimates from Wikipedia's station heights: Glencoe's access chairlift (380 m to 720 m), and Cairngorm's funicular from its middle station, where bikes get off, to the base (765 m to 635 m). In Norway, Skimore Drammen shows its chairlift's 269 m rise from skiresort.com, and Hovden shows Mountain Forecast's 353 m bike park figure, both as estimates; Brattbakken shows its ski hill's 70 m range from freeride.com as an estimate. In Bulgaria, Borovets (Sitnyakovo Express, 439 m), Bansko (both gondola sections, 601 m) and Pamporovo (both chairlifts to Snezhanka, 356 m) show lift rises from skiresort.com as estimates; Bansko's figure assumes the trails run down to town, which no source confirms. Vitosha shows the 403 m drop of the Laleto downhill track from the 2026 European Championships briefing. Ounasvaara (Finland), Rogla and Soriška planina (Slovenia) show their chairlift's rise from skiresort.com as an estimate; Bikepark Oščadnica (Slovakia) shows the 337 m drop it publishes for its Enduro and Downhill Pro trails. TrailPark Plešivec (Czechia) shows the 291 m drop of its Jelena Extreme trail; Bílá, Říčky and Polevsko (Czechia) and Funäsdalsberget (Sweden) show their lift's rise from skiresort.com as an estimate. Les Karellis (France, from remontees-mecaniques.net), Iso-Syöte (Finland) and Koninki (Poland, both from skiresort.com) do too. Colbricon (Italy) shows the 360 m drop its lift company publishes for the Inventum trail. In Poland, Kasina shows the resort's 293 m for its full-height ski run off the same chairlift, Skolnity the resort's 205 m for its chairlift, and Kurza Góra an estimate of 64 m from skiresort.com, since the resort says only that its slopes drop more than 60 m. Among the nine parks added on 16 December 2026, Bernex (about 400 m, the area figure), Les Habères (218 m) and Monts Jura (the Fierney gondola's 648 m) show lift rises as estimates, Marbachegg's 586 m is an estimate from a tour listing, and Häxutrail Belalp shows its published 773 m; Valbirse, Saas-Fee, Domobianca and San Domenico show none. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
+- **Vertical** is shown where the park or its resort publishes one, or where lift station heights give a fair estimate (249 of 261 parks). A ~ marks an estimate (for example top minus base station heights from the lift company). In Sweden most parks publish no bike vertical, so 11 of the original 14 show the ski area's elevation range from skiresort.info as an estimate, and each card says so. Cerler, Panticosa, Síaréna (Eplény) and the Lillafüred chairlift show top minus base station heights as an estimate too. So do 9 of the 10 Czech parks that publish no vertical, from the lift station heights in lift-world.info, skiresort.com or the resort's own lift data; Monínec uses its Family Trail's 210 m drop, because no station heights were found. Bikepark Kareš has three drag lifts and no source says which carries bikes, so its 92 m assumes the longest. In Scotland, Nevis Range shows the 555 m drop of its World Cup downhill track. Glencoe and Cairngorm show estimates from Wikipedia's station heights: Glencoe's access chairlift (380 m to 720 m), and Cairngorm's funicular from its middle station, where bikes get off, to the base (765 m to 635 m). In Norway, Skimore Drammen shows its chairlift's 269 m rise from skiresort.com, and Hovden shows Mountain Forecast's 353 m bike park figure, both as estimates; Brattbakken shows its ski hill's 70 m range from freeride.com as an estimate. In Bulgaria, Borovets (Sitnyakovo Express, 439 m), Bansko (both gondola sections, 601 m) and Pamporovo (both chairlifts to Snezhanka, 356 m) show lift rises from skiresort.com as estimates; Bansko's figure assumes the trails run down to town, which no source confirms. Vitosha shows the 403 m drop of the Laleto downhill track from the 2026 European Championships briefing. Ounasvaara (Finland), Rogla and Soriška planina (Slovenia) show their chairlift's rise from skiresort.com as an estimate; Bikepark Oščadnica (Slovakia) shows the 337 m drop it publishes for its Enduro and Downhill Pro trails. TrailPark Plešivec (Czechia) shows the 291 m drop of its Jelena Extreme trail; Bílá, Říčky and Polevsko (Czechia) and Funäsdalsberget (Sweden) show their lift's rise from skiresort.com as an estimate. Les Karellis (France, from remontees-mecaniques.net), Iso-Syöte (Finland) and Koninki (Poland, both from skiresort.com) do too. Colbricon (Italy) shows the 360 m drop its lift company publishes for the Inventum trail. In Poland, Kasina shows the resort's 293 m for its full-height ski run off the same chairlift, Skolnity the resort's 205 m for its chairlift, and Kurza Góra an estimate of 64 m from skiresort.com, since the resort says only that its slopes drop more than 60 m. Parks without a figure show "—", sort last, and are left out of both skylines. Feet are converted from the published metres.
 - On 15 December 2026, 46 more parks got a vertical after each figure in a pasted research list was checked against the park's, resort's or lift's own data: a published trail drop where there is one (for example Szczyrk, Malinô Brdo, Engelberg, Davos and Carosello 3000), and otherwise the bike lift's station heights as an estimate. About half the pasted figures did not match their sources and were replaced. Bike Park Bellwald uses the 433 m published for its Vast & Furious trail, Flowtrail Grächen's 358 m is the trail's high point minus its low point, Bikepark Innsbruck uses The Chainless One's 636 m, and Lenzerheide's 402 m is marked as an estimate because its map lists the line drops in one block. Fassa Bike Park and Bikepark Kálnica still show none: Fassa's own pages give drops that don't fit its stated altitude range, and no source says which Kálnica tow carries bikes.
 - Later on 15 December 2026, 18 more parks got a vertical from a second research list, checked the same way. Seven figures held as given (for example Les Angles, Chamrousse, Les Arcs and Turracher Höhe); the rest were replaced, such as Leogang's 75 m practice lift by the 658 m Steinberg Line and Morzine Pleney's single trail by the Pleney gondola's 512 m rise. Bike Republic Sölden shows 806 m from one lift rather than its 1,313 m Long Line, which needs two lifts. Ischgl and Fassa still show none: Ischgl's Velill Trail (about 1,461 m) starts two lifts up, and no source says which Fassa lift reaches the start of its 608 m Infinity line.
 - Later still on 15 December 2026, Trailforks' total vertical was checked for the 38 parks then blank, against each resort's bike-lift heights. The 19 that fit within those heights are shown as estimates naming Trailforks (for example Serre Chevalier, Petzen and Fassa). The figures came in a pasted list, because Trailforks could not be opened from here, so each card asks readers to double-check it. Where the Trailforks figure was more than the lifts can reach (Val Cenis 2,996 m, Méribel 2,067 m and others), the card shows the main bike lift's station heights as an estimate instead, and Val di Sole shows the 1,261 m its tourism board publishes for the La Preda trail. Ischgl, WEXL Trails, Schöneben / Haideralm and Morillon still show none.
@@ -161,6 +161,7 @@ Checked and left out, with the reason:
 - **Benecko** (Czechia): Not yet: a new skills centre and trails are planned (2026 news), but no lift for bikes is stated.
 - **Ramzová, Malá Úpa, Hlinsko, Herlíkovice, Zadov, Deštné v Orlických horách, Pec pod Sněžkou / Černá hora, Javorový vrch** (Czechia): Searched on 13 December 2026; no lift-served bike park found. Herlíkovice, Zadov and Deštné offer bike rentals only, and Černá hora offers e-bikes and scooters.
 - **Bachledka (Bachledova dolina)** (Slovakia): Out of scope as found: the 10-seat cable car carries bikes only for marked cross-country touring loops; no downhill bike park on the official cycling page.
+- **easyLOOP pins checked on 17 December 2026** (from the easyLOOP system's own bike park map, about 70 pins). Added: Bikepark Simonhöhe (the resort's page lists easyLOOP bars), Bollekollen and SkiBikeHike Ulricehamn (pin only), then Combe Saint-Pierre, BikePark Valbirse, Marbachegg, Mühlwald Trails (Zöblen), Heipark Tošovice and Bike Park Bernex. Only Simonhöhe, Combe Saint-Pierre (one listing plus the pin) and the existing Green Hill, Heumödernlift, Miro, Pohorje, Kranjska Gora and similar entries name easyLOOP in their own text; the other badges rest on the pin. Fieberbrunn is covered under Saalbach Hinterglemm (shared lift network). Not added, because no lift-served downhill park could be confirmed: **Bad Marienberg-Unnau / Schorrberg** (Germany; the club lists its bike park as temporarily closed, and the easyLOOP mention is from a rider guide only), **Bikepark Wissen** (Germany; jump and dirt lines, lift use unclear), **Poseka, Ravne** (Slovenia; pedal-up), **Arvika / Rackstadbacken** and **Valfjället** (Sweden; no summer bike lift found), **Heidendorf / GIW** (Switzerland; no bike park found), **Laguiole** (France; summer downhill biking is listed but no lift-served bike park or lift details), **Chalmazel** (France; chairlift used by an enduro circuit and a bike park with jumps, but no lift-served downhill trails confirmed). Leogang, Petzen, Châtel and Avoriaz are already listed; no easyLOOP mention was found on their pages, so they carry no easyLOOP badge. Still unchecked: the operator pins in Romania (Season Hill, Izvoare, Cheile Gradistei, Veverița), Slovakia (Drozdovo), Czechia (Dikram, Opálená), Norway (Nesfjellet, Høgevarde, Skeikampen, Vassfjellet), Sweden (Kisa, Vedbobacken, Bruket, Höstbruksgatan) and Finland, plus Amiata (Italy) and The Lecht (Scotland). **New Zealand:** a search found no easyLOOP installation there; the Ride MTB article only says word of the system reached New Zealand.
 - **Kläppen** (Sweden): Out of scope as found: the gondola carries bikes, but only up to Trollsterleden, a 2 km family gravel loop at the top; no lift-served downhill trails confirmed.
 - **Orsa Grönklitt** (Sweden): Not confirmed: the official page describes only a three-week test of lift-assisted biking (Tuesdays and Thursdays, weeks 29–31) with no year, and a downhill trail still being built.
 - **Gesunda (Gesundaberget)** (Sweden): Not confirmed: no current official source shows the lifts running for bikes; the newest listing found dates from 2020.
@@ -296,11 +297,19 @@ it, or add `--github` to compare what is on GitHub. It prints OK for each block 
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
 
-**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
-dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
-also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
-pump tracks and skills parks are out, whatever the operator calls them. Each guide states
-the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+**Same inclusion rule in all four, and the same "What counts?" list:**
+
+- Chairlifts: yes
+- Gondolas: yes
+- Surface lifts (drag lifts such as T-bars and platters, marked with the Surface Lift badge): yes
+- Funiculars: yes
+- easyLOOPsystem (a tow hook that lets a drag lift pull bikes by the stem): yes, with its own badge in Europe and Canada
+- Shuttles: no
+
+A park is in when one of the "yes" lifts carries bikes up to dedicated downhill trails. Pump
+tracks and skills parks are out, whatever the operator calls them, and so is shuttle-only
+riding (a park that is mostly lift-served and shuttles one lower section stays in). Each guide
+states the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
 and Europe in the note above the map), so a change to the rule goes into all four.
 
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
