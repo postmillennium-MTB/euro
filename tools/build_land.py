@@ -5,7 +5,7 @@ Source: Natural Earth (public domain) 1:50m admin-0 countries and lakes, plus a 
 
 Same structure as CA_LAND_GEO: a FeatureCollection, every geometry a MultiPolygon in
 [lng, lat] rounded to 0.01 deg; countries first (id = ISO2 code, properties.k = 'eu' for
-the 17 guide countries, 'other' for everything else), then lakes (id 'lake', k 'lake').
+the 18 guide countries, 'other' for everything else), then lakes (id 'lake', k 'lake').
 
 Topology-aware simplification: every ring is cut into arcs at junction vertices (where
 three or more borders meet), each shared arc is simplified once, so neighbouring
@@ -25,7 +25,7 @@ FINE = float(sys.argv[3]) if len(sys.argv) > 3 else 0.02
 COARSE = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
 MIN_ISLAND = float(sys.argv[5]) if len(sys.argv) > 5 else 40.0   # km^2
 BOX = box(-30, 26, 62, 75)   # LAND_BOUNDS in index.html; wide enough that the home view never shows the cut edge
-GUIDE = {'CH', 'DE', 'PL', 'FR', 'AT', 'IT', 'SI', 'NO', 'AD', 'FI', 'CZ', 'SK', 'SE', 'ES', 'GB', 'BG', 'HU'}
+GUIDE = {'CH', 'DE', 'PL', 'FR', 'AT', 'IT', 'SI', 'NO', 'AD', 'FI', 'CZ', 'SK', 'SE', 'ES', 'GB', 'BG', 'HU', 'RO'}
 R = 2   # decimals, as CA_LAND_GEO
 
 def km2(g):
