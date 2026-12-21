@@ -41,7 +41,7 @@ Arguments:
 ## Formats (same as the Canada page)
 
 - `EU_LAND_GEO`: FeatureCollection; every geometry a MultiPolygon of [lng, lat] rounded to 0.01.
-  Countries: `id` = ISO2 (Kosovo `XK`), `properties.k` = `"eu"` for CH DE PL FR AT IT SI NO AD FI CZ SK SE ES GB BG HU,
+  Countries: `id` = ISO2 (Kosovo `XK`), `properties.k` = `"eu"` for CH DE PL FR AT IT SI NO AD FI CZ SK SE ES GB BG HU RO,
   `"other"` for the rest; guide countries first. Lakes: `id` = `"lake"`, `k` = `"lake"`, last.
   CSS class becomes `land-eu` (instead of `land-ca`) via `'land-' + f.properties.k`.
 - `EU_CITIES`: `[[name, lat, lng, minZoom], ...]`, minZoom 4 to 7, UTF-8 names as Natural Earth's `name`.
