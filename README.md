@@ -9,7 +9,7 @@ Last update: 22 December 2026 (Nesfjellet Bike Park, Høgevarde Trail Centre and
 
 A single-file interactive guide to mountain bike parks in Europe where a lift carries your bike up. It is built from the [New Zealand guide](https://github.com/postmillennium-MTB/kiwi), itself built from the [Canada lift-served parks guide](https://github.com/postmillennium-MTB/Canada-mtb-parks), and shares their layout, themes and much of their code (see Sister guides below).
 
-- Country-by-country park cards: vertical, trails, season, lift, badges, and a data line showing how well each card's figures are verified, what couldn't be confirmed, when it was last checked and the sources behind it
+- Country-by-country park cards: vertical, trails, lift, badges, and a data line showing how well each card's figures are verified, what couldn't be confirmed, when it was last checked and the sources behind it
 - Map of Europe with country-coloured park pins and shaded terrain, built into the file (no tile server)
 - **Stats** view: rank the parks by vertical drop or trail distance, or filter by badge (World Cup venues, lift passes, drag lifts…)
 - **Mountain** view, three styles picked with the Style buttons and remembered on the device:
