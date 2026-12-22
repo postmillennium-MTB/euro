@@ -2173,7 +2173,7 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   <h1 class="hero-title" id="hero-title">Europe <em>MTB Parks</em> Guide</h1>
   <div class="hero-sub">
     <!-- placeholder text only: applyStaticText() overwrites these with counts computed from PARKS -->
-    <span class="hero-pill" id="hero-pill-parks">275 lift-served parks</span>
+    <span class="hero-pill" id="hero-pill-parks">276 lift-served parks</span>
     <span class="hero-pill" id="hero-pill-provs">18 countries</span>
   </div>
 <!-- SISTER GUIDES ROW (shared) ─────────────────────────────────────────
@@ -6149,6 +6149,28 @@ const PARKS = [
     sources:[
       {label:"nesfjellet.no (bike park)", url:"https://nesfjellet.no/en/bike-park"},
       {label:"nesfjellet.no (second season, 2026)", url:"https://nesfjellet.no/nb/andre-sesong-med-nesfjellet-bike-park-utviklingen-fortsetter"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+    ] },
+
+  { id:277, province:'NO', slug:'hogevarde-trail-centre',
+    name:{en:"Høgevarde Trail Centre"},
+    city:{en:"Flå, Buskerud (Hallingdal)"},
+    coords:[60.3386, 9.5040], vertM:233, vertFt:764, vertEst:false, trailsLabel:"6",
+    season:{en:"2026: bike lift Saturdays and Sundays 10:00–16:00, by booking; shuttle Wednesday to Sunday from 20 June to 16 August, then weekends into late September, with autumn-holiday days to 4 October"},
+    lift:{en:"Fjellheisen, fitted with the easyLOOP system, to the top of the red Battle Scar trail; shuttle bus between the office, Heimseter, Forkbeard and the Fjellpark"},
+    badges:["new", "surf", "loop", "lim"],
+    note:{en:"Trail centre beside the Høgevarde ski hill, with six graded trails from green to red and over 20 km of finished trail in all, including an 18 km trail from the Fjellpark down to Gulsvik whose last section opened in summer 2025. The lift carries riders and bikes to the top of Battle Scar (2.3 km, 233 m down), and the shuttle reaches the rest of the network, so no one has to pedal up. Bike rental and a café at the base."},
+    url:"https://hogevarde.no/se-og-gjore/sykkel/",
+    mapUrl:null,
+    trailCount:6, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-22',
+    unconfirmed:{en:"The resort's ticket shop, which holds the summer hours, had switched to winter pages and could not be read on 22 December, so the 2026 hours come from a summary of that page and a search snippet, and they differ on when the shuttle season ends (27 September in one, 24 September plus the autumn holiday to 4 October in the other). That the lift carries bikes, and the easyLOOP system, rest on Hallingdal Rides (rides.no), whose page is undated, and on the resort's own wording (\"lift-based cycling\") and trail map; no page on hogevarde.no names easyLOOP, and the Surface Lift badge assumes a drag lift, since easyLOOP is a tow system and the resort's winter page lists saucer lifts. The 2.3 km and 233 m figures are Battle Scar's own trail card (the lift's rise is not published), and only Battle Scar is stated to start at the lift. The six trails are those on the resort's 2025 trail map. Coordinates are Komoot's pin for the Fjellpark."},
+    sources:[
+      {label:"hogevarde.no (Trail Centre)", url:"https://hogevarde.no/se-og-gjore/sykkel/"},
+      {label:"hogevarde.no (2025 trail map)", url:"https://hogevarde.no/content/uploads/2025/08/trail_map_hogevarde2025.png"},
+      {label:"rides.no (Hallingdal Rides: lift and shuttle)", url:"https://www.rides.no/heisogshuttle"},
+      {label:"hogevarde.skiperformance.com (summer hours)", url:"https://hogevarde.skiperformance.com/no/sommer/support/service"},
+      {label:"visitnorway.com (Battlescar)", url:"https://www.visitnorway.com/listings/battlescar/260748/"},
       {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
