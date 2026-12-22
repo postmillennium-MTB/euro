@@ -2173,7 +2173,7 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
   <h1 class="hero-title" id="hero-title">Europe <em>MTB Parks</em> Guide</h1>
   <div class="hero-sub">
     <!-- placeholder text only: applyStaticText() overwrites these with counts computed from PARKS -->
-    <span class="hero-pill" id="hero-pill-parks">276 lift-served parks</span>
+    <span class="hero-pill" id="hero-pill-parks">278 lift-served parks</span>
     <span class="hero-pill" id="hero-pill-provs">18 countries</span>
   </div>
 <!-- SISTER GUIDES ROW (shared) ─────────────────────────────────────────
@@ -6174,6 +6174,25 @@ const PARKS = [
       {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
+  { id:278, province:'NO', slug:'skeikampen-bike-park',
+    name:{en:"Skeikampen Bike Park"},
+    city:{en:"Skeikampen, Gausdal, Innlandet (near Lillehammer)"},
+    coords:[61.3376, 10.0847], vertM:null, vertFt:null, vertEst:false, trailsLabel:"1+",
+    season:{en:"Summer 2026: the lift mainly runs Fridays to Sundays; 24 July – 9 August Friday–Sunday 10:00–16:00, 15–16 August Saturday and Sunday 10:00–16:00, 1–3 and 8–10 October Thursday–Saturday 10:00–16:00; the chairlift to the top also ran on Saturdays in July"},
+    lift:{en:"Aidonheisen, fitted with the easyLOOP system so riders are towed up seated on their bikes; the chairlift to the top also ran on Saturdays in July"},
+    badges:["new", "surf", "loop", "lim"],
+    note:{en:"New lift-access bike park around the Aidon lift, which finished a lift-based flow trail in summer 2026, the blue Valkyries Flight. A red flow trail with jumps, Asgaard Express, was being built from the top of the lift, with a natural enduro trail beside it, and the park also has an e-bike enduro zone (two blue and two red trails), improved enduro trails by the Torbjørnheisen lift, a skills park and a pump track. Day passes and rental through Skei Ski & Bike."},
+    url:"https://ski-and-bike.com/bikepark/bike-park",
+    mapUrl:null,
+    trailCount:null, trailKm:null, trailKmEst:false,
+    conf:'v', checked:'2026-12-22',
+    unconfirmed:{en:"No vertical, trail lengths or lift station heights are published. Valkyries Flight is the only lift-based trail the operator says was finished in 2026: Asgaard Express was hoped for before the autumn-holiday week and the page does not say it opened, and it does not say where the e-bike zone sits in relation to the lifts. The Aidon lift's type is not named; the Surface Lift badge assumes a drag lift, since easyLOOP is a tow system and the page lists the chairlift separately. The resort's own pages (skeikampen.no) describe only a family trail, pump track, jumps and skills zone beside the Ole Ekspress lift and do not mention this park. Coordinates are the resort pin (the Høyfjellstunet hotel) on the easyLOOP system's map, not the lift base."},
+    sources:[
+      {label:"ski-and-bike.com (Skeikampen Bike Park)", url:"https://ski-and-bike.com/bikepark/bike-park"},
+      {label:"skeikampen.no (bike rental)", url:"https://skeikampen.no/en/activities/spring-summer-autumn/cycling/bike-rental/"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+    ] },
+
   // ─── POLAND ────────────────────────────────────────────────────────────
 
   { id:153, province:'PL', slug:'pkl-bike-park-mosorny-gron',
@@ -6826,6 +6845,27 @@ const PARKS = [
       {label:"snowparadise.sk", url:"https://snowparadise.sk/leto/atrakcie/bike-park/"},
       {label:"snowparadise.sk", url:"https://snowparadise.sk/leto/"},
       {label:"rcdb.com", url:"https://rcdb.com/13280.htm"}
+    ] },
+
+  { id:279, province:'SK', slug:'bike-park-drozdovo',
+    name:{en:"Bike Park Drozdovo"},
+    city:{en:"Drozdovo, near Nová Baňa (Pohronský Inovec), Banská Bystrica Region"},
+    coords:[48.4290, 18.5530], vertM:null, vertFt:null, vertEst:false, trailsLabel:"10",
+    season:{en:"Weekends: Saturday and Sunday 10:00–16:00 in spring and autumn, 10:00–17:00 in July and August; closed in bad weather"},
+    lift:{en:"Ski-resort lift, with the bike park's lower lift station at the base (a drag lift, per a bike park directory)"},
+    badges:["surf", "loop", "lim"],
+    note:{en:"Small ski resort's downhill park with ten one-way trails: the easy Kids and Kršle trails, the moderate Loksova, the demanding Inovec, Enduro, Drozdovo and Jalapeňos trails, and the expert-only Freeride, Airline and Expert trails. A full-day ticket was €15 for adults and €10 for children under 12 on the park's page in December 2026."},
+    url:"https://drozdovo.eu/en/bike-park",
+    mapUrl:null,
+    trailCount:10, trailKm:null, trailKmEst:false,
+    conf:'m', checked:'2026-12-22',
+    unconfirmed:{en:"The park's own pages give the trails, hours and prices and name a lower lift station, but do not say what kind of lift it is; the drag lift comes from BikeParksMap, which also lists seven trails of about 800 m where the park lists ten. No vertical is published (third-party listings give about 100 m). The easyLOOP badge rests on the ski centre's pin on the easyLOOP system's map; no page read names the system. A 2024 Komoot visitor tip also describes a separate ski and cycle lift. Coordinates are that pin."},
+    sources:[
+      {label:"drozdovo.eu (bike park)", url:"https://drozdovo.eu/en/bike-park"},
+      {label:"drozdovo.eu (bike park rules)", url:"https://drozdovo.eu/en/bike-park/pravidla"},
+      {label:"bikeparksmap.eu", url:"https://www.bikeparksmap.eu/cs/parks/bike-park-drozdovo"},
+      {label:"komoot.com (visitor tip, August 2024)", url:"https://www.komoot.com/highlight/6863869"},
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
     ] },
 
   // ─── SLOVENIA ──────────────────────────────────────────────────────────
