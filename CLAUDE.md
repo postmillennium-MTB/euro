@@ -30,6 +30,13 @@ page needs at runtime.
   `fmtNum()`, dates through `formatChecked()`, counts through `plural()`. `LANGS` lists
   the languages; the menu (`#lang-select`) stays hidden until it has two. Don't add a
   language until Jon says so. `node tools/check-langs.js xx` lists what a language lacks.
+- **No season dates on the cards** (Jon, December 2026): exact dates change every year and
+  are too hard to keep current, so the card has no Season line and readers follow the park's
+  website. `season` stays in each park's data as research notes only; don't put it back on
+  the card.
+- **Icons:** Lucide first, then Tabler, then Material Symbols (see README, "Icons"), as
+  inline SVG. Badge icons live in `BADGE_ICON` next to `BADGE_ORDER`; badge labels are plain
+  text, no emoji. The only emoji kept are deliberate marks in the top bars (Canada's moose, NZ's kiwi).
 
 ## Sister guides (four PMR park guides)
 
