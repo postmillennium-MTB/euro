@@ -18,6 +18,9 @@ page needs at runtime.
   with an estimated vertical drop carry `vertEst` and show a "~" before the number.
   Every vertical also carries `vertKind` (one of `VERT_KINDS`: trail, lift, area, tf, pub),
   shown under the figure; set it whenever you add or change a vertical.
+  Optional `trailRunKm` and `liftBaseM`/`liftTopM` feed the Steepness fan and Altitude
+  columns. The Mountain style grid and its five Europe-only styles sit outside the shared
+  Mountain block, so that block still matches the other three guides.
 - **PMR site page:** postmillenniumrenaissance.com/euro/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `euro/`).
 - **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so links
