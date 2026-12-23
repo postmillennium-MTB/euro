@@ -10540,6 +10540,7 @@ function drawFan(parks, W) {
   var maxKm = Math.max.apply(null, parks.map(function(p) { return p.trailRunKm; })) * 1.04;
   var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(function(p) { return p.vertM; }));
   var H = Math.round(T0 + B + maxV * sx * ex + 10);
+  if (R > 100) H = Math.max(H, T0 + B + 16 + parks.length * 13);   // room for one label line per trail
   var X = function(m) { return L + m * sx; }, Y = function(m) { return H - B - m * sx * ex; };
   var html = '', u = T[lang].unit, stepKm = imp ? 1 / KM_TO_MILES : 2;     // a grid line every mile or every 2 km
   for (var i = 0; i * stepKm <= maxKm; i++) {
