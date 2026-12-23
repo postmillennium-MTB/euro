@@ -2533,7 +2533,7 @@ let statsKind = '';     // '' or one of VERT_KINDS: Stats shows only that kind o
 let badgeFilter = '';   // '' | a BADGE_ORDER key | 'nodrag': the Badge menu beside the filters
 let cardSort = 'guide'; // one of CARD_SORTS: order of the cards inside each country
 let baseCampSlug = '';  // park picked in the Base camp tab
-let baseCampKm = BASECAMP_DEFAULT_KM;
+let baseCampKm = 0;     // circle size in km; 0 until first used, then BASECAMP_DEFAULT_KM (declared below)
 let baseCampCircle = null;  // Leaflet circle drawn by "Show on map"
 let compareSet = [];    // slugs in the compare tray, in the order added
 let descentLaps = 1;    // laps of each park in the Classic view's descent stack
@@ -11101,6 +11101,7 @@ function renderBaseCamp() {
   const box = document.getElementById('basecamp-widget');
   if (!box || box.hidden) return;
   const tx = T[lang], b = tx.baseCamp;
+  if (!baseCampKm) baseCampKm = BASECAMP_DEFAULT_KM;
   const pool = baseCampPool();
   const base = parkBySlug(baseCampSlug);
   const r = formatKm(baseCampKm);
