@@ -2493,9 +2493,9 @@ const T = {
     mapNoteMore: `Parks served by a drag lift carry the Surface Lift badge, and those using the easyLOOP system carry an easyLOOP badge. Pump tracks and trail centres without a bike lift are left out, and so is shuttle-only riding. This edition covers eighteen countries. Switzerland, Germany, Poland and France were researched most; the other fourteen countries had fewer research passes, so their lists are more likely to miss a smaller park. In the United Kingdom most bike parks, BikePark Wales and Antur Stiniog among them, take riders up by van or tractor, which counts as shuttle uplift, so only the Scottish resorts with a lift for bikes are listed.`,
     liftIcons: { funicular: 'Funicular', gondola: 'Gondola or cable car' },
     potd: { label: 'Bike park of the day', show: 'Show this park in the list', aria: 'Bike park of the day: {name}' },
-    footerNote: `Last checked 20 December 2026. Figures come from each park's own website (linked on every card). Where a park doesn't publish a figure, we use race reports, regional tourism sites and mountain bike media. Each card shows how well its figures are verified and lists anything not yet confirmed.<br><br>
-    This guide will have errors and gaps, and some parks may be missing. Trail counts, vertical and season dates change, so check with the park before you travel. Imperial figures are converted from the published metres, and map pins are approximate.<br><br>
-    Also see the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US</a>, <a href="https://www.postmillenniumrenaissance.com/parks-ca/" target="_blank" rel="noopener">Canada</a> and <a href="https://www.postmillenniumrenaissance.com/kiwi/" target="_blank" rel="noopener">New Zealand</a> lift-served bike park guides.`,
+    footerNote: `Last checked {date}. Figures come from each park's own website (linked on every card). Where a park doesn't publish a figure, we use race reports, regional tourism sites and mountain bike media. Each card shows how well its figures are verified and lists anything not yet confirmed.<br><br>
+    This guide will have errors and gaps, and some parks may be missing. Trails, lifts and opening dates change from year to year, so check the park's own website before you travel. Imperial figures are converted from the published metres, and map pins are approximate.<br><br>
+    Also see the <a href="https://www.postmillenniumrenaissance.com/usa/" target="_blank" rel="noopener">US</a>, <a href="https://www.postmillenniumrenaissance.com/canada/" target="_blank" rel="noopener">Canada</a> and <a href="https://www.postmillenniumrenaissance.com/kiwi/" target="_blank" rel="noopener">New Zealand</a> lift-served bike park guides.`,
     noResults: 'No parks match your filters.',
     /* per-card buttons and the Favorites filter; copyText fills {name} {city} {country} {vertLabel} {vert} {trailsLabel} {trails} {guide} {url} */
     card: { favAdd: 'Add to favorites', favRemove: 'Remove from favorites', share: 'Copy a link to this park',
@@ -8821,7 +8821,9 @@ function applyStaticText() {
   document.getElementById('map-note').innerHTML = CABLE_CAR_ICON + fill(tx.mapNote, counts)
     + '<details class="map-note-more"' + (mnWasOpen ? ' open' : '') + '><summary>' + tx.mapNoteMoreLabel + chevronPair() + '</summary><p>' + fill(tx.mapNoteMore, counts) + '</p></details>';
   renderParkOfTheDay();
-  document.getElementById('footer-note').innerHTML = tx.footerNote;
+  /* the footer's "Last checked" date is the newest card check, so it can't fall behind the data */
+  const newestCheck = PARKS.reduce((m, p) => (p.checked && p.checked > m ? p.checked : m), '');
+  document.getElementById('footer-note').innerHTML = fill(tx.footerNote, { date: formatChecked(newestCheck) });
   document.getElementById('texture-credit').textContent = tx.textureCredit;
   document.getElementById('map-credit').innerHTML = tx.mapCredit;
   localizeThemeDots();
