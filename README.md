@@ -280,6 +280,31 @@ The countries with 10 to 20 parks (Czechia, Sweden and Poland) were searched aga
 
 Outside the guide's 17 countries, lift-served parks were found at Kopaonik (Serbia, six-seat chairlift with bike racks, three trails), Jahorina (Bosnia and Herzegovina, Poljice gondola, one 3 km trail) and Postăvarul in Poiana Brașov (Romania, chairlift access from 2025). Adding a country needs its coat of arms, colours and map bounds, so these wait for a decision. Romania was added on 21 December 2026 at Jon's request; Serbia and Bosnia and Herzegovina still wait.
 
+## How park cards are written
+
+The standard for all four PMR park guides (USA, Canada, New Zealand and Europe), set by the
+author in December 2026. It starts with the German parks in the Europe guide; the other cards
+follow later.
+
+**Voice.** The author's own, "redfoxrun" (their Pinkbike handle): plain, short, data-first
+sentences that say what is not known. Never invent ride experiences, and never write as if the
+author rode somewhere unless they say so.
+
+**What makes a park different.** Cover what applies and skip what doesn't:
+
+- the nearest big city, and how far it is in a straight line
+- a lift worth knowing about, such as a funicular or an easyLOOP
+- a well-known racer from the town or the area
+- bike and component makers nearby (in Germany, for example, YT, Tune, Intend, Rohloff,
+  Trickstuff, Sixpack Racing, Newmen, 77designz and Reverse Components)
+- races, festivals and local history or geography (for example, whether a French park is in
+  Alsace or Lorraine)
+
+For more European makers, start with [Pinkbike's round-up of little-known continental
+manufacturers](https://www.pinkbike.com/news/round-up-16-little-known-continental-european-manufacturers-making-exciting-stuff.html).
+
+**Sources.** Every claim needs one that can be checked. If there is none, leave the claim out.
+
 ## Working with Claude on this file
 
 - All data sits in one block at the top of the script: `THEMES`, `BADGE_ORDER`, `T` (all interface text), `PARKS`, `PROVINCES`. Logic follows.

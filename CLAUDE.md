@@ -43,6 +43,9 @@ page needs at runtime.
   inline SVG. Badge icons live in `BADGE_ICON` next to `BADGE_ORDER`; badge labels are plain
   text, no emoji. The only emoji kept are deliberate marks in the top bars (Canada's moose, NZ's kiwi).
 
+- **Card text** (all four guides): new or rewritten park text follows "How park cards are written"
+  in the README (Jon's standard, December 2026).
+
 ## Sister guides (four PMR park guides)
 
 This is one of four PMR lift-served bike park guides by the same author:
