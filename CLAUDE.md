@@ -93,7 +93,7 @@ are changed in all four at once.
 
 | Idea | Where it lives | Notes |
 |---|---|---|
-| Spike map, Summit crown, Classic chart | the shared Mountain block, all four | Europe's **mini Mountain card** (small spike map that fades to the crown every 7 s, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
+| Spike map, Summit crown, Classic chart | the shared Mountain block, all four | Europe's **mini Mountain card** (previews of the eight Mountain styles fading in turn, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
 | Road trips, cross-border snapshot, park sync | USA + Canada only (`tools/sync-other-parks.js`, `build-road-network.py`, `park-access.geojson`) | Europe has its own network builder (`tools/build_road_network_eu.py`, `check_roads.py`) adapted from Canada's |
 | Colour checks | Canada/USA `tools/check-trip-colours.js`; Europe `tools/check_colors.py` | Same standard everywhere: numbers, not eyes |
 | Baked-in hillshade (no tile server) | Europe and New Zealand `tools/build_relief.py` | Terrarium tiles; the USA and Canada maps use flat vector land only |

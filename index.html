@@ -1660,9 +1660,9 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 }
 
 /* ════════════════════════════════════ STORY + MINI MOUNTAIN CARD (Europe trial, Dec 2026)
-   The story bar takes the left half of the row; the right half is a small Spike map that
-   fades to the Summit crown every 7 s. Tapping it opens the Mountain tab in the style showing.
-   Stacks on phones. Code: MINI MOUNTAIN CARD in the script. */
+   The story bar takes the left half of the row; the right half is a small preview that fades
+   through the Mountain tab's eight styles. Tapping it opens the Mountain tab in the style
+   showing. Stacks on phones. Code: MINI MOUNTAIN CARD in the script. */
 .story-row {
   max-width: 860px; margin: 0 auto 1.5rem; padding: 0 1.25rem;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; align-items: start;
@@ -1686,6 +1686,10 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 .mini-mv-layer svg { display: block; width: 100%; height: 100%; pointer-events: none; }
 /* the land fades out at its edges instead of ending in a hard border */
 #mini-mv-svg-spikes { -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 55%, #000 55%, transparent 100%); }
+/* the Classic preview borrows the peak chart's drawing, so it needs that chart's colour variables */
+#mini-mv-classic { --pk-text: var(--text); --pk-line: var(--border-lit); }
+/* the previews sit on the page itself, so lines that separate shapes take the page colour */
+.mini-mv .xs-svg .xs-ridge, .mini-mv .xs-svg .xs-group { stroke: var(--bg); }
 .mini-mv-cap {
   box-sizing: border-box; position: relative; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between;
   gap: 0.5rem; padding: 0.3rem 0.25rem; background: none;
@@ -2428,10 +2432,7 @@ body.has-compare-tray .footer { padding-bottom: 5.5rem; }
 </details>
 </div><!-- /story-col -->
 <button type="button" class="mini-mv" id="mini-mv" onclick="miniMvOpen()">
-  <span class="mini-mv-stage">
-    <span class="mini-mv-layer is-on" id="mini-mv-spikes" aria-hidden="true"><svg id="mini-mv-svg-spikes" preserveAspectRatio="xMidYMid meet"></svg></span>
-    <span class="mini-mv-layer" id="mini-mv-crown" aria-hidden="true"><svg id="mini-mv-svg-crown" preserveAspectRatio="xMidYMid meet"></svg></span>
-  </span>
+  <span class="mini-mv-stage" id="mini-mv-stage"></span><!-- one layer per style, built by miniMvInit -->
   <span class="mini-mv-cap"><span id="mini-mv-name">Spike map</span><span id="mini-mv-go">Open</span></span>
 </button>
 </div><!-- /story-row -->
@@ -2861,14 +2862,14 @@ const T = {
     /* Mountain style grid (two rows of four) and the five Europe-only styles */
     styleGridLabel: 'Mountain style',
     styles: {
-      spikes:   { label: 'Spikes',   desc: 'Spike map: a tilted map with a spike rising from each park' },
-      crown:    { label: 'Crown',    desc: 'Summit crown: a ring of peaks grouped by country' },
-      classic:  { label: 'Classic',  desc: 'Classic: pick parks for a side-by-side skyline' },
-      ridge:    { label: 'Ridges',   desc: 'Ridgeline: one ridge per country, north at the back' },
-      columns:  { label: 'Columns',  desc: 'Country columns: a dot for each park, grouped by country' },
-      mosaic:   { label: 'Mosaic',   desc: 'Country mosaic: tiles sized by vertical, grouped by country' },
-      fan:      { label: 'Fan',      desc: 'Steepness fan: each trail’s length against its drop' },
-      altitude: { label: 'Altitude', desc: 'Altitude columns: each bike lift from bottom to top station' }
+      spikes:   { label: 'Spikes',   name: 'Spike map', desc: 'Spike map: a tilted map with a spike rising from each park' },
+      crown:    { label: 'Crown',    name: 'Summit crown', desc: 'Summit crown: a ring of peaks grouped by country' },
+      classic:  { label: 'Classic',  name: 'Classic', desc: 'Classic: pick parks for a side-by-side skyline' },
+      ridge:    { label: 'Ridges',   name: 'Ridgeline', desc: 'Ridgeline: one ridge per country, north at the back' },
+      columns:  { label: 'Columns',  name: 'Country columns', desc: 'Country columns: a dot for each park, grouped by country' },
+      mosaic:   { label: 'Mosaic',   name: 'Country mosaic', desc: 'Country mosaic: tiles sized by vertical, grouped by country' },
+      fan:      { label: 'Fan',      name: 'Steepness fan', desc: 'Steepness fan: each trail’s length against its drop' },
+      altitude: { label: 'Altitude', name: 'Altitude columns', desc: 'Altitude columns: each bike lift from bottom to top station' }
     },
     xs: {
       ridgeIntro: 'One ridge per country, north at the back and south at the front. Each peak is a park, placed west to east, its height its vertical on one shared scale.',
@@ -10335,7 +10336,8 @@ window.addEventListener('resize', function() {
    keys to the shared MOUNTAIN_STYLES list, re-reads the saved choice, and swaps the shared
    Style buttons for an icon grid of all eight styles (two rows of four).
    To add a style: draw function in EXTRA_STYLES, its key in STYLE_GRID, an icon in
-   STYLE_ICONS, and label, desc, intro and aria text in T.en.styles and T.en.xs.
+   STYLE_ICONS, label, name, desc, intro and aria text in T.en.styles and T.en.xs, and a
+   preview size in MINI_MV_SIZE (the mini Mountain card cycles through STYLE_GRID).
    Every style takes the parks with a vertical that pass the current search and filters
    (MV.parks) and draws on the guide-wide scale (mvMaxVert), like Spikes and Crown. */
 var STYLE_GRID = ['spikes', 'crown', 'classic', 'ridge', 'columns', 'mosaic', 'fan', 'altitude'];
@@ -10382,8 +10384,8 @@ function useStyleGrid(container) {
   if (bar) bar.outerHTML = styleGridHtml();
 }
 
-function xsParks(key) {
-  var ps = MV.parks();
+function xsParks(key, from) {   // from: the list to narrow; default, what the search and filters leave
+  var ps = from || MV.parks();
   if (key === 'fan') ps = ps.filter(function(p) { return p.vertKind === 'trail' && p.trailRunKm; });
   if (key === 'altitude') ps = ps.filter(function(p) { return p.liftBaseM != null && p.liftTopM != null; });
   return ps;
@@ -10442,18 +10444,19 @@ function xsAxis(L, W, Y, topM, zeroLabel) {
 function xsTopM(maxM) { var step = xsStep(); var d = Math.ceil(xsDisp(maxM) / step) * step; return units === 'imperial' ? d / FT_PER_M : d; }
 
 /* 1. Ridgeline: one ridge per country, northernmost at the back. */
-function drawRidge(parks, W0) {
+function drawRidge(parks, W0, o) {   // o.gap: tighter baselines (the mini card)
+  var gap = (o && o.gap) || XS_RIDGE_GAP;
   var W = Math.max(W0, XS_RIDGE_MIN_W), L = W0 < XS_NARROW ? 40 : 96, x0 = XS_RIDGE_LON[0], x1 = XS_RIDGE_LON[1];
   var k = XS_RIDGE_AMP / mvMaxVert(), sig = XS_RIDGE_SIGMA;
   var lat = function(c) { var ps = parks.filter(function(p) { return p.province === c; }); return ps.reduce(function(a, p) { return a + p.coords[0]; }, 0) / ps.length; };
   var cs = xsCountries(parks).sort(function(a, b) { return lat(b) - lat(a); });
   var first = parks.filter(function(p) { return p.province === cs[0]; });
   var top = 14 + Math.max.apply(null, first.map(function(p) { return p.vertM; })) * k;
-  var H = Math.round(top + XS_RIDGE_GAP * (cs.length - 1) + 24);
+  var H = Math.round(top + gap * (cs.length - 1) + 24);
   var X = function(l) { return L + (l - x0) / (x1 - x0) * (W - L - 10); };
   var paths = '', marks = '', labels = '';
   cs.forEach(function(c, ci) {
-    var base = top + ci * XS_RIDGE_GAP, ps = parks.filter(function(p) { return p.province === c; });
+    var base = top + ci * gap, ps = parks.filter(function(p) { return p.province === c; });
     var d = 'M' + L + ' ' + base;
     for (var px = L; px <= W - 10; px += 2) {
       var l = x0 + (px - L) / (W - L - 10) * (x1 - x0), h = 0;
@@ -10470,8 +10473,8 @@ function drawRidge(parks, W0) {
 }
 
 /* 2. Country columns: a dot per park, columns ordered by median, bar at the median. */
-function drawColumns(parks, W) {
-  var H = 440, L = 48, B = W < XS_NARROW ? 40 : 76, T0 = 10;
+function drawColumns(parks, W, o) {   // o.H, o.B: height and room for country names (the mini card)
+  var H = (o && o.H) || 440, L = 48, B = o && o.B != null ? o.B : (W < XS_NARROW ? 40 : 76), T0 = 10;
   var med = function(ps) { var s = ps.map(function(p) { return p.vertM; }).sort(function(a, b) { return a - b; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   var by = function(c) { return parks.filter(function(p) { return p.province === c; }); };
   var cs = xsCountries(parks).sort(function(a, b) { return med(by(b)) - med(by(a)); });
@@ -10632,19 +10635,17 @@ function xsShowInfo() {
   });
 })();
 
-/* Park → chart item for the shared peak chart (renderPeakChart, below). */
-function drawMountainStage(fresh) {
-  var stage = document.getElementById('mountain-stage');
-  if (!stage) return;
-  var tx = T[lang];
+/* Park → chart item for the shared peak chart (renderPeakChart, below). `fresh` marks the
+   peaks that get the one-off shimmer. */
+function mountainItems(ids, fresh) {
   var metric = metricFor(MOUNTAIN_METRIC);
   /* true to the map: west \u2192 east by actual longitude, so the Pyrenees
      land leftmost and Finland rightmost regardless of click order */
-  var parks = sortWestToEast(mountainSelected.map(function(id) {
+  var parks = sortWestToEast(ids.map(function(id) {
     return PARKS.find(function(p) { return p.id === id; });
   }).filter(Boolean));
   var batch = 0;
-  var items = parks.map(function(park) {
+  return parks.map(function(park) {
     var name = park.name[lang] || park.name.en;
     var text = metric.format(park);
     var isNew = !!(fresh && fresh[park.id]);
@@ -10662,6 +10663,13 @@ function drawMountainStage(fresh) {
       delay: isNew ? Math.min(batch++ * 12, 80) / 100 : 0
     };
   });
+}
+
+function drawMountainStage(fresh) {
+  var stage = document.getElementById('mountain-stage');
+  if (!stage) return;
+  var tx = T[lang];
+  var items = mountainItems(mountainSelected, fresh);
   renderPeakChart(stage, items, {
     onToggle: toggleMountainPark,
     hint: tx.mountainRemove,
@@ -11841,18 +11849,31 @@ document.getElementById('theme-dots').addEventListener('click', function(e) {
 fillMissingFromEnglish();
 
 /* ══════════════════════════════════════════════════ MINI MOUNTAIN CARD (Europe trial, Dec 2026)
-   NOT part of the shared Mountain block. A small Spike map beside the story bar that fades to the
-   Summit crown every 7 s; a tap opens the Mountain tab in whichever style is showing. It draws with
-   the shared drawSpikeMap / drawSummitCrown, so it follows their improvements; those read the big
-   chart's state (zoom, tilt, frame), so the state is saved and put back around each draw. Labels,
-   the scale and tap targets are stripped (the whole card is one button). If this works well it can
-   move into the shared block for all four guides. */
-var MINI_MV = { styles: ['spikes', 'crown'], i: 0, timer: null, tilt: 62, frame: 'alps',
-  maxVert: 1400 };   // parks above this (metres) are left out of the mini card: a few resort-wide figures would dwarf the rest
+   NOT part of the shared Mountain block. A small preview beside the story bar that fades through
+   every style in STYLE_GRID, in the grid's order; a tap opens the Mountain tab in whichever is
+   showing. Each preview is the real chart (the shared drawSpikeMap, drawSummitCrown and
+   renderPeakChart, and the EXTRA_STYLES draw functions), so it follows their improvements.
+   Labels, tap targets and backdrops are stripped (the whole card is one button). A preview is
+   drawn just before it is first shown, so page load still draws only the first.
+   If this works well it can move into the shared block for all four guides. */
+var MINI_MV = { i: 0, timer: null,
+  holdMs: 5000,          // time each style stays up, including the 1.4 s fade (.mini-mv-layer)
+  tilt: 62, frame: 'alps',                                          // spike map preview
+  maxVert: 1400 };       // spikes and crown only: parks above this (metres) are left out, or a few resort-wide figures dwarf the rest
 
-function miniMvDraw() {
-  var card = document.getElementById('mini-mv');
-  if (!card || typeof drawSpikeMap !== 'function') return;
+/* What each Europe-only style is asked to draw at, from the card's width-to-height ratio `a`,
+   so the drawing comes out about the card's shape: [width, options]. */
+var MINI_MV_SIZE = {
+  ridge:    function(a) { return [Math.round(380 * a), { gap: 14 }]; },       // ridges packed closer than on the tab
+  columns:  function(a) { return [Math.round(300 * a), { H: 300, B: 4 }]; },  // shorter, no room for country names
+  mosaic:   function(a) { return [Math.round(520 * a)]; },
+  fan:      function()  { return [XS_NARROW - 20]; },                         // under XS_NARROW: no trail labels
+  altitude: function(a) { return [Math.round(420 * a)]; }
+};
+
+/* Spike map and Summit crown: the shared code draws them. It reads the big chart's zoom, tilt,
+   frame and park list, so those are saved and put back around the draw. */
+function miniMvShared(svg, st) {
   var all = MV.all;
   var parks = all().filter(function(p) { return MV.vertM(p) <= MINI_MV.maxVert; });
   var saved = { zoom: mvZoom, tilt: mvTilt, frame: mvFrame };
@@ -11861,21 +11882,17 @@ function miniMvDraw() {
   if (realCore) realCore.id = 'mv-core-hold';       // drawSummitCrown writes into #mv-core
   if (realClip) realClip.id = 'mv-clip-hold';
   try {
-    MINI_MV.styles.forEach(function(st) {
-      var svg = document.getElementById('mini-mv-svg-' + st), stage = svg.parentNode;
-      if (!stage.clientWidth) return;
-      if (st === 'spikes') {
-        mvZoom = { k: 1, u: 0.5, v: 0.5, frame: null }; mvTilt = MINI_MV.tilt; mvFrame = MINI_MV.frame;
-        drawSpikeMap(svg, parks, null);
-      } else {
-        drawSummitCrown(svg, parks, null);
-      }
-      svg.innerHTML = svg.innerHTML.replace(/mv-clip/g, 'mini-clip-' + st);   // ids must stay unique in the page
-      Array.prototype.slice.call(svg.querySelectorAll('.mv-hit, text')).forEach(function(el) { el.remove(); });
-      var sc = svg.querySelector('g[aria-hidden="true"]'); if (sc) sc.remove();   // the scale box
-      var bg = svg.querySelector('rect[fill="var(--map-water)"]'); if (bg) bg.remove();   // no backdrop: the map sits on the page
-      if (st === 'crown') svg.setAttribute('viewBox', '25 25 550 550');   // trim the empty margin so the ring fills the card
-    });
+    if (st === 'spikes') {
+      mvZoom = { k: 1, u: 0.5, v: 0.5, frame: null }; mvTilt = MINI_MV.tilt; mvFrame = MINI_MV.frame;
+      drawSpikeMap(svg, parks, null);
+    } else {
+      drawSummitCrown(svg, parks, null);
+    }
+    svg.innerHTML = svg.innerHTML.replace(/mv-clip/g, 'mini-clip-' + st);   // ids must stay unique in the page
+    Array.prototype.slice.call(svg.querySelectorAll('.mv-hit, text')).forEach(function(el) { el.remove(); });
+    var sc = svg.querySelector('g[aria-hidden="true"]'); if (sc) sc.remove();   // the scale box
+    var bg = svg.querySelector('rect[fill="var(--map-water)"]'); if (bg) bg.remove();   // no backdrop: the map sits on the page
+    if (st === 'crown') svg.setAttribute('viewBox', '25 25 550 550');   // trim the empty margin so the ring fills the card
   } finally {
     MV.all = all; mvZoom = saved.zoom; mvTilt = saved.tilt; mvFrame = saved.frame;
     if (realCore) realCore.id = 'mv-core';
@@ -11883,9 +11900,58 @@ function miniMvDraw() {
   }
 }
 
+/* Classic: the shared peak chart, drawn off screen with the parks now in the skyline; only its
+   drawing is copied into the card, not its hover and tap handlers. */
+function miniMvClassic(svg, W) {
+  var ids = mountainSelected;
+  if (!ids.length) {   // skyline cleared: five parks spread across the range of verticals
+    var s = MV.all().slice().sort(function(a, b) { return a.vertM - b.vertM; });
+    ids = [0, 1, 2, 3, 4].map(function(k) { return s[Math.round((k + 0.5) * s.length / 5)].id; });
+  }
+  var hold = document.createElement('div');
+  hold.style.cssText = 'position:absolute;left:-9999px;top:0;width:' + W + 'px';
+  document.body.appendChild(hold);
+  renderPeakChart(hold, mountainItems(ids), { onToggle: function() {}, hint: '', tapHint: '', ariaLabel: '' });
+  svg.innerHTML = hold.querySelector('svg').innerHTML;
+  document.body.removeChild(hold);
+}
+
+/* Takes out what only makes sense on the full chart: labels, tap targets, the peak chart's
+   ground, and button roles (nothing may be focusable inside the card's own button). Then
+   trims the view to what is left. */
+function miniMvTrim(svg) {
+  Array.prototype.slice.call(svg.querySelectorAll('text, defs, .pk-hit, .pk-ground, circle[fill="transparent"]'))
+    .forEach(function(el) { el.remove(); });
+  Array.prototype.slice.call(svg.querySelectorAll('[tabindex]')).forEach(function(el) {
+    ['tabindex', 'role', 'aria-label', 'data-slug'].forEach(function(n) { el.removeAttribute(n); });
+    el.classList.remove('xs-mark', 'xs-on');
+  });
+  var b = svg.getBBox(), pad = 3;
+  if (b.width && b.height) svg.setAttribute('viewBox', [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad].join(' '));
+}
+
+/* Draws style i into its layer, unless what is there is still current (same card width and,
+   for Classic, the same parks in the skyline). */
+function miniMvDraw(i) {
+  var st = STYLE_GRID[i], svg = document.getElementById('mini-mv-svg-' + st);
+  if (!svg || typeof drawSpikeMap !== 'function') return;
+  var W = svg.parentNode.clientWidth, H = svg.parentNode.clientHeight;
+  if (!W || !H) return;
+  var key = W + (st === 'classic' ? ':' + mountainSelected.join(',') : '');
+  if (svg._miniKey === key) return;
+  svg._miniKey = key;
+  if (st === 'spikes' || st === 'crown') { miniMvShared(svg, st); return; }
+  if (st === 'classic') {
+    miniMvClassic(svg, W);
+  } else {
+    var size = MINI_MV_SIZE[st](W / H);
+    svg.innerHTML = EXTRA_STYLES[st](xsParks(st, MV.all()), size[0], size[1]).html;
+  }
+  miniMvTrim(svg);
+}
+
 function miniMvText() {
-  var tx = T[lang], st = MINI_MV.styles[MINI_MV.i];
-  var name = st === 'spikes' ? tx.mountainStyleSpikes : tx.mountainStyleCrown;
+  var tx = T[lang], name = tx.styles[STYLE_GRID[MINI_MV.i]].name;
   var card = document.getElementById('mini-mv');
   if (!card) return;
   document.getElementById('mini-mv-name').textContent = name;
@@ -11895,7 +11961,8 @@ function miniMvText() {
 
 function miniMvShow(i) {
   MINI_MV.i = i;
-  MINI_MV.styles.forEach(function(st, k) {
+  miniMvDraw(i);
+  STYLE_GRID.forEach(function(st, k) {
     document.getElementById('mini-mv-' + st).classList.toggle('is-on', k === i);
   });
   miniMvText();
@@ -11905,26 +11972,30 @@ function miniMvTick() {
   if (document.hidden) return;
   var card = document.getElementById('mini-mv');
   if (card && (card.matches(':hover') || card.contains(document.activeElement))) return;   // don't swap under a pointer
-  miniMvShow((MINI_MV.i + 1) % MINI_MV.styles.length);
+  miniMvShow((MINI_MV.i + 1) % STYLE_GRID.length);
 }
 
 function miniMvOpen() {
-  var st = MINI_MV.styles[MINI_MV.i];
-  if (typeof setMountainStyle === 'function') setMountainStyle(st);   // also remembers the choice, like the Style buttons
+  if (typeof setMountainStyle === 'function') setMountainStyle(STYLE_GRID[MINI_MV.i]);   // also remembers the choice, like the Style buttons
   showView('mountain');
 }
 
 (function miniMvInit() {
-  var card = document.getElementById('mini-mv');
-  if (!card) return;
-  var w = 0, t = null;
-  function redraw() { var cw = card.clientWidth; if (cw && cw !== w) { w = cw; miniMvDraw(); } }
+  var card = document.getElementById('mini-mv'), stage = document.getElementById('mini-mv-stage');
+  if (!card || !stage) return;
+  stage.innerHTML = STYLE_GRID.map(function(st, k) {
+    return '<span class="mini-mv-layer' + (k ? '' : ' is-on') + '" id="mini-mv-' + st + '" aria-hidden="true">'
+      + '<svg id="mini-mv-svg-' + st + '"' + (EXTRA_STYLES[st] ? ' class="xs-svg"' : '')
+      + ' preserveAspectRatio="xMidYMid meet"></svg></span>';
+  }).join('');
+  var t = null;
+  function redraw() { miniMvDraw(MINI_MV.i); }
   if (window.ResizeObserver) new ResizeObserver(function() { clearTimeout(t); t = setTimeout(redraw, 80); }).observe(card);
   else window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(redraw, 120); });
   requestAnimationFrame(redraw);
   /* Reduced motion: no automatic fade; the card stays on the Spike map. */
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm) MINI_MV.timer = setInterval(miniMvTick, 7000);
+  if (!calm) MINI_MV.timer = setInterval(miniMvTick, MINI_MV.holdMs);
   miniMvText();
 })();
 
