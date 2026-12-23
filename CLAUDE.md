@@ -19,8 +19,8 @@ page needs at runtime.
   Every vertical also carries `vertKind` (one of `VERT_KINDS`: trail, lift, area, tf, pub),
   shown under the figure; set it whenever you add or change a vertical.
   Optional `trailRunKm` and `liftBaseM`/`liftTopM` feed the Steepness fan and Altitude
-  columns. The Mountain style grid and its five Europe-only styles sit outside the shared
-  Mountain block, so that block still matches the other three guides.
+  columns. The icon grid, Ridgeline, columns and mosaic are in the shared Mountain block; only
+  Steepness fan and Altitude columns are Europe's own, added through `MV.more`.
 - **PMR site page:** postmillenniumrenaissance.com/euro/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `euro/`).
 - **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so links
@@ -59,8 +59,9 @@ the two of them; this guide has no road trips.
 
 They are separate single-file pages, so nothing is shared at runtime. A few blocks are
 **copied byte-for-byte into all four** and must stay that way:
-- the Mountain tab's Spike map and Summit crown (`MOUNTAIN TAB STYLES (shared)` to
-  `END MOUNTAIN TAB STYLES`; per-guide settings live in `var MV = {...}` just above it);
+- the Mountain tab's icon grid and every style but Classic (`MOUNTAIN TAB STYLES (shared)`
+  to `END MOUNTAIN TAB STYLES`; per-guide settings live in `var MV = {...}` just above it),
+  and their CSS (`MOUNTAIN STYLE GRID CSS (shared)` to `END MOUNTAIN STYLE GRID CSS`);
 - the Classic chart, `function renderPeakChart`;
 - the "Other bike parks:" flag row (`SISTER GUIDES ROW STYLES (shared)` and
   `SISTER GUIDES ROW (shared)`; per-guide `--sg-*` colours and the line that hides the
@@ -93,8 +94,7 @@ are changed in all four at once.
 
 | Idea | Where it lives | Notes |
 |---|---|---|
-| Spike map, Summit crown, Classic chart | the shared Mountain block, all four | Europe's **mini Mountain card** (previews of the eight Mountain styles fading in turn, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
-| Five more Mountain styles (Ridgeline, Country columns, Country mosaic, Steepness fan, Altitude columns) | Europe only, `STYLE GRID + FIVE MORE STYLES` | The first three need only vertical, position and region or country; the fan also needs one trail's length and drop (`trailRunKm`), the altitude columns the lift's station heights (`liftBaseM`, `liftTopM`). They call Europe's own helpers (`provColor`, `T.en.xs`), so route those through `MV` before sharing |
+| Spike map, Summit crown, Ridgeline, columns, mosaic, Classic chart, icon grid | the shared Mountain blocks, all four | Europe adds Steepness fan and Altitude columns through `MV.more`; a guide that records trail length or lift station heights can do the same. Europe's **mini Mountain card** (previews of its eight styles fading in turn, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
 | Road trips, cross-border snapshot, park sync | USA + Canada only (`tools/sync-other-parks.js`, `build-road-network.py`, `park-access.geojson`) | Europe has its own network builder (`tools/build_road_network_eu.py`, `check_roads.py`) adapted from Canada's |
 | Colour checks | Canada/USA `tools/check-trip-colours.js`; Europe `tools/check_colors.py` | Same standard everywhere: numbers, not eyes |
 | Baked-in hillshade (no tile server) | Europe and New Zealand `tools/build_relief.py` | Terrarium tiles; the USA and Canada maps use flat vector land only |
