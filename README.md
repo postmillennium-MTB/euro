@@ -3,7 +3,7 @@
 **278 parks · 18 countries · Andorra, Austria, Bulgaria, Czechia, Finland, France, Germany, Hungary, Italy, Norway, Poland, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
-Last update: 22 December 2026 (Nesfjellet Bike Park, Høgevarde Trail Centre and Skeikampen Bike Park added in Norway and Bike Park Drozdovo in Slovakia, from the open easyLOOP pins; Vassfjellet and the Romanian pins stay set aside, see "Set aside"). Before that, on 21 December 2026 (Romania added, with eight lift-served parks; see "Parks by country" and "Set aside". Earlier the same day, five parks added from the rest of the easyLOOP system's bike park map: OD Trails, Sappee, Amiata, The Lecht 2090 and Bike Park Opálená; see "Set aside"). Earlier, on 16 December 2026, nine parks were added from Magic Pass's summer destination list (see "Lift passes"). Every park re-checked country by country, and the code made ready for more languages (English is still the only one). First edition 12 December 2026, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
+Last update: 23 December 2026 (tab and home-screen icons added; the footer's "Last checked" date now follows the newest card check by itself). Before that, on 22 December 2026 (Nesfjellet Bike Park, Høgevarde Trail Centre and Skeikampen Bike Park added in Norway and Bike Park Drozdovo in Slovakia, from the open easyLOOP pins; Vassfjellet and the Romanian pins stay set aside, see "Set aside"). Before that, on 21 December 2026 (Romania added, with eight lift-served parks; see "Parks by country" and "Set aside". Earlier the same day, five parks added from the rest of the easyLOOP system's bike park map: OD Trails, Sappee, Amiata, The Lecht 2090 and Bike Park Opálená; see "Set aside"). Earlier, on 16 December 2026, nine parks were added from Magic Pass's summer destination list (see "Lift passes"). Every park re-checked country by country, and the code made ready for more languages (English is still the only one). First edition 12 December 2026, with Spain, the United Kingdom, Bulgaria and Hungary added the same day.
 
 ## What this tool does
 
@@ -362,8 +362,6 @@ To adopt either one, build it into the shared `MOUNTAIN TAB STYLES (shared)` blo
 
 ## To do
 
-- **Icons.** The repo has no `favicon.ico`, `favicon-32x32.png` or `apple-touch-icon.png` yet. The page and its link preview already point at those three names.
-- **Canonical link.** The PMR site page is live at postmillenniumrenaissance.com/euro/ (pmr-website PR 141, merged). The canonical link, link preview and Share button here still point at the GitHub Pages copy (`postmillennium-mtb.github.io/euro/`), as the New Zealand guide's do; change `canonical`, `og:url` and `SHARE_URL` together if that should move.
 - **Place labels for the newer countries.** `GUIDE3` in `tools/build_cities.py` still lists only the first twelve countries, so Sweden, Spain, the United Kingdom, Bulgaria and Hungary get the sparser labels of a neighbouring country. Add `SWE`, `ESP`, `GBR`, `BGR` and `HUN` and rebuild `EU_CITIES` if more town names are wanted there.
 - **Second research pass** for Austria and Italy, starting with the "Not yet checked" list, and lift-base coordinates for the pins of the thirteen countries researched later.
 
@@ -380,6 +378,8 @@ When the guide needs a new icon, look in these sets first, in this order, so new
 - **Google Material Symbols** (fonts.google.com/icons, Apache License 2.0): when neither has it. Pick the Outlined style at a weight close to the 2 px stroke.
 
 Paste the icon into the file as inline SVG (nothing loaded from the network) and keep a one-line comment naming the set, the icon and its license.
+
+The tab and home-screen icons (`favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`) are the PMR site's own icons, copied unchanged from `postmillennium-MTB/pmr-website`, as in the USA and Canada guides. A link to the GitHub Pages copy shows `apple-touch-icon.png` as its preview picture; a link to postmillenniumrenaissance.com/euro/ shows the site's own share image (`images/share/euro.jpg` in pmr-website).
 
 ## License
 
