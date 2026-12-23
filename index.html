@@ -2254,6 +2254,33 @@ body.has-compare-tray .footer { padding-bottom: 5.5rem; }
   #trip-sheet .ts-foot { margin-top: 10pt; font-size: 8.5pt; color: #474A41; }
 }
 
+/* ═══ MOUNTAIN STYLE GRID (two rows of four) and the five Europe-only styles */
+.mv-stylegrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 0.9rem; }
+.mv-stylegrid button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px;
+  padding: 7px 4px; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--font-d); font-size: 0.74rem; font-weight: 600; color: var(--text-dim); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.mv-stylegrid button svg { width: 20px; height: 20px; }
+.mv-stylegrid button:hover { color: var(--text); border-color: var(--gold-dim); }
+.mv-stylegrid button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: var(--bg-hover-accent); }
+.mv-stylegrid button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.xs-intro { font-size: 0.82rem; color: var(--text-dim); margin: 0 0 0.7rem; }
+.xs-note { font-size: 0.74rem; color: var(--text-muted); margin: 0.4rem 0 0; }
+.xs-stage { overflow-x: auto; margin-bottom: 0.8rem; }
+.xs-svg { display: block; max-width: none; }
+.xs-svg text { font-family: var(--font-b); font-size: 12px; fill: var(--text); }
+.xs-svg .xs-dim { fill: var(--text-muted); }
+.xs-svg .xs-grid { stroke: var(--border); stroke-width: 1; }
+.xs-svg .xs-median { stroke: var(--text); stroke-width: 2.5; }
+.xs-svg .xs-ridge { stroke: var(--bg-card); stroke-width: 1.2; }
+.xs-svg .xs-group { fill: none; stroke: var(--bg-card); stroke-width: 3; pointer-events: none; }
+.xs-svg .xs-on-tile { fill: #fff; font-weight: 600; paint-order: stroke; stroke: rgba(0,0,0,0.4); stroke-width: 3px; pointer-events: none; }
+.xs-mark { cursor: pointer; outline: none; }
+.xs-mark:hover, .xs-mark:focus-visible, .xs-mark.xs-on { stroke: var(--text); stroke-width: 2.5; }
+@media (max-width: 600px) { .mv-stylegrid button { font-size: 0.7rem; } }
+
 /* ═══ PRINT / SAVE-AS-PDF PALETTE — no button, no UI; applies only when the browser prints.
    Dark themes can't survive paper: browsers drop dark backgrounds by default, which leaves
    light text on white. So every theme prints with the Alpine palette (solved to ≥7:1 text),
@@ -2831,6 +2858,40 @@ const T = {
       total: 'Total straight-line distance: {d}',
       note: 'The order and distances are straight lines between approximate locations, not driving routes. Check each park’s website before you go.'
     },
+    /* Mountain style grid (two rows of four) and the five Europe-only styles */
+    styleGridLabel: 'Mountain style',
+    styles: {
+      spikes:   { label: 'Spikes',   desc: 'Spike map: a tilted map with a spike rising from each park' },
+      crown:    { label: 'Crown',    desc: 'Summit crown: a ring of peaks grouped by country' },
+      classic:  { label: 'Classic',  desc: 'Classic: pick parks for a side-by-side skyline' },
+      ridge:    { label: 'Ridges',   desc: 'Ridgeline: one ridge per country, north at the back' },
+      columns:  { label: 'Columns',  desc: 'Country columns: a dot for each park, grouped by country' },
+      mosaic:   { label: 'Mosaic',   desc: 'Country mosaic: tiles sized by vertical, grouped by country' },
+      fan:      { label: 'Fan',      desc: 'Steepness fan: each trail’s length against its drop' },
+      altitude: { label: 'Altitude', desc: 'Altitude columns: each bike lift from bottom to top station' }
+    },
+    xs: {
+      ridgeIntro: 'One ridge per country, north at the back and south at the front. Each peak is a park, placed west to east, its height its vertical on one shared scale.',
+      columnsIntro: 'One column per country, ordered by its middle park. Each dot is a park at its vertical, and the bar marks the country’s median. Hollow dots are estimates.',
+      mosaicIntro: 'Each tile is a park, sized by its vertical and grouped by country, so a country’s area is all its parks’ vertical added up.',
+      mosaicNote: 'This adds up figures that measure different things (one trail, a lift, a whole area), so read it as a picture, not a ranking.',
+      fanIntro: 'Each line is one trail: run is its length and rise is its drop, so the angle shows its average gradient. Height is stretched five times so the slopes can be told apart.',
+      fanCount: { one: '{n} park gives one trail’s length and drop together; more will appear as cards gain both figures.', other: '{n} parks give one trail’s length and drop together; more will appear as cards gain both figures.' },
+      altitudeIntro: 'Each bar floats from the bike lift’s bottom station to its top station, so you see where in the sky each park rides, not just how far it drops.',
+      altitudeCount: { one: '{n} park gives both lift station heights; more will appear as cards gain them.', other: '{n} parks give both lift station heights; more will appear as cards gain them.' },
+      tap: 'Tap a mark to see its park.',
+      none: 'No park in the current search or filters has the figures this view needs.',
+      gradient: 'over {km}, average {g}% gradient',
+      stations: 'lift from {lo} to {hi}',
+      sea: 'sea level',
+      aria: {
+        ridge: 'Ridgeline of park verticals, one ridge per country',
+        columns: 'A dot for each park’s vertical, in a column per country',
+        mosaic: 'Tiles for each park, sized by vertical and grouped by country',
+        fan: 'A line for each trail, its length against its drop',
+        altitude: 'A bar for each bike lift, from bottom to top station'
+      }
+    },
     mountainPick5: 'Pick 5',
     mountainCountOf: 'added',
     mountainClear: 'Clear all',
@@ -2890,6 +2951,10 @@ const T = {
                 'lift' the bike lift's rise, 'area' highest lift-served point to lowest
                 trail end, 'tf' Trailforks' area figure, 'pub' as published with no method
                 given. Set only where vertM is set. Shown under the figure on every card.
+   trailRunKm   length in km of the one trail whose drop is vertM (vertKind 'trail' only),
+                where the card's sources give it. Draws the Steepness fan; null/absent = left out.
+   liftBaseM/liftTopM  the bike lift's bottom and top station heights in metres, where the
+                card's sources give both (their difference is vertM). Draws Altitude columns.
      trailsLabel  display string as published, e.g. '40+'   (text, not math)
      trailCount   integer trail count, or null if unpublished (data only today)
      trailKm      network length in km, or null if unpublished; used by the
@@ -3110,7 +3175,7 @@ const PARKS = [
   { id:11, province:'AT', slug:'bike-republic-solden',
     name:{en:"Bike Republic Sölden"},
     city:{en:"Sölden, Tirol (Ötztal)"},
-    coords:[46.9660, 11.0080], vertM:806, vertFt:2644, vertEst:false, vertKind:'trail', trailsLabel:"33",
+    coords:[46.9660, 11.0080], vertM:806, vertFt:2644, vertEst:false, vertKind:'trail', trailRunKm:7.3, trailsLabel:"33",
     season:{en:"From 11 June 2027"},
     lift:{en:"5 bike lifts incl. Giggijoch and Gaislachkogl gondolas"},
     badges:["gravitycard"],
@@ -3152,7 +3217,7 @@ const PARKS = [
   { id:13, province:'AT', slug:'bikepark-innsbruck',
     name:{en:"Bikepark Innsbruck"},
     city:{en:"Mutters, Tirol (Innsbruck)"},
-    coords:[47.2320, 11.3830], vertM:636, vertFt:2087, vertEst:false, vertKind:'trail', trailsLabel:"8",
+    coords:[47.2320, 11.3830], vertM:636, vertFt:2087, vertEst:false, vertKind:'trail', trailRunKm:8.5, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Muttereralm-Bahnen (Muttereralmbahn gondola); Nockspitzbahn weekends only for one trail"},
     badges:["gravitycard"],
@@ -3210,7 +3275,7 @@ const PARKS = [
   { id:16, province:'AT', slug:'bikepark-semmering',
     name:{en:"Bikepark Semmering"},
     city:{en:"Semmering, Niederösterreich (Wiener Alpen)"},
-    coords:[47.6340, 15.8300], vertM:331, vertFt:1086, vertEst:true, vertKind:'lift', trailsLabel:"14",
+    coords:[47.6340, 15.8300], vertM:331, vertFt:1086, vertEst:true, vertKind:'lift', liftBaseM:998, liftTopM:1329, trailsLabel:"14",
     season:{en:"—"},
     lift:{en:"Zauberberg gondola from the valley station to the Hirschenkogel"},
     badges:["gravitycard"],
@@ -3271,7 +3336,7 @@ const PARKS = [
   { id:19, province:'AT', slug:'epic-bikepark-leogang',
     name:{en:"Epic Bikepark Leogang"},
     city:{en:"Leogang, Salzburg (Saalfelden Leogang)"},
-    coords:[47.4370, 12.7600], vertM:658, vertFt:2159, vertEst:false, vertKind:'trail', trailsLabel:"30",
+    coords:[47.4370, 12.7600], vertM:658, vertFt:2159, vertEst:false, vertKind:'trail', trailRunKm:6.1, trailsLabel:"30",
     season:{en:"8 May – 8 November 2026, some single trails longer if the weather allows"},
     lift:{en:"Gondolas incl. Asitzbahn and Steinbergbahn; Riederfeldlift practice T-bar; magic carpets in Riders Playground"},
     badges:["wc", "worlds", "gravitycard"],
@@ -3370,7 +3435,7 @@ const PARKS = [
   { id:24, province:'AT', slug:'trailarea-turracher-hohe',
     name:{en:"Trailarea Turracher Höhe"},
     city:{en:"Turracher Höhe, Kärnten / Steiermark border (Nockberge)"},
-    coords:[46.9140, 13.8760], vertM:348, vertFt:1142, vertEst:false, vertKind:'trail', trailsLabel:"11",
+    coords:[46.9140, 13.8760], vertM:348, vertFt:1142, vertEst:false, vertKind:'trail', trailRunKm:5.6, trailsLabel:"11",
     season:{en:"20 June – end of September 2026, weekends only from mid-September"},
     lift:{en:"Kornockbahn chairlift"},
     badges:["gravitycard"],
@@ -3406,7 +3471,7 @@ const PARKS = [
   { id:248, province:'AT', slug:'bikepark-simonhoehe',
     name:{en:"Bikepark Simonhöhe"},
     city:{en:"St. Urban near Feldkirchen, Kärnten"},
-    coords:[46.7759, 14.1662], vertM:185, vertFt:607, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[46.7759, 14.1662], vertM:185, vertFt:607, vertEst:false, vertKind:'trail', trailRunKm:2.2, trailsLabel:"4",
     season:{en:"1 June – 13 September 2026, daily 10:00–18:00"},
     lift:{en:"Bärental T-bar fitted with easyLOOP bars (bike lift); magic carpet in the kids' area"},
     badges:["surf", "loop"],
@@ -3463,7 +3528,7 @@ const PARKS = [
   { id:222, province:'BG', slug:'borovets-bike-park',
     name:{en:"Borovets Bike Park"},
     city:{en:"Borovets, Rila"},
-    coords:[42.2665, 23.6060], vertM:439, vertFt:1440, vertEst:true, vertKind:'lift', trailsLabel:"15",
+    coords:[42.2665, 23.6060], vertM:439, vertFt:1440, vertEst:true, vertKind:'lift', liftBaseM:1341, liftTopM:1780, trailsLabel:"15",
     season:{en:"Friday to Tuesday, 8:30 to 18:20 (season dates not published)"},
     lift:{en:"Sitnyakovo Express chairlift (under 12 minutes to the start)"},
     badges:[],
@@ -3521,7 +3586,7 @@ const PARKS = [
   { id:225, province:'BG', slug:'vitosha-laleto',
     name:{en:"Vitosha, Laleto downhill"},
     city:{en:"Aleko, Vitosha (Sofia)"},
-    coords:[42.5830, 23.2930], vertM:403, vertFt:1322, vertEst:false, vertKind:'trail', trailsLabel:"—",
+    coords:[42.5830, 23.2930], vertM:403, vertFt:1322, vertEst:false, vertKind:'trail', trailRunKm:1.8, trailsLabel:"—",
     season:{en:"Weekends and public holidays from 6 June 2026"},
     lift:{en:"Vitoshko Lale 1 and 2 chairlifts"},
     badges:["lim"],
@@ -3563,7 +3628,7 @@ const PARKS = [
   { id:27, province:'CZ', slug:'bikepark-kares',
     name:{en:"Bikepark Kareš"},
     city:{en:"Kouty nad Desnou (Rejhotice, Loučná nad Desnou), Olomouc Region (Olomoucký kraj), Hrubý Jeseník"},
-    coords:[50.0950, 17.1250], vertM:92, vertFt:302, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[50.0950, 17.1250], vertM:92, vertFt:302, vertEst:true, vertKind:'lift', liftBaseM:558, liftTopM:650, trailsLabel:"6",
     season:{en:"March – November"},
     lift:{en:"Tow lift (drag lift) with self-attach handlebar hook"},
     badges:["surf"],
@@ -3583,7 +3648,7 @@ const PARKS = [
   { id:28, province:'CZ', slug:'bikepark-kliny',
     name:{en:"Bikepark Klíny"},
     city:{en:"Loučná pod Klínovcem (Klíny), Ústí nad Labem Region (Ústecký kraj), Ore Mountains"},
-    coords:[50.5850, 13.5350], vertM:130, vertFt:427, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[50.5850, 13.5350], vertM:130, vertFt:427, vertEst:true, vertKind:'lift', liftBaseM:592, liftTopM:722, trailsLabel:"—",
     season:{en:"May – October, Friday to Sunday in May, June and September, daily in July and August, weekends in October"},
     lift:{en:"Four-seat chairlift carrying riders and bikes"},
     badges:[],
@@ -3603,7 +3668,7 @@ const PARKS = [
   { id:29, province:'CZ', slug:'bikepark-koprivna',
     name:{en:"Bikepark Kopřivná"},
     city:{en:"Malá Morávka, Moravian-Silesian Region (Moravskoslezský kraj), Hrubý Jeseník"},
-    coords:[50.0377, 17.2806], vertM:186, vertFt:610, vertEst:true, vertKind:'lift', trailsLabel:"9",
+    coords:[50.0377, 17.2806], vertM:186, vertFt:610, vertEst:true, vertKind:'lift', liftBaseM:695, liftTopM:881, trailsLabel:"9",
     season:{en:"Late April – 29 October 2026, mostly Friday to Sunday plus public holidays, then November if the weather allows"},
     lift:{en:"Chairlift carrying riders and bikes to the top of the hill"},
     badges:[],
@@ -3666,7 +3731,7 @@ const PARKS = [
   { id:32, province:'CZ', slug:'bikepark-tanvaldsky-spicak',
     name:{en:"Bikepark Tanvaldský Špičák"},
     city:{en:"Tanvald, Liberec Region (Liberecký kraj), Jizera Mountains"},
-    coords:[50.7450, 15.2900], vertM:270, vertFt:886, vertEst:true, vertKind:'lift', trailsLabel:"12 km",
+    coords:[50.7450, 15.2900], vertM:270, vertFt:886, vertEst:true, vertKind:'lift', liftBaseM:543, liftTopM:813, trailsLabel:"12 km",
     season:{en:"23 May – September 2026, weekends in May, Friday to Sunday in June and September, daily from 29 June through August"},
     lift:{en:"Lanová dráha (lift) to the summit; 2026 press reports a new lift with bike carriers"},
     badges:[],
@@ -3687,7 +3752,7 @@ const PARKS = [
   { id:33, province:'CZ', slug:'bikepark-spicak',
     name:{en:"Bikepark Špičák (Šumava)"},
     city:{en:"Železná Ruda – Špičák, Plzeň Region (Plzeňský kraj), Šumava / Bohemian Forest"},
-    coords:[49.1411, 13.2300], vertM:338, vertFt:1109, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[49.1411, 13.2300], vertM:338, vertFt:1109, vertEst:true, vertKind:'lift', liftBaseM:864, liftTopM:1202, trailsLabel:"5",
     season:{en:"13 June – 15 September 2026, then weekends to the end of October if conditions allow"},
     lift:{en:"Chairlift carrying riders and bikes (bike transport free)"},
     badges:["gravitycard"],
@@ -3712,7 +3777,7 @@ const PARKS = [
   { id:34, province:'CZ', slug:'jested-bikepark',
     name:{en:"JEŠTĚD Bikepark"},
     city:{en:"Liberec (Ještěd), Liberec Region (Liberecký kraj), Ještěd ridge"},
-    coords:[50.7322, 14.9853], vertM:351, vertFt:1152, vertEst:true, vertKind:'lift', trailsLabel:"2",
+    coords:[50.7322, 14.9853], vertM:351, vertFt:1152, vertEst:true, vertKind:'lift', liftBaseM:541, liftTopM:892, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Skalka chairlift (bike transport free)"},
     badges:[],
@@ -3752,7 +3817,7 @@ const PARKS = [
   { id:36, province:'CZ', slug:'trail-park-dolni-morava',
     name:{en:"Trail Park Dolní Morava"},
     city:{en:"Dolní Morava, Pardubice Region (Pardubický kraj), Králický Sněžník"},
-    coords:[50.1225, 16.7994], vertM:369, vertFt:1211, vertEst:true, vertKind:'lift', trailsLabel:"7",
+    coords:[50.1225, 16.7994], vertM:369, vertFt:1211, vertEst:true, vertKind:'lift', liftBaseM:750, liftTopM:1119, trailsLabel:"7",
     season:{en:"—"},
     lift:{en:"Sněžník chairlift (summer chairlift)"},
     badges:[],
@@ -3773,7 +3838,7 @@ const PARKS = [
   { id:37, province:'CZ', slug:'trail-park-klinovec',
     name:{en:"Trail Park Klínovec"},
     city:{en:"Jáchymov / Loučná pod Klínovcem, Karlovy Vary Region (Karlovarský kraj), Ore Mountains (Krušné hory)"},
-    coords:[50.3961, 12.9678], vertM:458, vertFt:1503, vertEst:true, vertKind:'lift', trailsLabel:"24 km",
+    coords:[50.3961, 12.9678], vertM:458, vertFt:1503, vertEst:true, vertKind:'lift', liftBaseM:776, liftTopM:1234, trailsLabel:"24 km",
     season:{en:"—"},
     lift:{en:"Mapy.com Express (A) cable car (VisitCzechia names the four-seat 'Prima Express') with bike-and-lift and trail park tickets"},
     badges:["gravitycard"],
@@ -3795,7 +3860,7 @@ const PARKS = [
   { id:38, province:'CZ', slug:'spindl-bike-park',
     name:{en:"Špindl Bike Park (Svatý Petr)"},
     city:{en:"Špindlerův Mlýn, Hradec Králové Region (Královéhradecký kraj), Krkonoše"},
-    coords:[50.7320, 15.6200], vertM:441, vertFt:1447, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[50.7320, 15.6200], vertM:441, vertFt:1447, vertEst:true, vertKind:'lift', liftBaseM:744, liftTopM:1185, trailsLabel:"—",
     season:{en:"—"},
     lift:{en:"Sv. Petr – Pláň six-seat chairlift (plus a separate expert trail from the Hromovka lift top station); bikes ride all resort lifts free"},
     badges:["closed"],
@@ -3838,7 +3903,7 @@ const PARKS = [
   { id:243, province:'CZ', slug:'bikepark-bila',
     name:{en:"Bikepark Bílá (Single Trails Bílá)"},
     city:{en:"Bílá, Moravian-Silesian Region (Moravskoslezský kraj), Beskydy"},
-    coords:[49.4430, 18.4520], vertM:229, vertFt:751, vertEst:true, vertKind:'lift', trailsLabel:"2",
+    coords:[49.4430, 18.4520], vertM:229, vertFt:751, vertEst:true, vertKind:'lift', liftBaseM:544, liftTopM:773, trailsLabel:"2",
     season:{en:"May–June Fri–Sun 9:00–17:00, daily in the school holidays (no 2026 dates on the page)"},
     lift:{en:"Zbojník six-seat chairlift (new in 2024); bikes ride free, staff hang them on the chair"},
     badges:[],
@@ -3856,7 +3921,7 @@ const PARKS = [
   { id:244, province:'CZ', slug:'bikepark-ricky',
     name:{en:"Bikepark Říčky v Orlických horách"},
     city:{en:"Říčky v Orlických horách, Hradec Králové Region (Královéhradecký kraj), Orlické hory"},
-    coords:[50.2120, 16.4680], vertM:245, vertFt:804, vertEst:true, vertKind:'lift', trailsLabel:"3",
+    coords:[50.2120, 16.4680], vertM:245, vertFt:804, vertEst:true, vertKind:'lift', liftBaseM:747, liftTopM:992, trailsLabel:"3",
     season:{en:"July–August, 9:00–17:00"},
     lift:{en:"Zakletý vrch six-seat chairlift carries riders and bikes"},
     badges:[],
@@ -3875,7 +3940,7 @@ const PARKS = [
   { id:245, province:'CZ', slug:'bikepark-polevsko',
     name:{en:"Bikepark Polevsko"},
     city:{en:"Polevsko, Liberec Region (Liberecký kraj), Lusatian Mountains (Lužické hory)"},
-    coords:[50.7860, 14.5350], vertM:84, vertFt:276, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[50.7860, 14.5350], vertM:84, vertFt:276, vertEst:true, vertKind:'lift', liftBaseM:520, liftTopM:604, trailsLabel:"5",
     season:{en:"1 May – 30 September: Wed and Fri 16:00–19:00, Sat 10:00–18:00"},
     lift:{en:"Ski tow (J-bar); riders hold on with a hook or a cord on the handlebars"},
     badges:['surf'],
@@ -4415,7 +4480,7 @@ const PARKS = [
   { id:63, province:'FR', slug:'avoriaz-bike-park',
     name:{en:"Avoriaz Bike Park"},
     city:{en:"Avoriaz (Morzine), Haute-Savoie (Chablais, Portes du Soleil)"},
-    coords:[46.1958, 6.7313], vertM:300, vertFt:984, vertEst:false, vertKind:'trail', trailsLabel:"18",
+    coords:[46.1958, 6.7313], vertM:300, vertFt:984, vertEst:false, vertKind:'trail', trailRunKm:4, trailsLabel:"18",
     season:{en:"26 June – 30 August 2026, with partial opening from 12 June and to 13 September"},
     lift:{en:"Around a dozen lifts across four sectors (Seraussaix, Proclou, Lindarets, Super-Morzine)"},
     badges:["pds"],
@@ -4434,7 +4499,7 @@ const PARKS = [
   { id:64, province:'FR', slug:'bike-park-colmiane',
     name:{en:"Bike Park Colmiane"},
     city:{en:"La Colmiane (Valdeblore), Alpes-Maritimes (Vésubie)"},
-    coords:[44.0626, 7.2281], vertM:300, vertFt:984, vertEst:false, vertKind:'trail', trailsLabel:"2",
+    coords:[44.0626, 7.2281], vertM:300, vertFt:984, vertEst:false, vertKind:'trail', trailRunKm:4.5, trailsLabel:"2",
     season:{en:"6 June – 1 November 2026"},
     lift:{en:"Pic chairlift"},
     badges:[],
@@ -4492,7 +4557,7 @@ const PARKS = [
   { id:67, province:'FR', slug:'bike-park-les-gets',
     name:{en:"Bike Park Les Gets"},
     city:{en:"Les Gets, Haute-Savoie (Chablais, Portes du Soleil)"},
-    coords:[46.1570, 6.6685], vertM:450, vertFt:1476, vertEst:true, vertKind:'lift', trailsLabel:"13",
+    coords:[46.1570, 6.6685], vertM:450, vertFt:1476, vertEst:true, vertKind:'lift', liftBaseM:1168, liftTopM:1618, trailsLabel:"13",
     season:{en:"19 June – 13 September 2026 (Mont Chéry gondola to 30 August), with weekend pre-openings from 22 May"},
     lift:{en:"Chavannes Express and Nauchets Express chairlifts + Mont Chéry gondola"},
     badges:["wc", "worlds", "pds"],
@@ -4532,7 +4597,7 @@ const PARKS = [
   { id:69, province:'FR', slug:'bike-park-de-la-clusaz',
     name:{en:"Bike Park de La Clusaz"},
     city:{en:"La Clusaz, Haute-Savoie (Aravis)"},
-    coords:[45.9050, 6.4239], vertM:600, vertFt:1969, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[45.9050, 6.4239], vertM:600, vertFt:1969, vertEst:true, vertKind:'lift', liftBaseM:1050, liftTopM:1650, trailsLabel:"6",
     season:{en:"1 July – 30 August 2026, plus weekends from 13 June and to 20 September"},
     lift:{en:"Beauregard, Crêt du Merle and Crêt du Loup lifts"},
     badges:[],
@@ -4550,7 +4615,7 @@ const PARKS = [
   { id:70, province:'FR', slug:'bike-park-de-pra-loup',
     name:{en:"Bike Park de Pra Loup"},
     city:{en:"Pra Loup (Uvernet-Fours), Alpes-de-Haute-Provence (Ubaye)"},
-    coords:[44.3700, 6.6010], vertM:376, vertFt:1234, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[44.3700, 6.6010], vertM:376, vertFt:1234, vertEst:true, vertKind:'lift', liftBaseM:1629, liftTopM:2005, trailsLabel:"5",
     season:{en:"4 July – 30 August 2026"},
     lift:{en:"Télémix de la Clappe"},
     badges:[],
@@ -4568,7 +4633,7 @@ const PARKS = [
   { id:71, province:'FR', slug:'bike-park-de-valberg',
     name:{en:"Bike Park de Valberg"},
     city:{en:"Valberg (Péone), Alpes-Maritimes"},
-    coords:[44.0769, 6.9469], vertM:381, vertFt:1250, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[44.0769, 6.9469], vertM:381, vertFt:1250, vertEst:true, vertKind:'lift', liftBaseM:1503, liftTopM:1884, trailsLabel:"6",
     season:{en:"8 July – 8 September 2026"},
     lift:{en:"Télésiège des Eguilles (6-seat detachable chairlift with bike carriers)"},
     badges:[],
@@ -4606,7 +4671,7 @@ const PARKS = [
   { id:73, province:'FR', slug:'bikepark-chatel',
     name:{en:"Bikepark Châtel"},
     city:{en:"Châtel, Haute-Savoie (Chablais, Portes du Soleil)"},
-    coords:[46.2675, 6.8417], vertM:340, vertFt:1115, vertEst:true, vertKind:'lift', trailsLabel:"20",
+    coords:[46.2675, 6.8417], vertM:340, vertFt:1115, vertEst:true, vertKind:'lift', liftBaseM:1304, liftTopM:1644, trailsLabel:"20",
     season:{en:"26 June – 12 September 2026, after pre-opening weekends on 13–14 and 19–21 June"},
     lift:{en:"Pierre-Longue and Rochassons chairlifts (Pré-la-Joux / Plaine Dranse sector)"},
     badges:["pds"],
@@ -4624,7 +4689,7 @@ const PARKS = [
   { id:74, province:'FR', slug:'bikepark-la-bresse-hohneck',
     name:{en:"Bikepark La Bresse-Hohneck"},
     city:{en:"La Bresse, Vosges"},
-    coords:[48.0067, 6.8767], vertM:271, vertFt:889, vertEst:true, vertKind:'lift', trailsLabel:"18",
+    coords:[48.0067, 6.8767], vertM:271, vertFt:889, vertEst:true, vertKind:'lift', liftBaseM:910, liftTopM:1181, trailsLabel:"18",
     season:{en:"1 May – 20 September 2026"},
     lift:{en:"Vologne Express chairlift (named on the operator's summer chairlift page)"},
     badges:[],
@@ -4700,7 +4765,7 @@ const PARKS = [
   { id:78, province:'FR', slug:'croix-de-fer-bike-park',
     name:{en:"Croix de Fer Bike Park (Saint-Sorlin-d'Arves, Les Sybelles)"},
     city:{en:"Saint-Sorlin-d'Arves, Savoie (Maurienne, Les Sybelles)"},
-    coords:[45.2205, 6.2308], vertM:691, vertFt:2267, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[45.2205, 6.2308], vertM:691, vertFt:2267, vertEst:true, vertKind:'lift', liftBaseM:1496, liftTopM:2187, trailsLabel:"—",
     season:{en:"4 July – 28 August 2026, closed on Fridays except 28 August"},
     lift:{en:"Plan du Moulin Express chairlift"},
     badges:[],
@@ -4754,7 +4819,7 @@ const PARKS = [
   { id:81, province:'FR', slug:'la-plagne-bike-park',
     name:{en:"La Plagne Bike Park (Colorado)"},
     city:{en:"La Plagne (Plagne Centre / Bellecôte), Savoie (Tarentaise, Paradiski)"},
-    coords:[45.5064, 6.6772], vertM:302, vertFt:991, vertEst:true, vertKind:'lift', trailsLabel:"12",
+    coords:[45.5064, 6.6772], vertM:302, vertFt:991, vertEst:true, vertKind:'lift', liftBaseM:1976, liftTopM:2278, trailsLabel:"12",
     season:{en:"4 July – 29 August 2026"},
     lift:{en:"Colorado and Colosses chairlifts plus Funiplagne gondola (replacing the Bergerie chairlift, closed in summer 2026); Roche de Mio 1 gondola also listed"},
     badges:[],
@@ -4832,7 +4897,7 @@ const PARKS = [
   { id:85, province:'FR', slug:'les-saisies-bike-park',
     name:{en:"Les Saisies Bike Park"},
     city:{en:"Les Saisies (Hauteluce), Savoie (Beaufortain / Val d'Arly)"},
-    coords:[45.7572, 6.5392], vertM:327, vertFt:1073, vertEst:true, vertKind:'lift', trailsLabel:"16",
+    coords:[45.7572, 6.5392], vertM:327, vertFt:1073, vertEst:true, vertKind:'lift', liftBaseM:1613, liftTopM:1940, trailsLabel:"16",
     season:{en:"20 June – 6 September 2026, plus weekends of 13–14 June and 12–13 and 19–20 September"},
     lift:{en:"Bisanne, Chard du Beurre and Légette chairlifts"},
     badges:[],
@@ -4872,7 +4937,7 @@ const PARKS = [
   { id:87, province:'FR', slug:'morzine-pleney-bike-park',
     name:{en:"Morzine Pleney Bike Park"},
     city:{en:"Morzine, Haute-Savoie (Chablais, Portes du Soleil)"},
-    coords:[46.1789, 6.7089], vertM:512, vertFt:1680, vertEst:true, vertKind:'lift', trailsLabel:"10",
+    coords:[46.1789, 6.7089], vertM:512, vertFt:1680, vertEst:true, vertKind:'lift', liftBaseM:989, liftTopM:1501, trailsLabel:"10",
     season:{en:"12 June – 13 September 2026, after a pre-opening on 5–7 June"},
     lift:{en:"Pleney gondola + Charniaz chairlift (+ Viking and Nabor conveyors for the skills area)"},
     badges:["pds"],
@@ -4891,7 +4956,7 @@ const PARKS = [
   { id:88, province:'FR', slug:'meribel-bike-park',
     name:{en:"Méribel Bike Park"},
     city:{en:"Méribel / Méribel-Mottaret, Savoie (Tarentaise, Les 3 Vallées)"},
-    coords:[45.3967, 6.5663], vertM:991, vertFt:3251, vertEst:true, vertKind:'lift', trailsLabel:"11",
+    coords:[45.3967, 6.5663], vertM:991, vertFt:3251, vertEst:true, vertKind:'lift', liftBaseM:1689, liftTopM:2680, trailsLabel:"11",
     season:{en:"4 July – 29 August 2026"},
     lift:{en:"Pas du Lac 1 & 2 gondolas, Tougnète 1 gondola, Tougnète 2 chairlift (per 3 Vallées page)"},
     badges:[],
@@ -4966,7 +5031,7 @@ const PARKS = [
   { id:92, province:'FR', slug:'val-cenis',
     name:{en:"Val Cenis (Vieux Moulin gondola, MTB)"},
     city:{en:"Val Cenis (Lanslebourg / Lanslevillard), Savoie (Haute-Maurienne)"},
-    coords:[45.2780, 6.8180], vertM:643, vertFt:2110, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[45.2780, 6.8180], vertM:643, vertFt:2110, vertEst:true, vertKind:'lift', liftBaseM:1454, liftTopM:2097, trailsLabel:"—",
     season:{en:"5 July – 27 August 2026"},
     lift:{en:"Vieux Moulin gondola (open to mountain bikers); Solert chairlift also runs"},
     badges:[],
@@ -4984,7 +5049,7 @@ const PARKS = [
   { id:93, province:'FR', slug:'vars-bike-park',
     name:{en:"Vars Bike Park"},
     city:{en:"Vars, Hautes-Alpes (Queyras / Forêt Blanche)"},
-    coords:[44.5958, 6.6906], vertM:612, vertFt:2008, vertEst:true, vertKind:'lift', trailsLabel:"7",
+    coords:[44.5958, 6.6906], vertM:612, vertFt:2008, vertEst:true, vertKind:'lift', liftBaseM:1860, liftTopM:2472, trailsLabel:"7",
     season:{en:"4 July – 30 August 2026"},
     lift:{en:"Chabrières télémix, La Mayt chairlift and Sainte-Marie chairlift"},
     badges:[],
@@ -5062,7 +5127,7 @@ const PARKS = [
   { id:258, province:'FR', slug:'bike-park-des-monts-jura',
     name:{en:"Bike Park des Monts Jura"},
     city:{en:"Crozet, Lélex and Mijoux / Col de la Faucille, Ain (Pays de Gex, Jura)"},
-    coords:[46.2827, 6.0069], vertM:648, vertFt:2126, vertEst:true, vertKind:'lift', trailsLabel:"13",
+    coords:[46.2827, 6.0069], vertM:648, vertFt:2126, vertEst:true, vertKind:'lift', liftBaseM:650, liftTopM:1298, trailsLabel:"13",
     season:{en:"Cable cars mid-May to mid-September; Faucille lifts June to September, weather permitting"},
     lift:{en:"Fierney gondola (Crozet), Catheline cable car (Lélex), and on the Col de la Faucille the Télécombi du Mont Rond and Val Mijoux chairlift"},
     badges:["magic"],
@@ -5527,7 +5592,7 @@ const PARKS = [
   { id:115, province:'DE', slug:'heumoderntrails-treuchtlingen',
     name:{en:"HeumödernTrails Treuchtlingen"},
     city:{en:"Treuchtlingen, Bavaria (Altmühltal, Middle Franconia)"},
-    coords:[48.9564, 10.8973], vertM:65, vertFt:213, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[48.9564, 10.8973], vertM:65, vertFt:213, vertEst:true, vertKind:'lift', liftBaseM:450, liftTopM:515, trailsLabel:"—",
     season:{en:"Lift on selected days, 28 March – 8 November 2026 (calendar at heumoedernlift.de); trails open year-round"},
     lift:{en:"Heumödernlift: 305 m drag lift (built 2023) with the EasyLoop handlebar hook system for bikes"},
     badges:["surf", "lim", "loop"],
@@ -5850,7 +5915,7 @@ const PARKS = [
   { id:129, province:'IT', slug:'san-martino-bike-arena',
     name:{en:"San Martino Bike Arena"},
     city:{en:"San Martino di Castrozza, Trentino (Primiero)"},
-    coords:[46.2620, 11.8020], vertM:700, vertFt:2297, vertEst:false, vertKind:'trail', trailsLabel:"6",
+    coords:[46.2620, 11.8020], vertM:700, vertFt:2297, vertEst:false, vertKind:'trail', trailRunKm:5, trailsLabel:"6",
     season:{en:"From 13 June 2026, daily"},
     lift:{en:"Tognola gondola (Alpe Tognola)"},
     badges:["gravitycard"],
@@ -5931,7 +5996,7 @@ const PARKS = [
   { id:133, province:'IT', slug:'bike-park-lavarone',
     name:{en:"Bike Park Lavarone"},
     city:{en:"Lavarone (Bertoldi), Trentino (Alpe Cimbra)"},
-    coords:[45.9350, 11.2580], vertM:180, vertFt:591, vertEst:true, vertKind:'lift', trailsLabel:"4",
+    coords:[45.9350, 11.2580], vertM:180, vertFt:591, vertEst:true, vertKind:'lift', liftBaseM:1180, liftTopM:1360, trailsLabel:"4",
     season:{en:"30 May – 4 October 2026, daily 22 June – 13 September, otherwise weekends"},
     lift:{en:"Lavarone – Tablat chairlift (Bertoldi ski area)"},
     badges:[],
@@ -5951,7 +6016,7 @@ const PARKS = [
   { id:134, province:'IT', slug:'bike-park-pontedilegno-tonale',
     name:{en:"Bike Park Pontedilegno-Tonale"},
     city:{en:"Ponte di Legno / Temù / Passo Tonale, Lombardy (Brescia) / Trentino border"},
-    coords:[46.2580, 10.5080], vertM:662, vertFt:2172, vertEst:true, vertKind:'lift', trailsLabel:"8",
+    coords:[46.2580, 10.5080], vertM:662, vertFt:2172, vertEst:true, vertKind:'lift', liftBaseM:1253, liftTopM:1915, trailsLabel:"8",
     season:{en:"June – September (Tonale sector closed summer 2026)"},
     lift:{en:"Ponte di Legno–Tonale gondola, Valbione and Roccolo Ventura chairlifts; Valbiolo (Tonale) and Corno d'Aola chairlifts closed summer 2026"},
     badges:["gravitycard"],
@@ -5975,7 +6040,7 @@ const PARKS = [
   { id:135, province:'IT', slug:'bike-park-prato-nevoso',
     name:{en:"Bike Park Prato Nevoso"},
     city:{en:"Prato Nevoso (Frabosa Sottana), Piedmont (Cuneo, Mondolè)"},
-    coords:[44.2520, 7.7870], vertM:377, vertFt:1237, vertEst:true, vertKind:'lift', trailsLabel:"3",
+    coords:[44.2520, 7.7870], vertM:377, vertFt:1237, vertEst:true, vertKind:'lift', liftBaseM:1553, liftTopM:1930, trailsLabel:"3",
     season:{en:"From 20 June 2026, 10:00–18:00"},
     lift:{en:"Four-seat chairlift (Blu area) and the La Rossa gondola for the Hotline trail"},
     badges:[],
@@ -6036,7 +6101,7 @@ const PARKS = [
   { id:138, province:'IT', slug:'colbricon-bike-park',
     name:{en:"Colbricon Bike Park"},
     city:{en:"San Martino di Castrozza (Passo Rolle road), Trentino (Primiero)"},
-    coords:[46.2620, 11.8020], vertM:360, vertFt:1181, vertEst:false, vertKind:'trail', trailsLabel:"3",
+    coords:[46.2620, 11.8020], vertM:360, vertFt:1181, vertEst:false, vertKind:'trail', trailRunKm:4.5, trailsLabel:"3",
     season:{en:"From 27 June 2026"},
     lift:{en:"Colbricon Express gondola"},
     badges:[],
@@ -6118,7 +6183,7 @@ const PARKS = [
   { id:142, province:'IT', slug:'madebike-park',
     name:{en:"Madebike Park"},
     city:{en:"Madesimo, Lombardy (Sondrio, Valchiavenna)"},
-    coords:[46.4370, 9.3580], vertM:340, vertFt:1115, vertEst:false, vertKind:'trail', trailsLabel:"—",
+    coords:[46.4370, 9.3580], vertM:340, vertFt:1115, vertEst:false, vertKind:'trail', trailRunKm:2.4, trailsLabel:"—",
     season:{en:"4 July – 6 September 2026, weekends in late June"},
     lift:{en:"Larici cable car (Madesimo – Alpe Groppera)"},
     badges:[],
@@ -6202,7 +6267,7 @@ const PARKS = [
   { id:146, province:'IT', slug:'trail-arena-val-gardena',
     name:{en:"Trail Arena Val Gardena"},
     city:{en:"Selva di Val Gardena (Wolkenstein), South Tyrol (Val Gardena)"},
-    coords:[46.5557, 11.7679], vertM:645, vertFt:2116, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[46.5557, 11.7679], vertM:645, vertFt:2116, vertEst:true, vertKind:'lift', liftBaseM:1646, liftTopM:2291, trailsLabel:"5",
     season:{en:"16 June – 8 October 2027"},
     lift:{en:"Dantercëpies gondola + Cir chairlift; Piz Seteur gondola + Gran Paradiso chairlift; Ciampinoi gondola (freeride route)"},
     badges:[],
@@ -6885,7 +6950,7 @@ const PARKS = [
   { id:269, province:'RO', slug:'sinaia-bike-resort',
     name:{en:"Bike Resort Sinaia"},
     city:{en:"Sinaia, Prahova Valley (Bucegi)"},
-    coords:[45.3542, 25.5228], vertM:402, vertFt:1319, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[45.3542, 25.5228], vertM:402, vertFt:1319, vertEst:true, vertKind:'lift', liftBaseM:998, liftTopM:1400, trailsLabel:"5",
     season:{en:"Summer (dates not published); the gondola was shut from about September to 10 December 2026 after a pylon shifted"},
     lift:{en:"Telegondola Cota 1400 (Cota 1000 to Cota 1400)"},
     badges:[],
@@ -6905,7 +6970,7 @@ const PARKS = [
   { id:270, province:'RO', slug:'azuga-bike-park',
     name:{en:"Bikepark Azuga"},
     city:{en:"Azuga, Prahova Valley"},
-    coords:[45.4298, 25.5925], vertM:548, vertFt:1798, vertEst:true, vertKind:'lift', trailsLabel:"5",
+    coords:[45.4298, 25.5925], vertM:548, vertFt:1798, vertEst:true, vertKind:'lift', liftBaseM:978, liftTopM:1526, trailsLabel:"5",
     season:{en:"From 16 May 2026: gondola at weekends and on holidays, 9:00 to 16:00; van shuttle on weekdays"},
     lift:{en:"Sorica gondola (Telegondola Sorica); van shuttle on weekdays and after 16:00"},
     badges:["lim"],
@@ -6945,7 +7010,7 @@ const PARKS = [
   { id:272, province:'RO', slug:'suior-bike-park',
     name:{en:"Șuior Bike Park"},
     city:{en:"Baia Sprie, Maramureș"},
-    coords:[47.6661, 23.7813], vertM:332, vertFt:1089, vertEst:false, vertKind:'trail', trailsLabel:"3",
+    coords:[47.6661, 23.7813], vertM:332, vertFt:1089, vertEst:false, vertKind:'trail', trailRunKm:2, trailsLabel:"3",
     season:{en:"Summer (dates and hours not published)"},
     lift:{en:"Chairlift to Cota 1000, with bike carriers"},
     badges:[],
@@ -6963,7 +7028,7 @@ const PARKS = [
   { id:273, province:'RO', slug:'straja-extreme-park',
     name:{en:"Straja Extreme Park"},
     city:{en:"Lupeni, Jiu Valley (Hunedoara)"},
-    coords:[45.3386, 23.2168], vertM:587, vertFt:1926, vertEst:true, vertKind:'lift', trailsLabel:"2",
+    coords:[45.3386, 23.2168], vertM:587, vertFt:1926, vertEst:true, vertKind:'lift', liftBaseM:755, liftTopM:1342, trailsLabel:"2",
     season:{en:"Lifts often only at weekends or until 16:00 to 16:30, and only with enough riders (dates not published); van shuttle by reservation"},
     lift:{en:"Straja gondola from Lupeni; van shuttle by reservation"},
     badges:["lim"],
@@ -7063,7 +7128,7 @@ const PARKS = [
   { id:171, province:'SK', slug:'bike-park-kubinska-hola',
     name:{en:"Bike Park Kubínska hoľa"},
     city:{en:"Dolný Kubín, Žilina Region (Žilinský kraj), Oravská Magura"},
-    coords:[49.2500, 19.2350], vertM:630, vertFt:2067, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[49.2500, 19.2350], vertM:630, vertFt:2067, vertEst:false, vertKind:'trail', trailRunKm:3.4, trailsLabel:"4",
     season:{en:"23 May – 31 October 2026"},
     lift:{en:"Minčol I and Minčol II chairlifts (bike transport tickets cover both)"},
     badges:[],
@@ -7123,7 +7188,7 @@ const PARKS = [
   { id:174, province:'SK', slug:'malino-brdo-bike-park',
     name:{en:"Malinô Brdo Bike Park"},
     city:{en:"Ružomberok, Žilina Region (Žilinský kraj), Veľká Fatra"},
-    coords:[49.0698, 19.2725], vertM:423, vertFt:1388, vertEst:false, vertKind:'trail', trailsLabel:"10",
+    coords:[49.0698, 19.2725], vertM:423, vertFt:1388, vertEst:false, vertKind:'trail', trailRunKm:3.2, trailsLabel:"10",
     season:{en:"May – October, daily in July and August"},
     lift:{en:"8-seat gondola (bikes carried); chairlift to the upper trails"},
     badges:[],
@@ -7184,7 +7249,7 @@ const PARKS = [
   { id:175, province:'SI', slug:'bike-park-krvavec',
     name:{en:"Bike Park Krvavec"},
     city:{en:"Cerklje na Gorenjskem (Krvavec), Upper Carniola (Gorenjska), Kamnik–Savinja Alps"},
-    coords:[46.3005, 14.5349], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', trailsLabel:"6",
+    coords:[46.3005, 14.5349], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', trailRunKm:10, trailsLabel:"6",
     season:{en:"—"},
     lift:{en:"Gondola (cable car) from the valley + 'Tiha dolina' four-seat chairlift"},
     badges:[],
@@ -7286,7 +7351,7 @@ const PARKS = [
   { id:241, province:'SI', slug:'soriska-planina-bike-park',
     name:{en:"Soriška planina Bike Park"},
     city:{en:"Soriška planina (near Sorica), Upper Carniola (Gorenjska), Julian Alps foothills"},
-    coords:[46.2402, 14.0081], vertM:238, vertFt:781, vertEst:true, vertKind:'lift', trailsLabel:"3",
+    coords:[46.2402, 14.0081], vertM:238, vertFt:781, vertEst:true, vertKind:'lift', liftBaseM:1290, liftTopM:1528, trailsLabel:"3",
     season:{en:"Summer, during Lajnar chairlift hours (main season mid-July to late August; 2026 dates not confirmed)"},
     lift:{en:"Lajnar two-seat chairlift (bikes carried)"},
     badges:["lim"],
@@ -7309,7 +7374,7 @@ const PARKS = [
   { id:228, province:'ES', slug:'la-molina-bike-park',
     name:{en:"La Molina Bike Park"},
     city:{en:"La Molina, Alp (Girona)"},
-    coords:[42.3370, 1.9530], vertM:678, vertFt:2224, vertEst:false, vertKind:'trail', trailsLabel:"13",
+    coords:[42.3370, 1.9530], vertM:678, vertFt:2224, vertEst:false, vertKind:'trail', trailRunKm:6, trailsLabel:"13",
     season:{en:"20 June – 6 September 2026, then 11 September, some weekends and 2 to 4 October"},
     lift:{en:"Cadí-Moixeró gondola and Cap de Comella chairlift"},
     badges:["new"],
@@ -7330,7 +7395,7 @@ const PARKS = [
   { id:229, province:'ES', slug:'baqueira-beret',
     name:{en:"Baqueira Beret"},
     city:{en:"Baqueira, Val d'Aran (Lleida)"},
-    coords:[42.6997, 0.9333], vertM:405, vertFt:1329, vertEst:false, vertKind:'trail', trailsLabel:"11",
+    coords:[42.6997, 0.9333], vertM:405, vertFt:1329, vertEst:false, vertKind:'trail', trailRunKm:3.273, trailsLabel:"11",
     season:{en:"1 July – 6 September 2026, daily 10:00 to 18:00, Clòt der Os chairlift to 30 August"},
     lift:{en:"Bosque and Clòt der Os chairlifts"},
     badges:[],
@@ -7351,7 +7416,7 @@ const PARKS = [
   { id:230, province:'ES', slug:'cerler-bike-park',
     name:{en:"Cerler Bike Park"},
     city:{en:"Cerler, Benasque (Huesca)"},
-    coords:[42.5880, 0.5400], vertM:530, vertFt:1739, vertEst:true, vertKind:'lift', trailsLabel:"3",
+    coords:[42.5880, 0.5400], vertM:530, vertFt:1739, vertEst:true, vertKind:'lift', liftBaseM:1500, liftTopM:2030, trailsLabel:"3",
     season:{en:"4 July – 30 August 2026, daily 10:00 to 17:45"},
     lift:{en:"El Molino chairlift (to 2,030 m)"},
     badges:[],
@@ -7675,7 +7740,7 @@ const PARKS = [
   { id:246, province:'SE', slug:'funasdalsberget-bike',
     name:{en:"Funäsdalsberget"},
     city:{en:"Funäsdalen, Funäsfjällen, Härjedalen"},
-    coords:[62.5480, 12.5400], vertM:314, vertFt:1030, vertEst:true, vertKind:'lift', trailsLabel:"2",
+    coords:[62.5480, 12.5400], vertM:314, vertFt:1030, vertEst:true, vertKind:'lift', liftBaseM:663, liftTopM:977, trailsLabel:"2",
     season:{en:"Summer 2026: lift-borne cycling from early July to 8 August (Funäsfjällen summer packages ran 5 July – 16 August)"},
     lift:{en:"Funäsgondolen eight-person gondola (2014) carries riders and bikes to Toppstugan"},
     badges:[],
@@ -7912,7 +7977,7 @@ const PARKS = [
   { id:188, province:'CH', slug:'heartbeat-trail-beatenberg',
     name:{en:"Heartbeat Trail Beatenberg"},
     city:{en:"Beatenberg, Bern (Lake Thun)"},
-    coords:[46.6830, 7.7830], vertM:520, vertFt:1706, vertEst:false, vertKind:'trail', trailsLabel:"1",
+    coords:[46.6830, 7.7830], vertM:520, vertFt:1706, vertEst:false, vertKind:'trail', trailRunKm:2.7, trailsLabel:"1",
     season:{en:"—"},
     lift:{en:"Funicular Beatenbucht – Beatenberg (bikes need a Libero zone ticket)"},
     badges:["comm", "magic"],
@@ -7931,7 +7996,7 @@ const PARKS = [
   { id:189, province:'CH', slug:'hornli-trail-arosa',
     name:{en:"Hörnli Trail Arosa (Bike Kingdom)"},
     city:{en:"Arosa, Graubünden"},
-    coords:[46.7830, 9.6830], vertM:519, vertFt:1703, vertEst:false, vertKind:'trail', trailsLabel:"1",
+    coords:[46.7830, 9.6830], vertM:519, vertFt:1703, vertEst:false, vertKind:'trail', trailRunKm:6.8, trailsLabel:"1",
     season:{en:"27 June – 18 October 2025"},
     lift:{en:"Hörnli-Express gondola"},
     badges:[],
@@ -8004,7 +8069,7 @@ const PARKS = [
   { id:193, province:'CH', slug:'aletsch-arena-aletsch-enduro-and-wurzenbord-flowtrail',
     name:{en:"Aletsch Arena – Aletsch Enduro and Wurzenbord Flowtrail"},
     city:{en:"Bettmeralp / Riederalp / Fiesch, Valais (Aletsch)"},
-    coords:[46.3830, 8.0830], vertM:260, vertFt:853, vertEst:false, vertKind:'trail', trailsLabel:"8",
+    coords:[46.3830, 8.0830], vertM:260, vertFt:853, vertEst:false, vertKind:'trail', trailRunKm:3, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Summer lifts Moosfluh gondola, Bettmerhorn gondola and Wurzenbord chairlift, plus feeder cable cars/gondolas from Mörel, Betten and Fiesch"},
     badges:[],
@@ -8129,7 +8194,7 @@ const PARKS = [
   { id:199, province:'CH', slug:'corviglia-flow-trails',
     name:{en:"Corviglia Flow Trails"},
     city:{en:"St. Moritz, Graubünden (Engadin)"},
-    coords:[46.4970, 9.8380], vertM:465, vertFt:1526, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[46.4970, 9.8380], vertM:465, vertFt:1526, vertEst:false, vertKind:'trail', trailRunKm:4.2, trailsLabel:"4",
     season:{en:"—"},
     lift:{en:"Corviglia funicular and cableways (day tickets include bike transport)"},
     badges:[],
@@ -8147,7 +8212,7 @@ const PARKS = [
   { id:200, province:'CH', slug:'davos-klosters-mountains',
     name:{en:"Davos Klosters Mountains"},
     city:{en:"Klosters / Davos, Graubünden"},
-    coords:[46.8830, 9.8830], vertM:590, vertFt:1936, vertEst:false, vertKind:'trail', trailsLabel:"—",
+    coords:[46.8830, 9.8830], vertM:590, vertFt:1936, vertEst:false, vertKind:'trail', trailRunKm:5.78, trailsLabel:"—",
     season:{en:"End of May – mid-October, Gotschna Freeride end of June – mid-October"},
     lift:{en:"Parsenn, Gotschna, Jakobshorn, Rinerhorn and Madrisa lifts"},
     badges:[],
@@ -8165,7 +8230,7 @@ const PARKS = [
   { id:201, province:'CH', slug:'engelberg-bike-only-trails',
     name:{en:"Engelberg bike-only trails (Jochpass / Gerschnialp)"},
     city:{en:"Engelberg, Obwalden"},
-    coords:[46.8210, 8.4090], vertM:440, vertFt:1444, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[46.8210, 8.4090], vertM:440, vertFt:1444, vertEst:false, vertKind:'trail', trailRunKm:4.5, trailsLabel:"4",
     season:{en:"July – October, Jochpass trails"},
     lift:{en:"Jochpass chairlift (Jochpass trails); Gerschnialp access"},
     badges:[],
@@ -8200,7 +8265,7 @@ const PARKS = [
   { id:203, province:'CH', slug:'loichi-trail-lauchernalp',
     name:{en:"Loichi-Trail Lauchernalp"},
     city:{en:"Wiler, Valais (Lötschental)"},
-    coords:[46.4110, 7.7742], vertM:148, vertFt:486, vertEst:false, vertKind:'trail', trailsLabel:"1",
+    coords:[46.4110, 7.7742], vertM:148, vertFt:486, vertEst:false, vertKind:'trail', trailRunKm:2, trailsLabel:"1",
     season:{en:"Mid-June – end of October"},
     lift:{en:"Chairlift Lauchernalp – Stafel"},
     badges:["magic"],
@@ -8219,7 +8284,7 @@ const PARKS = [
   { id:204, province:'CH', slug:'silvretta-bike-arena-samnaun',
     name:{en:"Silvretta Bike Arena Samnaun (Swiss side)"},
     city:{en:"Samnaun, Graubünden (Lower Engadine)"},
-    coords:[46.9330, 10.3500], vertM:722, vertFt:2369, vertEst:true, vertKind:'lift', trailsLabel:"8",
+    coords:[46.9330, 10.3500], vertM:722, vertFt:2369, vertEst:true, vertKind:'lift', liftBaseM:1778, liftTopM:2500, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Double-decker cable car from Samnaun-Ravaisch (riders and bikes); further lifts toward Ischgl shown on the trail map"},
     badges:["gravitycard"],
@@ -8241,7 +8306,7 @@ const PARKS = [
   { id:205, province:'CH', slug:'torrent-flow-trails',
     name:{en:"Torrent flow trails (Leukerbad)"},
     city:{en:"Leukerbad / Albinen, Valais"},
-    coords:[46.3830, 7.6330], vertM:384, vertFt:1260, vertEst:true, vertKind:'lift', trailsLabel:"2",
+    coords:[46.3830, 7.6330], vertM:384, vertFt:1260, vertEst:true, vertKind:'lift', liftBaseM:1556, liftTopM:1940, trailsLabel:"2",
     season:{en:"June – October"},
     lift:{en:"Torrent lifts (Flaschen gondola to Torrentalp)"},
     badges:["magic"],
@@ -8261,7 +8326,7 @@ const PARKS = [
   { id:206, province:'CH', slug:'villars-gryon-flow-trails',
     name:{en:"Villars-Gryon flow trails"},
     city:{en:"Villars-sur-Ollon, Vaud (Alpes vaudoises)"},
-    coords:[46.2956, 7.0556], vertM:566, vertFt:1857, vertEst:false, vertKind:'trail', trailsLabel:"2",
+    coords:[46.2956, 7.0556], vertM:566, vertFt:1857, vertEst:false, vertKind:'trail', trailRunKm:3.7, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Grand Chamossaire chairlift (Grand Chamossaire trail); lift for Les Chaux not stated"},
     badges:["magic"],
@@ -8280,7 +8345,7 @@ const PARKS = [
   { id:207, province:'CH', slug:'zermatt-flow-trails',
     name:{en:"Zermatt flow trails (Matterhorn Bahnen)"},
     city:{en:"Zermatt, Valais"},
-    coords:[46.0170, 7.7500], vertM:730, vertFt:2395, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[46.0170, 7.7500], vertM:730, vertFt:2395, vertEst:false, vertKind:'trail', trailRunKm:6.3, trailsLabel:"4",
     season:{en:"—"},
     lift:{en:"Sunnegga funicular, Sunnegga – Blauherd gondola, Riffelberg-Express, Matterhorn Express (to Furi)"},
     badges:[],
@@ -8317,7 +8382,7 @@ const PARKS = [
   { id:253, province:'CH', slug:'marbachegg-flowtrail',
     name:{en:"Marbachegg Flowtrail"},
     city:{en:"Marbach, Luzern (Entlebuch UNESCO Biosphere)"},
-    coords:[46.8500, 7.8957], vertM:586, vertFt:1923, vertEst:false, vertKind:'trail', trailsLabel:"2",
+    coords:[46.8500, 7.8957], vertM:586, vertFt:1923, vertEst:false, vertKind:'trail', trailRunKm:3.9, trailsLabel:"2",
     season:{en:"Summer lift season; gondola daily 8:30–17:30"},
     lift:{en:"Marbachegg gondola (bikes carried)"},
     badges:["magic"],
@@ -8336,7 +8401,7 @@ const PARKS = [
   { id:259, province:'CH', slug:'haxutrail-belalp',
     name:{en:"Häxutrail Belalp (Blatten-Belalp)"},
     city:{en:"Blatten bei Naters, Valais (Aletsch)"},
-    coords:[46.3714, 7.9725], vertM:773, vertFt:2536, vertEst:false, vertKind:'trail', trailsLabel:"1",
+    coords:[46.3714, 7.9725], vertM:773, vertFt:2536, vertEst:false, vertKind:'trail', trailRunKm:6.2, trailsLabel:"1",
     season:{en:"—"},
     lift:{en:"Belalp Bahnen gondola and shuttle cable car (Blatten – Belalp)"},
     badges:["magic"],
@@ -8377,7 +8442,7 @@ const PARKS = [
   { id:233, province:'GB', slug:'nevis-range',
     name:{en:"Nevis Range"},
     city:{en:"Fort William, Highlands"},
-    coords:[56.8430, -5.0040], vertM:555, vertFt:1821, vertEst:false, vertKind:'trail', trailsLabel:"3",
+    coords:[56.8430, -5.0040], vertM:555, vertFt:1821, vertEst:false, vertKind:'trail', trailRunKm:2.82, trailsLabel:"3",
     season:{en:"Gondola uplift in the summer season; dates set each year (lower forest trails year-round)"},
     lift:{en:"Gondola with bike uplift"},
     badges:["wc", "worlds"],
@@ -9548,7 +9613,8 @@ function pickRandomMountains() {
 function renderMountain() {
   var container = document.getElementById('mountain-widget');
   if (!container || container.hidden) return;
-  if (mountainStyle !== 'classic') { renderMountainViz(container); return; }
+  if (EXTRA_STYLES[mountainStyle]) { renderExtraStyle(container); return; }
+  if (mountainStyle !== 'classic') { renderMountainViz(container); useStyleGrid(container); return; }
   var tx = T[lang];
 
   /* ── toolbar: pick-5 + count (left), clear (right) ── */
@@ -9594,7 +9660,7 @@ function renderMountain() {
   });
 
   var descentHtml = mountainSelected.length ? '<section class="descent-stack" id="descent-stack">' + descentStackHtml() + '</section>' : '';
-  container.innerHTML = mountainStyleBarHtml() + toolbarHtml + skylineHtml + descentHtml + pickerHtml;
+  container.innerHTML = styleGridHtml() + toolbarHtml + skylineHtml + descentHtml + pickerHtml;
 
   /* Peaks that weren't on the previous render get the one-off shimmer. The
      first render has nothing to compare against, so nothing shimmers then;
@@ -10265,6 +10331,309 @@ window.addEventListener('resize', function() {
   }, 120);
 });
 /* ══════════════════════════════════════════════════ END MOUNTAIN TAB STYLES */
+
+/* ══════════════════════════════════════════════════ STYLE GRID + FIVE MORE STYLES (Europe only)
+   Jon picked these on 23 December 2026 from a mockup page. They live outside the shared block
+   above so the USA, Canada and New Zealand guides stay as they are: this code adds its style
+   keys to the shared MOUNTAIN_STYLES list, re-reads the saved choice, and swaps the shared
+   Style buttons for an icon grid of all eight styles (two rows of four).
+   To add a style: draw function in EXTRA_STYLES, its key in STYLE_GRID, an icon in
+   STYLE_ICONS, and label, desc, intro and aria text in T.en.styles and T.en.xs.
+   Every style takes the parks with a vertical that pass the current search and filters
+   (MV.parks) and draws on the guide-wide scale (mvMaxVert), like Spikes and Crown. */
+var STYLE_GRID = ['spikes', 'crown', 'classic', 'ridge', 'columns', 'mosaic', 'fan', 'altitude'];
+var STYLE_ICONS = {
+  spikes: /* Lucide "map" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
+  crown: /* Lucide "crown" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
+  classic: /* Lucide "mountain" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+  ridge: /* Lucide "chart-area" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/></svg>',
+  columns: /* Lucide "chart-scatter" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="18.5" cy="5.5" r=".5" fill="currentColor"/><circle cx="11.5" cy="11.5" r=".5" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".5" fill="currentColor"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg>',
+  mosaic: /* Lucide "layout-dashboard" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
+  fan: /* Lucide "triangle-right" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 18a2 2 0 0 1-2 2H3c-1.1 0-1.3-.6-.4-1.3L20.4 4.3c.9-.7 1.6-.4 1.6.7Z"/></svg>',
+  altitude: /* Lucide "chart-candlestick" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg>'
+};
+var EXTRA_STYLES = { ridge: drawRidge, columns: drawColumns, mosaic: drawMosaic, fan: drawFan, altitude: drawAltitude };
+Object.keys(EXTRA_STYLES).forEach(function(k) { if (MOUNTAIN_STYLES.indexOf(k) === -1) MOUNTAIN_STYLES.push(k); });
+try {   /* the shared block read the saved style before these keys existed */
+  var savedXs = localStorage.getItem(MV.styleKey);
+  if (EXTRA_STYLES[savedXs]) mountainStyle = savedXs;
+} catch (e) { /* storage blocked: keep the default */ }
+
+/* tuning */
+var XS_RIDGE_MIN_W = 720;     // px: the ridgeline scrolls sideways below this width
+var XS_RIDGE_AMP = 150;       // px: height of the guide's tallest park in the ridgeline
+var XS_RIDGE_GAP = 24;        // px between one country's baseline and the next
+var XS_RIDGE_SIGMA = 0.3;     // degrees of longitude: how wide each park's hump spreads
+var XS_RIDGE_LON = [-10, 31]; // west and east edges of the ridgeline, degrees
+var XS_FAN_STRETCH = 5;       // height exaggeration in the steepness fan
+var XS_NARROW = 560;          // px: below this, short country codes and no fan labels
+var xsSel = null;             // slug of the park picked in one of these styles
+
+function styleGridHtml() {
+  var tx = T[lang];
+  return '<div class="mv-stylebar mv-stylegrid" role="group" aria-label="' + mvEsc(tx.styleGridLabel) + '">'
+    + STYLE_GRID.map(function(k) {
+        var st = tx.styles[k];
+        return '<button type="button" aria-pressed="' + (mountainStyle === k) + '" title="' + mvEsc(st.desc) + '"'
+          + ' onclick="setMountainStyle(\'' + k + '\')">' + STYLE_ICONS[k] + '<span>' + st.label + '</span></button>';
+      }).join('')
+    + '</div>';
+}
+/* Spikes and Crown are drawn by the shared code, with the shared Style buttons: swap those for the grid. */
+function useStyleGrid(container) {
+  var bar = container.querySelector('.mv-stylebar');
+  if (bar) bar.outerHTML = styleGridHtml();
+}
+
+function xsParks(key) {
+  var ps = MV.parks();
+  if (key === 'fan') ps = ps.filter(function(p) { return p.vertKind === 'trail' && p.trailRunKm; });
+  if (key === 'altitude') ps = ps.filter(function(p) { return p.liftBaseM != null && p.liftTopM != null; });
+  return ps;
+}
+function renderExtraStyle(container) {
+  var tx = T[lang], x = tx.xs, key = mountainStyle;
+  var parks = xsParks(key);
+  if (xsSel && !parks.some(function(p) { return p.slug === xsSel; })) xsSel = null;
+  var note = key === 'fan' ? plural(x.fanCount, parks.length)
+    : key === 'altitude' ? plural(x.altitudeCount, parks.length)
+    : key === 'mosaic' ? x.mosaicNote : '';
+  container.innerHTML = styleGridHtml()
+    + '<p class="xs-intro">' + x[key + 'Intro'] + '</p>'
+    + (parks.length
+        ? '<div class="xs-stage" id="xs-stage"><svg id="xs-svg" class="xs-svg" role="group" aria-label="' + mvEsc(x.aria[key]) + '"></svg></div>'
+          + '<div class="mv-info mv-empty" id="xs-info" aria-live="polite"></div>'
+        : '<p class="mountain-empty-note">' + x.none + '</p>')
+    + (note ? '<p class="xs-note">' + note + '</p>' : '')
+    + '<p class="xs-note">' + tx.vizNote + '</p>';
+  if (parks.length) drawExtraStyle();
+}
+function drawExtraStyle() {
+  var svg = document.getElementById('xs-svg'), stage = document.getElementById('xs-stage');
+  if (!svg || !stage || !EXTRA_STYLES[mountainStyle]) return;
+  stage._xsW = stage.clientWidth;
+  var out = EXTRA_STYLES[mountainStyle](xsParks(mountainStyle), Math.max(300, stage.clientWidth || 700));
+  svg.setAttribute('viewBox', '0 0 ' + out.w + ' ' + out.h);
+  svg.style.width = out.w + 'px';
+  svg.style.height = out.h + 'px';
+  svg.innerHTML = out.html;
+  xsShowInfo();
+}
+
+/* shared pieces for the drawings */
+function xsDisp(m) { return units === 'imperial' ? m * FT_PER_M : m; }          // metres → shown unit
+function xsUnit() { return units === 'imperial' ? T[lang].unit.ft : T[lang].unit.m; }
+function xsStep() { return units === 'imperial' ? 2000 : 500; }                  // axis step, shown unit
+function xsMark(p, extra) {
+  var cls = 'xs-mark' + (p.slug === xsSel ? ' xs-on' : '');
+  return ' class="' + cls + '" data-slug="' + p.slug + '" tabindex="0" role="button" aria-label="'
+    + mvEsc(parkName(p) + ', ' + formatVert(p)) + '"' + (extra || '');
+}
+function xsCountries(parks) { return PROVINCE_ORDER.filter(function(c) { return parks.some(function(p) { return p.province === c; }); }); }
+function xsCountryLabel(c, W) { return W < XS_NARROW ? c : provName(c); }   // narrow: the two-letter country code
+/* horizontal grid lines with labels in the shown unit, from 0 to the top value (metres) */
+function xsAxis(L, W, Y, topM, zeroLabel) {
+  var html = '', step = xsStep(), topD = xsDisp(topM);
+  for (var v = 0; v <= topD + 1e-6; v += step) {
+    var m = units === 'imperial' ? v / FT_PER_M : v, y = Y(m).toFixed(1);
+    html += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" class="xs-grid"/>'
+      + '<text class="xs-dim" x="' + (L - 4) + '" y="' + (+y + 4) + '" text-anchor="end">'
+      + (v ? fmtNum(v) : (zeroLabel || '0 ' + xsUnit())) + '</text>';
+  }
+  return html;
+}
+function xsTopM(maxM) { var step = xsStep(); var d = Math.ceil(xsDisp(maxM) / step) * step; return units === 'imperial' ? d / FT_PER_M : d; }
+
+/* 1. Ridgeline: one ridge per country, northernmost at the back. */
+function drawRidge(parks, W0) {
+  var W = Math.max(W0, XS_RIDGE_MIN_W), L = W0 < XS_NARROW ? 40 : 96, x0 = XS_RIDGE_LON[0], x1 = XS_RIDGE_LON[1];
+  var k = XS_RIDGE_AMP / mvMaxVert(), sig = XS_RIDGE_SIGMA;
+  var lat = function(c) { var ps = parks.filter(function(p) { return p.province === c; }); return ps.reduce(function(a, p) { return a + p.coords[0]; }, 0) / ps.length; };
+  var cs = xsCountries(parks).sort(function(a, b) { return lat(b) - lat(a); });
+  var first = parks.filter(function(p) { return p.province === cs[0]; });
+  var top = 14 + Math.max.apply(null, first.map(function(p) { return p.vertM; })) * k;
+  var H = Math.round(top + XS_RIDGE_GAP * (cs.length - 1) + 24);
+  var X = function(l) { return L + (l - x0) / (x1 - x0) * (W - L - 10); };
+  var paths = '', marks = '', labels = '';
+  cs.forEach(function(c, ci) {
+    var base = top + ci * XS_RIDGE_GAP, ps = parks.filter(function(p) { return p.province === c; });
+    var d = 'M' + L + ' ' + base;
+    for (var px = L; px <= W - 10; px += 2) {
+      var l = x0 + (px - L) / (W - L - 10) * (x1 - x0), h = 0;
+      ps.forEach(function(p) { h = Math.max(h, p.vertM * k * Math.exp(-Math.pow(l - p.coords[1], 2) / (2 * sig * sig))); });
+      d += 'L' + px + ' ' + (base - h).toFixed(1);
+    }
+    paths += '<path d="' + d + 'L' + (W - 10) + ' ' + base + 'Z" fill="' + provColor(c) + '" fill-opacity=".82" class="xs-ridge"/>';
+    labels += '<text x="4" y="' + (base - 3) + '">' + mvEsc(xsCountryLabel(c, W0)) + '</text>';
+    ps.forEach(function(p) {
+      marks += '<circle' + xsMark(p) + ' cx="' + X(p.coords[1]).toFixed(1) + '" cy="' + (base - p.vertM * k).toFixed(1) + '" r="5" fill="transparent"/>';
+    });
+  });
+  return { w: W, h: H, html: paths + labels + marks };
+}
+
+/* 2. Country columns: a dot per park, columns ordered by median, bar at the median. */
+function drawColumns(parks, W) {
+  var H = 440, L = 48, B = W < XS_NARROW ? 40 : 76, T0 = 10;
+  var med = function(ps) { var s = ps.map(function(p) { return p.vertM; }).sort(function(a, b) { return a - b; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  var by = function(c) { return parks.filter(function(p) { return p.province === c; }); };
+  var cs = xsCountries(parks).sort(function(a, b) { return med(by(b)) - med(by(a)); });
+  var topM = xsTopM(mvMaxVert()), cw = (W - L) / cs.length;
+  var Y = function(m) { return T0 + (1 - m / topM) * (H - T0 - B); };
+  var r = Math.max(2.4, Math.min(4.2, cw / 9)), html = xsAxis(L, W, Y, topM);
+  cs.forEach(function(c, ci) {
+    var cx = L + cw * (ci + 0.5), ps = by(c).sort(function(a, b) { return a.vertM - b.vertM; }), placed = [];
+    ps.forEach(function(p) {
+      var y = Y(p.vertM), off = 0, n = 0;
+      while (placed.some(function(q) { return Math.hypot(q.x - (cx + off), q.y - y) < r * 2.05; })) { n++; off = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * r * 2.05; }
+      placed.push({ x: cx + off, y: y });
+      html += '<circle' + xsMark(p) + ' cx="' + (cx + off).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="'
+        + (p.vertEst ? 'var(--bg-card)' : provColor(c)) + '" stroke="' + provColor(c) + '" stroke-width="1.4"/>';
+    });
+    var my = Y(med(ps)).toFixed(1);
+    html += '<line x1="' + (cx - cw * 0.38).toFixed(1) + '" x2="' + (cx + cw * 0.38).toFixed(1) + '" y1="' + my + '" y2="' + my + '" class="xs-median"/>';
+    html += W < XS_NARROW
+      ? '<text x="' + cx.toFixed(1) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="10">' + mvEsc(c) + '</text>'
+      : '<text transform="translate(' + (cx + 4).toFixed(1) + ',' + (H - B + 10) + ') rotate(55)" font-size="11">' + mvEsc(provName(c)) + '</text>';
+  });
+  return { w: W, h: H, html: html };
+}
+
+/* 3. Country mosaic: a squarified treemap, countries first, then parks inside each. */
+function xsSquarify(items, x, y, w, h) {
+  var out = [], rest = items.slice(), tot = rest.reduce(function(a, b) { return a + b.a; }, 0);
+  while (rest.length) {
+    var shortSide = Math.min(w, h), row = [], best = Infinity;
+    for (var i = 0; i < rest.length; i++) {
+      var r = row.concat(rest[i]), sum = r.reduce(function(a, b) { return a + b.a; }, 0), side = sum / tot * (w >= h ? w : h);
+      var worst = Math.max.apply(null, r.map(function(q) { var len = q.a / sum * shortSide; return Math.max(side / len, len / side); }));
+      if (worst <= best) { best = worst; row = r; } else break;
+    }
+    var s = row.reduce(function(a, b) { return a + b.a; }, 0), frac = s / tot, o = 0;
+    if (w >= h) { var rw = w * frac; row.forEach(function(q) { var qh = h * q.a / s; out.push(Object.assign({}, q, { x: x, y: y + o, w: rw, h: qh })); o += qh; }); x += rw; w -= rw; }
+    else { var rh = h * frac; row.forEach(function(q) { var qw = w * q.a / s; out.push(Object.assign({}, q, { x: x + o, y: y, w: qw, h: rh })); o += qw; }); y += rh; h -= rh; }
+    rest = rest.slice(row.length); tot -= s;
+  }
+  return out;
+}
+function drawMosaic(parks, W) {
+  var H = Math.round(Math.min(520, Math.max(360, W * 0.62))), html = '', labels = '';
+  var groups = xsCountries(parks).map(function(c) {
+    return { c: c, a: parks.filter(function(p) { return p.province === c; }).reduce(function(a, p) { return a + p.vertM; }, 0) };
+  }).sort(function(a, b) { return b.a - a.a; });
+  xsSquarify(groups, 0, 0, W, H).forEach(function(g) {
+    var ps = parks.filter(function(p) { return p.province === g.c; }).map(function(p) { return { p: p, a: p.vertM }; }).sort(function(a, b) { return b.a - a.a; });
+    xsSquarify(ps, g.x, g.y, g.w, g.h).forEach(function(t) {
+      html += '<rect' + xsMark(t.p) + ' x="' + t.x.toFixed(1) + '" y="' + t.y.toFixed(1) + '" width="' + Math.max(0, t.w - 1).toFixed(1)
+        + '" height="' + Math.max(0, t.h - 1).toFixed(1) + '" fill="' + provColor(g.c) + '" fill-opacity="' + (t.p.vertEst ? 0.55 : 0.9) + '"/>';
+    });
+    html += '<rect x="' + g.x.toFixed(1) + '" y="' + g.y.toFixed(1) + '" width="' + g.w.toFixed(1) + '" height="' + g.h.toFixed(1) + '" class="xs-group"/>';
+    if (g.w > 70 && g.h > 34) labels += '<text class="xs-on-tile" x="' + (g.x + 6).toFixed(1) + '" y="' + (g.y + 18).toFixed(1) + '">'
+      + mvEsc(xsCountryLabel(g.c, W)) + ' ' + formatTrailDistance(Math.round(g.a / 1000), false) + '</text>';
+  });
+  return { w: W, h: H, html: html + labels };
+}
+
+/* 4. Steepness fan: each trail drawn from the origin, run = length, rise = drop (stretched). */
+function drawFan(parks, W) {
+  var imp = units === 'imperial', L = 48, B = 34, T0 = 12, R = W < XS_NARROW ? 10 : 180, ex = XS_FAN_STRETCH;
+  var maxKm = Math.max.apply(null, parks.map(function(p) { return p.trailRunKm; })) * 1.04;
+  var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(function(p) { return p.vertM; }));
+  var H = Math.round(T0 + B + maxV * sx * ex + 10);
+  if (R > 100) H = Math.max(H, T0 + B + 16 + parks.length * 13);   // room for one label line per trail
+  var X = function(m) { return L + m * sx; }, Y = function(m) { return H - B - m * sx * ex; };
+  var html = '', u = T[lang].unit, stepKm = imp ? 1 / KM_TO_MILES : 2;     // a grid line every mile or every 2 km
+  for (var i = 0; i * stepKm <= maxKm; i++) {
+    var xx = X(i * stepKm * 1000).toFixed(1), lab = imp ? i : i * 2;
+    html += '<line x1="' + xx + '" x2="' + xx + '" y1="' + T0 + '" y2="' + (H - B) + '" class="xs-grid"/>'
+      + '<text class="xs-dim" x="' + xx + '" y="' + (H - B + 18) + '" text-anchor="middle">' + fmtNum(lab) + ' ' + (imp ? u.mi : u.km) + '</text>';
+  }
+  var step = xsStep();
+  for (var v = 0; v <= xsDisp(maxV) * 1.05; v += step / 2) {
+    var m = imp ? v / FT_PER_M : v;
+    html += '<text class="xs-dim" x="' + (L - 4) + '" y="' + (Y(m) + 4).toFixed(1) + '" text-anchor="end">' + fmtNum(v) + '</text>';
+  }
+  var labs = [];
+  parks.slice().sort(function(a, b) { return b.vertM / b.trailRunKm - a.vertM / a.trailRunKm; }).forEach(function(p) {
+    html += '<line' + xsMark(p) + ' x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p.trailRunKm * 1000).toFixed(1) + '" y2="' + Y(p.vertM).toFixed(1)
+      + '" stroke="' + provColor(p.province) + '" stroke-width="3" stroke-linecap="round"/>';
+    labs.push({ p: p, g: p.vertM / (p.trailRunKm * 10), y: Y(p.vertM) });
+  });
+  if (R > 100) {
+    labs.sort(function(a, b) { return a.y - b.y; });
+    var last = -1e9;
+    labs.forEach(function(l) { l.ly = Math.max(l.y, last + 13); last = l.ly; });
+    var over = last - (H - B);
+    if (over > 0) labs.forEach(function(l) { l.ly -= over; });
+    labs.forEach(function(l) {
+      var lx = W - R + 10, nm = shortParkName(parkName(l.p));
+      html += '<line x1="' + X(l.p.trailRunKm * 1000).toFixed(1) + '" y1="' + l.y.toFixed(1) + '" x2="' + (lx - 2) + '" y2="' + (l.ly - 4).toFixed(1)
+        + '" stroke="' + provColor(l.p.province) + '" stroke-opacity=".45"/>'
+        + '<text x="' + lx + '" y="' + l.ly.toFixed(1) + '" font-size="11">' + mvEsc(nm.length > 18 ? nm.slice(0, 17) + '…' : nm) + ' ' + fmtNum(Math.round(l.g)) + '%</text>';
+    });
+  }
+  return { w: W, h: H, html: html };
+}
+
+/* 5. Altitude columns: a bar per bike lift from its bottom to its top station, lowest top first. */
+function drawAltitude(parks, W) {
+  var H = 420, L = 64, B = 16, T0 = 10;
+  var A = parks.slice().sort(function(a, b) { return a.liftTopM - b.liftTopM; });
+  var topM = xsTopM(Math.max.apply(null, A.map(function(p) { return p.liftTopM; })));
+  var bw = (W - L) / A.length, Y = function(m) { return T0 + (1 - m / topM) * (H - T0 - B); };
+  var html = xsAxis(L, W, Y, topM, T[lang].xs.sea);
+  A.forEach(function(p, j) {
+    html += '<rect' + xsMark(p) + ' x="' + (L + j * bw + bw * 0.15).toFixed(1) + '" y="' + Y(p.liftTopM).toFixed(1) + '" width="' + (bw * 0.7).toFixed(1)
+      + '" height="' + (Y(p.liftBaseM) - Y(p.liftTopM)).toFixed(1) + '" rx="2" fill="' + provColor(p.province) + '"/>';
+  });
+  return { w: W, h: H, html: html };
+}
+
+/* The info panel under the drawing: the picked park, its figure, what it measures, and a button to its card. */
+function xsShowInfo() {
+  var info = document.getElementById('xs-info');
+  if (!info) return;
+  var tx = T[lang], p = xsSel ? parkBySlug(xsSel) : null;
+  if (!p) { info.className = 'mv-info mv-empty'; info.textContent = tx.xs.tap; return; }
+  var bits = [provName(p.province) + ' · ' + txt(p.city).split(',')[0]];
+  var kind = vertKindLabel(p);
+  if (kind) bits.push(kind);
+  if (mountainStyle === 'fan') bits.push(fill(tx.xs.gradient, { km: formatTrailDistance(p.trailRunKm, false), g: (p.vertM / (p.trailRunKm * 10)).toFixed(1) }));
+  if (mountainStyle === 'altitude') bits.push(fill(tx.xs.stations, { lo: formatHeight(p.liftBaseM), hi: formatHeight(p.liftTopM) }));
+  info.className = 'mv-info';
+  info.innerHTML = '<span class="mv-info-v" style="color:' + provColor(p.province) + '">' + mvEsc(formatVert(p)) + '</span>'
+    + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(parkName(p)) + '</span>'
+    + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
+    + '<button type="button" class="mv-open-btn" data-xs-open="' + p.slug + '">' + tx.vizOpenCard + '</button>';
+}
+(function bindExtraStyles() {
+  var box = document.getElementById('mountain-widget');
+  function pick(el) {
+    xsSel = el.getAttribute('data-slug');
+    var svg = document.getElementById('xs-svg');
+    if (svg) svg.querySelectorAll('.xs-on').forEach(function(m) { m.classList.remove('xs-on'); });
+    el.classList.add('xs-on');
+    xsShowInfo();
+  }
+  box.addEventListener('click', function(e) {
+    var m = e.target.closest && e.target.closest('.xs-mark');
+    if (m) { pick(m); return; }
+    var o = e.target.closest && e.target.closest('[data-xs-open]');
+    if (o) openCard(o.getAttribute('data-xs-open'));
+  });
+  box.addEventListener('keydown', function(e) {
+    var m = e.target.closest && e.target.closest('.xs-mark');
+    if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(m); }
+  });
+  var t = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(t);
+    t = setTimeout(function() {
+      var st = document.getElementById('xs-stage');
+      if (st && st.clientWidth && st.clientWidth !== st._xsW) drawExtraStyle();
+    }, 120);
+  });
+})();
 
 /* Park → chart item for the shared peak chart (renderPeakChart, below). */
 function drawMountainStage(fresh) {
