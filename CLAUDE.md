@@ -16,6 +16,8 @@ page needs at runtime.
 - **Park data:** `const PARKS = [...]`, grouped by country (the code calls countries
   provinces, inherited from the Canada guide). The land shapes are `EU_LAND_GEO`. Parks
   with an estimated vertical drop carry `vertEst` and show a "~" before the number.
+  Every vertical also carries `vertKind` (one of `VERT_KINDS`: trail, lift, area, tf, pub),
+  shown under the figure; set it whenever you add or change a vertical.
 - **PMR site page:** postmillenniumrenaissance.com/euro/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `euro/`).
 - **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so links
