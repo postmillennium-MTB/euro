@@ -19,8 +19,10 @@ page needs at runtime.
   Every vertical also carries `vertKind` (one of `VERT_KINDS`: trail, lift, area, tf, pub),
   shown under the figure; set it whenever you add or change a vertical.
   Optional `trailRunKm` and `liftBaseM`/`liftTopM` feed the Steepness fan and Altitude
-  columns. The icon grid, Ridgeline, columns and mosaic are in the shared Mountain block; only
-  Steepness fan and Altitude columns are Europe's own, added through `MV.more`.
+  columns. Where the vertical isn't one trail's drop, `trailDropM` and `trailName` give a
+  separate trail for the fan and the card keeps its vertical (Jon, December 2026). The icon grid,
+  Ridgeline, columns and mosaic are in the shared Mountain block; only Steepness fan and Altitude
+  columns are Europe's own, added through `MV.more`.
 - **PMR site page:** postmillenniumrenaissance.com/euro/ (an iframe wrapper in
   `postmillennium-MTB/pmr-website`, folder `euro/`).
 - **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so links
@@ -28,6 +30,10 @@ page needs at runtime.
   (`applyHash()`), `&lang=xx` picks the language. Park slugs and country English names are
   therefore public link targets: don't rename them without keeping the old one working.
   Favorites are stored by slug in localStorage (`pmr-eu-parks-favorites`).
+- **Closed parks and the park list** (Jon, December 2026): never delete a park because it
+  closed. Give it the `closed` badge and say in its note what closed it, when, and the source.
+  After any change to park data, run `node tools/park-list.js` and commit `park-list.csv` with
+  it, so the list in the repo matches the guide (README, "Park list").
 - **Set aside / Not yet checked:** the README keeps the parks that were considered and
   left out, with the reason. Check there before adding a park.
 - **Languages:** English only for now, but built for more. Reader-facing text lives in
@@ -42,6 +48,9 @@ page needs at runtime.
 - **Icons:** Lucide first, then Tabler, then Material Symbols (see README, "Icons"), as
   inline SVG. Badge icons live in `BADGE_ICON` next to `BADGE_ORDER`; badge labels are plain
   text, no emoji. The only emoji kept are deliberate marks in the top bars (Canada's moose, NZ's kiwi).
+
+- **Card text** (all four guides): new or rewritten park text follows "How park cards are written"
+  in the README (Jon's standard, December 2026).
 
 ## Sister guides (four PMR park guides)
 
