@@ -29,6 +29,10 @@ page needs at runtime.
   (`applyHash()`), `&lang=xx` picks the language. Park slugs and country English names are
   therefore public link targets: don't rename them without keeping the old one working.
   Favorites are stored by slug in localStorage (`pmr-eu-parks-favorites`).
+- **Closed parks and the park list** (Jon, December 2026): never delete a park because it
+  closed. Give it the `closed` badge and say in its note what closed it, when, and the source.
+  After any change to park data, run `node tools/park-list.js` and commit `park-list.csv` with
+  it, so the list in the repo matches the guide (README, "Park list").
 - **Set aside / Not yet checked:** the README keeps the parks that were considered and
   left out, with the reason. Check there before adding a park.
 - **Languages:** English only for now, but built for more. Reader-facing text lives in
