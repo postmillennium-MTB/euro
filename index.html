@@ -3016,7 +3016,7 @@ const PARKS = [
   { id:2, province:'AT', slug:'360-flow-trails-kitzbuhel-kirchberg',
     name:{en:"360° Flow Trails Kitzbühel Kirchberg"},
     city:{en:"Kitzbühel / Kirchberg in Tirol, Tirol (Kitzbüheler Alpen)"},
-    coords:[47.4460, 12.3920], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', trailsLabel:"9",
+    coords:[47.4460, 12.3920], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', trailRunKm:7.1, trailDropM:1000, trailName:{en:"Fleckalm Trail"}, liftBaseM:814, liftTopM:1801, trailsLabel:"9",
     season:{en:"4 June – 11 October 2026, Fleckalmbahn, Sonnenrast and Streiteck lifts"},
     lift:{en:"Fleckalmbahn, Sonnenrast lift, conveyor lift at Streiteck and a chairlift above the Gaisberg Trail"},
     badges:["gravitycard"],
@@ -3024,20 +3024,22 @@ const PARKS = [
     url:"https://www.kitzbueheler-alpen.com/en/bri/so/bike/360-flow-trails-kitzbuehel-kirchberg.html",
     mapUrl:"https://www.kitzbueheler-alpen.com/media/360ft-bike-karte-kitzbuehel-kirchberg-2026-1.pdf",
     trailCount:9, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The 1,000 m vertical is the Fleckalm Trail's descent on the tourism board's page; the Kirchberg Trail's own page gives about 940 m. The same site lists 9 trails, while the 2026 opening-weekend folder speaks of 10."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 1,000 m vertical is the Fleckalm Trail's descent on the tourism board's page; the Kirchberg Trail's own page gives about 940 m. The same site lists 9 trails, while the 2026 opening-weekend folder speaks of 10. The Steepness fan uses the Fleckalm Trail (7.1 km, 1,000 m downhill in the tourism board's table; its text says about 1,100 m). Station heights are the Fleckalmbahn's (814 to 1,801 m) from lift-world.info."},
     sources:[
       {label:"kitzbueheler-alpen.com", url:"https://www.kitzbueheler-alpen.com/en/bri/so/bike/360-flow-trails-kitzbuehel-kirchberg.html"},
       {label:"kitzbueheler-alpen.com", url:"https://www.kitzbueheler-alpen.com/media/kitzski-fahrplan-sommer-2026-1.pdf"},
       {label:"kitzbuehel.com", url:"https://www.kitzbuehel.com/fileadmin/userdaten/bilder/aktivitaeten_sommer/biken/360_FT_KBT_Opening_Weekend_Programmfolder_2026.pdf"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
-      {label:"kitzbueheler-alpen.com (Kirchberg Trail)", url:"https://www.kitzbueheler-alpen.com/en/bri/so/bike/kirchberg-trail.html"}
+      {label:"kitzbueheler-alpen.com (Kirchberg Trail)", url:"https://www.kitzbueheler-alpen.com/en/bri/so/bike/kirchberg-trail.html"},
+      {label:"kitzbueheler-alpen.com (Fleckalm Trail)", url:"https://www.kitzbueheler-alpen.com/en/bri/tours/293-fleckalm-trail.html"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/19015/datas.htm"}
     ] },
 
   { id:3, province:'AT', slug:'flow-country-trail-bad-kleinkirchheim',
     name:{en:"Flow Country Trail Bad Kleinkirchheim"},
     city:{en:"Bad Kleinkirchheim, Kärnten (Nockberge)"},
-    coords:[46.8130, 13.7970], vertM:910, vertFt:2986, vertEst:false, vertKind:'pub', trailsLabel:"15 km",
+    coords:[46.8130, 13.7970], vertM:910, vertFt:2986, vertEst:false, vertKind:'pub', trailRunKm:15, trailDropM:910, trailName:{en:"Flow Country Trail"}, trailsLabel:"15 km",
     season:{en:"4 June – 18 October 2026"},
     lift:{en:"Kaiserburgbahn"},
     badges:["gravitycard"],
@@ -3045,8 +3047,8 @@ const PARKS = [
     url:"https://www.badkleinkirchheim.com/en/bike/flow-country-trail/",
     mapUrl:"https://www.badkleinkirchheim.com/fileadmin/uploads/pics/Flow_Country_Trail_Bad_Kleinkirchheimer_Bergbahnen_Streckenverlauf_EN.pdf",
     trailCount:null, trailKm:15, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:null,
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The Steepness fan uses the Flow Country Trail (about 15 km and some 910 m on the resort's page)."},
     sources:[
       {label:"badkleinkirchheim.com", url:"https://www.badkleinkirchheim.com/en/bike/flow-country-trail/"},
       {label:"badkleinkirchheim.com", url:"https://www.badkleinkirchheim.com/en/bike/bike-transport/"}
@@ -3055,7 +3057,7 @@ const PARKS = [
   { id:4, province:'AT', slug:'elferbahnen-bike',
     name:{en:"Elferbahnen Bike (Stubai)"},
     city:{en:"Neustift im Stubai, Tirol (Stubaital)"},
-    coords:[47.1090, 11.3070], vertM:800, vertFt:2625, vertEst:false, vertKind:'trail', trailRunKm:4, trailsLabel:"2",
+    coords:[47.1090, 11.3070], vertM:800, vertFt:2625, vertEst:false, vertKind:'trail', liftBaseM:981, liftTopM:1793, trailRunKm:4, trailsLabel:"2",
     season:{en:"14 May – 1 November 2026, gondola operating dates"},
     lift:{en:"Elfer panorama gondola (bikes hang on hooks on the cabins)"},
     badges:[],
@@ -3063,19 +3065,20 @@ const PARKS = [
     url:"https://www.stubai.at/en/skiing-resorts/elferbahnen/summer/biking/",
     mapUrl:null,
     trailCount:2, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"Trail lengths and drops are the resort's rounded figures."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail lengths and drops are the resort's rounded figures. Station heights are the Elferbahn's (981 to 1,793 m) from lift-world.info."},
     sources:[
       {label:"stubai.at", url:"https://www.stubai.at/en/skiing-resorts/elferbahnen/summer/biking/"},
       {label:"stubai.at", url:"https://www.stubai.at/fileadmin/userdaten/serlesbahnen/Dokumente/WST-25-024_Bergbahnenfolder_Sommer_2026_DE_SCREEN.pdf"},
       {label:"stubai.at (11er trail)", url:"https://www.stubai.at/en/skiing-resorts/elferbahnen/summer/downhill-enduro/11er-facts/"},
-      {label:"stubai.at (22er trail)", url:"https://www.stubai.at/en/skiing-resorts/elferbahnen/summer/downhill-enduro/22er-facts/"}
+      {label:"stubai.at (22er trail)", url:"https://www.stubai.at/en/skiing-resorts/elferbahnen/summer/downhill-enduro/22er-facts/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/4893/datas.htm"}
     ] },
 
   { id:5, province:'AT', slug:'bikepark-schladming',
     name:{en:"Bikepark Schladming (Planai)"},
     city:{en:"Schladming, Steiermark (Schladming-Dachstein)"},
-    coords:[47.3930, 13.6870], vertM:596, vertFt:1955, vertEst:true, vertKind:'trail', trailsLabel:"12",
+    coords:[47.3930, 13.6870], vertM:596, vertFt:1955, vertEst:true, vertKind:'trail', trailRunKm:2.6, trailDropM:596, trailName:{en:"Worldcup Downhill"}, liftBaseM:747, liftTopM:1823, trailsLabel:"12",
     season:{en:"14 May – 1 November 2026, daily 20 May – 20 September and 8 October – 1 November, Thursday to Sunday on the other days"},
     lift:{en:"Planai 10-seater gondola"},
     badges:["wc", "gravitycard"],
@@ -3083,18 +3086,21 @@ const PARKS = [
     url:"https://www.planai.at/en/activities/bikepark-schladming",
     mapUrl:"https://dqq9mwzzr5k9i.cloudfront.net/Planai/Folder_Downloads/Sommer/Trailmap_2026_EN.pdf",
     trailCount:12, trailKm:42, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The 12 listed trails add up to about 38 km against the 42 km stated. The 596 m vertical is the descent listed for the World Cup Downhill, not a published park figure. The park says there is currently no prospect of a new World Cup race."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 12 listed trails add up to about 38 km against the 42 km stated. The 596 m vertical is the descent listed for the World Cup Downhill, not a published park figure. The park says there is currently no prospect of a new World Cup race. The Steepness fan uses the Worldcup Downhill (2.6 km, 596 m descent on Planai's page). Station heights are the two-section Planai gondola's (747, 1,351 and 1,823 m) from lift-world.info."},
     sources:[
       {label:"planai.at", url:"https://www.planai.at/en/activities/bikepark-schladming"},
       {label:"planai.at", url:"https://www.planai.at/en/activities/bikepark-schladming/downhill"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
+      {label:"planai.at (Worldcup Downhill)", url:"https://www.planai.at/en/activities/hiking/Worldcup-Downhill_tour_7138"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/19680/datas.htm"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/19681/datas.htm"}
     ] },
 
   { id:6, province:'AT', slug:'trailpark-hochjoch',
     name:{en:"Trailpark Hochjoch (Silvretta Montafon)"},
     city:{en:"Schruns, Vorarlberg (Montafon)"},
-    coords:[47.0800, 9.9190], vertM:500, vertFt:1640, vertEst:false, vertKind:'pub', trailsLabel:"3",
+    coords:[47.0800, 9.9190], vertM:500, vertFt:1640, vertEst:false, vertKind:'pub', trailRunKm:4.1, trailDropM:497, trailName:{en:"Hubertus Trail"}, liftBaseM:699, liftTopM:1861, trailsLabel:"3",
     season:{en:"13 June – 1 November 2026 (Hochjoch Bahn), trail park until 11 October"},
     lift:{en:"Hochjoch Bahn (from Schruns)"},
     badges:[],
@@ -3102,17 +3108,19 @@ const PARKS = [
     url:"https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch",
     mapUrl:"https://www.silvretta-montafon.at/en/activities/mountain-biking/interactive-bike-trail-map",
     trailCount:3, trailKm:7, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The park page gives 'open until 11 October' without a year. Lift dates come from the Montafon summer 2026 lift timetable, which also lists weekend runs from 14 May."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The park page gives 'open until 11 October' without a year. Lift dates come from the Montafon summer 2026 lift timetable, which also lists weekend runs from 14 May. The Steepness fan uses the Hubertus Trail (4.1 km, 497 m elevation loss on Silvretta Montafon's page). Station heights are the Hochjochbahn aerial tramway's (699 to 1,861 m) from lift-world.info."},
     sources:[
       {label:"silvretta-montafon.at", url:"https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch"},
-      {label:"montafon.at", url:"https://www.montafon.at/montafon/pdfs/oeffnungszeiten/bergbahnen/EN/Betriebszeiten-Bergbahnen-EN-Sommer-2026.pdf"}
+      {label:"montafon.at", url:"https://www.montafon.at/montafon/pdfs/oeffnungszeiten/bergbahnen/EN/Betriebszeiten-Bergbahnen-EN-Sommer-2026.pdf"},
+      {label:"silvretta-montafon.at (Hubertus Trail)", url:"https://silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch/hubertus-trail"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/3110/datas.htm"}
     ] },
 
   { id:7, province:'AT', slug:'nassfeld-trail-world',
     name:{en:"Nassfeld Trail World"},
     city:{en:"Tröpolach / Hermagor, Kärnten (Nassfeld-Pressegger See)"},
-    coords:[46.6160, 13.3050], vertM:430, vertFt:1411, vertEst:true, vertKind:'trail', trailsLabel:"12",
+    coords:[46.6160, 13.3050], vertM:430, vertFt:1411, vertEst:true, vertKind:'trail', liftBaseM:614, liftTopM:1020, trailsLabel:"12",
     season:{en:"13 June – 26 September 2027, Millennium-Express"},
     lift:{en:"Millennium-Express cable car, Madritschen chairlift; Weissensee chairlift for three trails at Lake Weissensee"},
     badges:[],
@@ -3120,17 +3128,18 @@ const PARKS = [
     url:"https://nassfeld.at/en/Summer-World/Bike-World/Trails",
     mapUrl:"https://www.nassfeld.at/PDFs/bike/MEX-Line-Uebersicht.pdf",
     trailCount:12, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The operating-hours page now shows only 2027 dates (Madritschen chairlift 13 June – 19 September 2027); Weissensee lift dates are not listed. Total km not published. The 430 m vertical is the drop of the MEX-Line flow trail (1,044 m to 614 m), not a whole-area figure."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The operating-hours page now shows only 2027 dates (Madritschen chairlift 13 June – 19 September 2027); Weissensee lift dates are not listed. Total km not published. The 430 m vertical is the drop of the MEX-Line flow trail (1,044 m to 614 m), not a whole-area figure. Station heights are the Millennium-Express lower section's (614 to 1,020 m) from skiresort.com."},
     sources:[
       {label:"nassfeld.at", url:"https://nassfeld.at/en/Summer-World/Bike-World/Trails"},
-      {label:"nassfeld.at", url:"https://nassfeld.at/en/Summer-World/Hike-World/Sommerbergbahnen/geoeffnete-Anlagen"}
+      {label:"nassfeld.at", url:"https://nassfeld.at/en/Summer-World/Hike-World/Sommerbergbahnen/geoeffnete-Anlagen"},
+      {label:"skiresort.com (Millennium-Express I)", url:"https://www.skiresort.com/en/ski-resort/nassfeld-hermagor/ski-lifts/l89195/"}
     ] },
 
   { id:8, province:'AT', slug:'3-lander-enduro-trails',
     name:{en:"3 Länder Enduro Trails (Nauders)"},
     city:{en:"Nauders, Tirol (Reschenpass; network extends into South Tyrol, IT)"},
-    coords:[46.8920, 10.5010], vertM:628, vertFt:2060, vertEst:false, vertKind:'trail', trailsLabel:"31",
+    coords:[46.8920, 10.5010], vertM:628, vertFt:2060, vertEst:false, vertKind:'trail', trailRunKm:3.7, trailDropM:628, trailName:{en:"Haideralm Trail"}, liftBaseM:1400, liftTopM:2173, trailsLabel:"31",
     season:{en:"14 May – October 2026, Schöneben gondola only until 16 August"},
     lift:{en:"6 lifts incl. Bergkastel and Mutzkopf (Nauders) plus Zirmbahn and Schöneben lifts"},
     badges:["gravitycard"],
@@ -3138,18 +3147,20 @@ const PARKS = [
     url:"https://www.nauders.com/en/Your-Nauders/In-Summer/Biking/Enduro-Bike",
     mapUrl:null,
     trailCount:31, trailKm:64, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Cross-border: the Schöneben/Haideralm side sits in Italy (IT agent should check). The page claims 31 trails but lists 25, and says 6 lifts in one place and 5 in another. The 2026 season start (Mutzkopf chairlift, 14 May) and the Schöneben end date come from a 2026 press release; the exact October closing day was not given. Vertical not published."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Cross-border: the Schöneben/Haideralm side sits in Italy (IT agent should check). The page claims 31 trails but lists 25, and says 6 lifts in one place and 5 in another. The 2026 season start (Mutzkopf chairlift, 14 May) and the Schöneben end date come from a 2026 press release; the exact October closing day was not given. Vertical not published. The Steepness fan uses the Haideralm Trail (3.7 km, 628 m on Nauders' page). Station heights are the Bergkastelbahn's (1,400 to 2,173 m) from lift-world.info."},
     sources:[
       {label:"nauders.com", url:"https://www.nauders.com/en/Your-Nauders/In-Summer/Biking/Enduro-Bike"},
       {label:"presse.tirol.at", url:"https://presse.tirol.at/app/uploads/2026/04/3-Laender-Enduro-Trails-Saisonstart-2026.pdf"},
-      {label:"tyrol.com", url:"https://www.tyrol.com/activities/sport/hiking/mountain-lifts/bergkastelseilbahn"}
+      {label:"tyrol.com", url:"https://www.tyrol.com/activities/sport/hiking/mountain-lifts/bergkastelseilbahn"},
+      {label:"nauders.com (Haideralm Trail)", url:"https://www.nauders.com/en/Your-Nauders/In-Summer/Biking/Enduro-Bike/Haideralm-Trail_t-19677"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/1110/datas.htm"}
     ] },
 
   { id:9, province:'AT', slug:'alpen-bikepark-schneeberg',
     name:{en:"Alpen Bikepark Schneeberg"},
     city:{en:"Losenheim (Puchberg am Schneeberg), Niederösterreich (Wiener Alpen / Schneebergland)"},
-    coords:[47.7916, 15.8308], vertM:370, vertFt:1214, vertEst:true, vertKind:'lift', trailsLabel:"8",
+    coords:[47.7916, 15.8308], vertM:370, vertFt:1214, vertEst:true, vertKind:'lift', liftBaseM:840, liftTopM:1210, trailsLabel:"8",
     season:{en:"15 May – 31 October 2026, daily from July to early September, Friday to Sunday otherwise"},
     lift:{en:"Schneeberg chairlift (Sesselbahn)"},
     badges:["new", "gravitycard"],
@@ -3157,21 +3168,22 @@ const PARKS = [
     url:"https://alpen-bikepark.at/",
     mapUrl:"https://alpen-bikepark.at/bikepark/lines-trails/#c30",
     trailCount:8, trailKm:12, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Opening date from a noe.gv.at press release. Vertical not published. The daily and weekend pattern and the 12 km figure come from the 12 December check and were not shown on the home page today."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Opening date from a noe.gv.at press release. Vertical not published. The daily and weekend pattern and the 12 km figure come from the 12 December check and were not shown on the home page today. Station heights are the Schneeberg chairlift's (840 to 1,210 m) from lift-world.info."},
     sources:[
       {label:"alpen-bikepark.at", url:"https://alpen-bikepark.at/"},
       {label:"lower-austria.info", url:"https://www.lower-austria.info/excursions/alpen-bikepark-schneeberg"},
       {label:"noe.gv.at", url:"https://www.noe.gv.at/noe/Alpen_Bikepark_Schneeberg_eroeffnet_am_15._Mai_2026.html"},
       {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"},
       {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/schneeberg/ski-lifts/l86897/"},
-      {label:"alpen-bikepark.at", url:"https://alpen-bikepark.at/bikepark/bikelift/"}
+      {label:"alpen-bikepark.at", url:"https://alpen-bikepark.at/bikepark/bikelift/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/8690/datas.htm"}
     ] },
 
   { id:10, province:'AT', slug:'bike-park-zugspitze',
     name:{en:"Bike Park Zugspitze"},
     city:{en:"Ehrwald, Tirol (Tiroler Zugspitz Arena)"},
-    coords:[47.3990, 10.9180], vertM:415, vertFt:1362, vertEst:true, vertKind:'tf', trailsLabel:"3",
+    coords:[47.3990, 10.9180], vertM:415, vertFt:1362, vertEst:true, vertKind:'tf', trailRunKm:4.1, trailDropM:420, trailName:{en:"Blue Bird"}, liftBaseM:1069, liftTopM:1490, trailsLabel:"3",
     season:{en:"17 May – 25 October 2026, daily 20 July – 13 September, Thursday to Sunday otherwise until 4 October, then weekends only"},
     lift:{en:"Wettersteinbahn 3-seater chairlift"},
     badges:["new"],
@@ -3179,11 +3191,13 @@ const PARKS = [
     url:"https://www.zugspitzpark.at/",
     mapUrl:null,
     trailCount:3, trailKm:1.3, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"The park gives 1,256 m of bike trail in total, while the regional tourism page lists 4.1 km, 1.2 km and 0.7 km for the three lines; the park's own figure is used. Vertical is Trailforks' total vertical for its “Bike Park Zugspitze” region (1,362 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (1,069 to 1,490 m)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The park gives 1,256 m of bike trail in total, while the regional tourism page lists 4.1 km, 1.2 km and 0.7 km for the three lines; the park's own figure is used. Vertical is Trailforks' total vertical for its “Bike Park Zugspitze” region (1,362 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (1,069 to 1,490 m). The Steepness fan uses the Wetterstein Trail Blue Bird (4.1 km, 420 m downhill on the Tirol tourism board's page). Station heights are the Wettersteinbahn's (1,069 to 1,490 m) from lift-world.info."},
     sources:[
       {label:"zugspitzpark.at", url:"https://www.zugspitzpark.at/"},
-      {label:"zugspitzarena.com", url:"https://zugspitzarena.com/en/activities/biking/downhill-enduro"}
+      {label:"zugspitzarena.com", url:"https://zugspitzarena.com/en/activities/biking/downhill-enduro"},
+      {label:"tyrol.com (Blue Bird)", url:"https://www.tyrol.com/activities/sport/cycling/biketours/wetterstein-trail-blueeasy-blue-bird"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/2792/datas.htm"}
     ] },
 
   { id:11, province:'AT', slug:'bike-republic-solden',
@@ -3209,7 +3223,7 @@ const PARKS = [
   { id:12, province:'AT', slug:'bikepark-brandnertal',
     name:{en:"Bikepark Brandnertal"},
     city:{en:"Bürserberg / Brand, Vorarlberg (Brandnertal)"},
-    coords:[47.1470, 9.7790], vertM:310, vertFt:1017, vertEst:false, vertKind:'trail', trailsLabel:"11",
+    coords:[47.1470, 9.7790], vertM:310, vertFt:1017, vertEst:false, vertKind:'trail', liftBaseM:1169, liftTopM:1785, trailsLabel:"11",
     season:{en:"8 May – 1 November 2026, weekends 8–10 May, then daily from 14 May"},
     lift:{en:"3 lifts for bikers: Dorfbahn and Panoramabahn (Brand) and the new 10-seater gondola with bike cabins from the Tschengla (Bürserberg) to the Loischkopf"},
     badges:["gravitycard"],
@@ -3217,21 +3231,22 @@ const PARKS = [
     url:"https://www.bikepark-brandnertal.at/",
     mapUrl:null,
     trailCount:11, trailKm:30, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"The count of 11 main routes comes from the regional tourism page; the park site gives 30 km but no count. Lift dates come from the Montafon summer 2026 lift timetable. Vertical is the largest published trail drop (Tscharlie Tschäplin and Tschonny Noxwil, 310 m); the trail pages don't name the lift."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The count of 11 main routes comes from the regional tourism page; the park site gives 30 km but no count. Lift dates come from the Montafon summer 2026 lift timetable. Vertical is the largest published trail drop (Tscharlie Tschäplin and Tschonny Noxwil, 310 m); the trail pages don't name the lift. Station heights are the new Loischkopfbahn's (1,169 to 1,785 m) from lift-world.info."},
     sources:[
       {label:"bikepark-brandnertal.at", url:"https://www.bikepark-brandnertal.at/"},
       {label:"walsertal.at", url:"https://www.walsertal.at/brandnertal/en/bikepark-brandnertal-3-1_vc5737"},
       {label:"montafon.at", url:"https://www.montafon.at/montafon/pdfs/oeffnungszeiten/bergbahnen/EN/Betriebszeiten-Bergbahnen-EN-Sommer-2026.pdf"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
-      {label:"bikepark-brandnertal.at (Tschonny Noxwil)", url:"https://www.bikepark-brandnertal.at/avada_portfolio/tschonny-noxwil/"}
+      {label:"bikepark-brandnertal.at (Tschonny Noxwil)", url:"https://www.bikepark-brandnertal.at/avada_portfolio/tschonny-noxwil/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/26005/datas.htm"}
     ] },
 
   { id:13, province:'AT', slug:'bikepark-innsbruck',
     name:{en:"Bikepark Innsbruck"},
     city:{en:"Mutters, Tirol (Innsbruck)"},
-    coords:[47.2320, 11.3830], vertM:636, vertFt:2087, vertEst:false, vertKind:'trail', trailRunKm:8.5, trailsLabel:"8",
+    coords:[47.2320, 11.3830], vertM:636, vertFt:2087, vertEst:false, vertKind:'trail', liftBaseM:970, liftTopM:1612, trailRunKm:8.5, trailsLabel:"8",
     season:{en:"—"},
     lift:{en:"Muttereralm-Bahnen (Muttereralmbahn gondola); Nockspitzbahn weekends only for one trail"},
     badges:["gravitycard"],
@@ -3239,14 +3254,15 @@ const PARKS = [
     url:"https://www.muttereralm.at/bikepark",
     mapUrl:null,
     trailCount:8, trailKm:19, trailKmEst:true,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The park page lists 8 trails, counting The Shot One I and II once. Trail km is my sum of the nine gravity lines (18.97 km), each from its own trail page. The whole network spans 912 m, from 1,799 m to 887 m. A weekend bike shuttle from Innsbruck ran 4 July – 13 September 2026. The weekend-only use of the Nockspitzbahn comes from secondary pages."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The park page lists 8 trails, counting The Shot One I and II once. Trail km is my sum of the nine gravity lines (18.97 km), each from its own trail page. The whole network spans 912 m, from 1,799 m to 887 m. A weekend bike shuttle from Innsbruck ran 4 July – 13 September 2026. The weekend-only use of the Nockspitzbahn comes from secondary pages. Station heights are the Muttereralmbahn's (970 to 1,612 m) from lift-world.info."},
     sources:[
       {label:"muttereralm.at", url:"https://www.muttereralm.at/bikepark"},
       {label:"tirol.at", url:"https://www.tirol.at/blog/b-sport/mtb-region-im-check-innsbruck"},
       {label:"gravity-card.com", url:"https://gravity-card.com/bikeparks/bikepark-innsbruck/?lang=en"},
       {label:"muttereralm.at (trails)", url:"https://www.muttereralm.at/en/bikepark/trails"},
-      {label:"muttereralm.at (The Chainless One)", url:"https://www.muttereralm.at/en/bikepark/trails/the-chainless-one"}
+      {label:"muttereralm.at (The Chainless One)", url:"https://www.muttereralm.at/en/bikepark/trails/the-chainless-one"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/8686/datas.htm"}
     ] },
 
   { id:14, province:'AT', slug:'bikepark-lermoos-biberwier',
@@ -3308,7 +3324,7 @@ const PARKS = [
   { id:17, province:'AT', slug:'bikepark-serfaus-fiss-ladis',
     name:{en:"Bikepark Serfaus-Fiss-Ladis"},
     city:{en:"Fiss, Tirol (Oberland)"},
-    coords:[47.0590, 10.6210], vertM:1164, vertFt:3819, vertEst:true, vertKind:'tf', trailsLabel:"17",
+    coords:[47.0590, 10.6210], vertM:1164, vertFt:3819, vertEst:true, vertKind:'tf', liftBaseM:1476, liftTopM:2440, trailsLabel:"17",
     season:{en:"13 June – 11 October 2026"},
     lift:{en:"Gondolas (not named by the park)"},
     badges:["gravitycard"],
@@ -3316,11 +3332,13 @@ const PARKS = [
     url:"https://www.bike-sfl.at/en",
     mapUrl:null,
     trailCount:17, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Km and lift names not published; 2027 dates not yet listed. Vertical is Trailforks' total vertical for its “Bike Serfaus-Fiss-Ladis” region (3,819 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (1,228 to 2,595 m)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Km and lift names not published; 2027 dates not yet listed. Vertical is Trailforks' total vertical for its “Bike Serfaus-Fiss-Ladis” region (3,819 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (1,228 to 2,595 m). Station heights are the two-section Schönjochbahn's (1,476, 1,920 and 2,440 m), the lift to the Frommestrail, from lift-world.info."},
     sources:[
       {label:"bike-sfl.at", url:"https://www.bike-sfl.at"},
-      {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/bikepark-serfaus-fiss-ladis/?lang=en"}
+      {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/bikepark-serfaus-fiss-ladis/?lang=en"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/855/datas.htm"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/3455/datas.htm"}
     ] },
 
   { id:18, province:'AT', slug:'bikepark-wurbauerkogel',
@@ -3349,7 +3367,7 @@ const PARKS = [
   { id:19, province:'AT', slug:'epic-bikepark-leogang',
     name:{en:"Epic Bikepark Leogang"},
     city:{en:"Leogang, Salzburg (Saalfelden Leogang)"},
-    coords:[47.4370, 12.7600], vertM:658, vertFt:2159, vertEst:false, vertKind:'trail', trailRunKm:6.1, trailsLabel:"30",
+    coords:[47.4370, 12.7600], vertM:658, vertFt:2159, vertEst:false, vertKind:'trail', liftBaseM:822, liftTopM:1763, trailRunKm:6.1, trailsLabel:"30",
     season:{en:"8 May – 8 November 2026, some single trails longer if the weather allows"},
     lift:{en:"Gondolas incl. Asitzbahn and Steinbergbahn; Riederfeldlift practice T-bar; magic carpets in Riders Playground"},
     badges:["wc", "worlds", "gravitycard"],
@@ -3357,15 +3375,16 @@ const PARKS = [
     url:"https://bikepark.saalfelden-leogang.com/en",
     mapUrl:"https://bikepark.saalfelden-leogang.com/Trail-status-en",
     trailCount:30, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Trail count is the number of named items listed (15 bike park lines, 9 Riders Playground lines, 6 single trails). The 8 May opening was described as planned in an mtb-news.de article; the 8 November closing comes from the park's press page. Vertical is the published drop of the Steinberg Line by FOX (6.1 km, Steinberg lift top to base). A Leogang-only km figure was not published; 120+ km is region-wide."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail count is the number of named items listed (15 bike park lines, 9 Riders Playground lines, 6 single trails). The 8 May opening was described as planned in an mtb-news.de article; the 8 November closing comes from the park's press page. Vertical is the published drop of the Steinberg Line by FOX (6.1 km, Steinberg lift top to base). A Leogang-only km figure was not published; 120+ km is region-wide. Station heights are the Steinbergbahn's (822 to 1,763 m) from lift-world.info."},
     sources:[
       {label:"bikepark.saalfelden-leogang.com", url:"https://bikepark.saalfelden-leogang.com/en"},
       {label:"bikepark.saalfelden-leogang.com", url:"https://bikepark.saalfelden-leogang.com/Press/never-ending-season-in-saalfelden-leogang-bike-festival-ladies-shred-and-a-bikepark-documentary_presse_11206470"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=385727"},
       {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/epic-bikepark-leogang/?lang=en"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/en/magazine/backgrounds/25-years-of-leogang-bike-park-where-freeriding-came-of-age/"},
-      {label:"bikepark.saalfelden-leogang.com (Steinberg Line)", url:"https://bikepark.saalfelden-leogang.com/Steinberg-Line-by-FOX-en"}
+      {label:"bikepark.saalfelden-leogang.com (Steinberg Line)", url:"https://bikepark.saalfelden-leogang.com/Steinberg-Line-by-FOX-en"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/17693/datas.htm"}
     ] },
 
   { id:20, province:'AT', slug:'kesselmann-bike-park',
@@ -3409,7 +3428,7 @@ const PARKS = [
   { id:22, province:'AT', slug:'saalbach-hinterglemm',
     name:{en:"Saalbach Hinterglemm (Bike Circus)"},
     city:{en:"Saalbach Hinterglemm, Salzburg (Glemmtal)"},
-    coords:[47.3910, 12.6370], vertM:1210, vertFt:3971, vertEst:true, vertKind:'tf', trailsLabel:"—",
+    coords:[47.3910, 12.6370], vertM:1210, vertFt:3971, vertEst:true, vertKind:'tf', trailRunKm:6, trailDropM:1025, trailName:{en:"X-Line"}, trailsLabel:"—",
     season:{en:"Until 26 October 2026 (Zwölferkogelbahn), other lifts closing in stages from late September"},
     lift:{en:"Up to 9-10 summer lifts across Saalbach Hinterglemm, Leogang and Fieberbrunn carry bikes (e.g. Kohlmaisbahn, Westgipfelbahn); the Hochalmbahn (2026 stand-in for the Reiterkogelbahn) carries no bikes"},
     badges:["gravitycard"],
@@ -3417,18 +3436,19 @@ const PARKS = [
     url:"https://www.saalbach.com/bike",
     mapUrl:"https://www.saalbach.com/de/sommer/mountainbiken/interaktive-trail-karte",
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Trail count and; the page gives conflicting 120 km / 130 km and 9 / 10 lift figures (region-wide, shared with Leogang), so trailKm is left null to avoid double counting. The 2026 closing date comes from a magazine round-up; the 2027 opening event is listed for 4–6 June 2027. Vertical is Trailforks' total vertical for its “Bike-Circus - Saalbach Hinterglemm” region (3,971 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (943 to 2,096 m)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail count and; the page gives conflicting 120 km / 130 km and 9 / 10 lift figures (region-wide, shared with Leogang), so trailKm is left null to avoid double counting. The 2026 closing date comes from a magazine round-up; the 2027 opening event is listed for 4–6 June 2027. Vertical is Trailforks' total vertical for its “Bike-Circus - Saalbach Hinterglemm” region (3,971 ft): the highest mapped trailhead minus the lowest trail end, which can take in more than one lift ride. It reached the guide in a pasted list and could not be opened on Trailforks from here, so it is worth double-checking there. It fits within the bike lifts' heights (943 to 2,096 m). The Steepness fan uses the X-Line at the Schattberg X-press (over 6 km, 1,025 m from top station to valley station on Saalbach's page; the fan uses 6 km)."},
     sources:[
       {label:"saalbach.com", url:"https://www.saalbach.com/bike"},
       {label:"saalbach.com", url:"https://www.saalbach.com/en/summer/cable-cars/gravity-card"},
-      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"}
+      {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
+      {label:"saalbach.com (X-Line)", url:"https://saalbach.com/en/tour/x-line-at-the-schattberg-x-press-in-saalbach-hinterglemm_1550348"}
     ] },
 
   { id:23, province:'AT', slug:'silvretta-bike-arena-ischgl',
     name:{en:"Silvretta Bike Arena Ischgl"},
     city:{en:"Ischgl, Tirol (Paznaun)"},
-    coords:[47.0120, 10.2920], vertM:null, vertFt:null, vertEst:false, trailsLabel:"100 km",
+    coords:[47.0120, 10.2920], vertM:null, vertFt:null, vertEst:false, trailRunKm:2.9, trailDropM:426, trailName:{en:"Flimjoch Trail"}, liftBaseM:2298, liftTopM:2752, trailsLabel:"100 km",
     season:{en:"27 June – 4 October 2026, summer lifts"},
     lift:{en:"All operating summer lifts in Ischgl, Galtür, Kappl, See and Samnaun carry bikes, incl. A1 Silvrettabahn and B2 Flimjochbahn"},
     badges:["gravitycard"],
@@ -3436,18 +3456,20 @@ const PARKS = [
     url:"https://ischgl.com/en/summer/silvretta-bike-arena",
     mapUrl:"https://issuu.com/ischgl.com/docs/_e-_mtb_trails",
     trailCount:null, trailKm:100, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"100+ km covers the whole arena including the Swiss Samnaun side. The page gives the summer lift dates without a year; it was last updated on 9 September 2026, so they are taken as 2026. Trail count and park vertical not published. The Paznaun tourism board's Velill Trail page gives about 1,461 m of descent from the Flimjochbahn top to the valley, but reaching the start takes two lifts, so it is not shown. Trailforks gives 1,930 m for the Ischgl region, about 540 m more than the bike lifts reach (1,360 to 2,754 m), so it is not shown."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"100+ km covers the whole arena including the Swiss Samnaun side. The page gives the summer lift dates without a year; it was last updated on 9 September 2026, so they are taken as 2026. Trail count and park vertical not published. The Paznaun tourism board's Velill Trail page gives about 1,461 m of descent from the Flimjochbahn top to the valley, but reaching the start takes two lifts, so it is not shown. Trailforks gives 1,930 m for the Ischgl region, about 540 m more than the bike lifts reach (1,360 to 2,754 m), so it is not shown. The Steepness fan uses the Flimjoch Trail (2.9 km, 426 m on Ischgl's page). Station heights are the Flimjochbahn's (2,298 to 2,752 m) from lift-world.info."},
     sources:[
       {label:"ischgl.com", url:"https://ischgl.com/en/summer/silvretta-bike-arena"},
       {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/silvretta-bike-arena-ischgl-samnaun/?lang=en"},
-      {label:"paznaun-ischgl.com (Velill Trail)", url:"https://service.paznaun-ischgl.com/en/i-11-velill-trail_tour_101903109"}
+      {label:"paznaun-ischgl.com (Velill Trail)", url:"https://service.paznaun-ischgl.com/en/i-11-velill-trail_tour_101903109"},
+      {label:"ischgl.com (Flimjoch Trail)", url:"https://ischgl.com/en/activities/touren/7106-flimjoch-trail_tour_101903059"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/18188/datas.htm"}
     ] },
 
   { id:24, province:'AT', slug:'trailarea-turracher-hohe',
     name:{en:"Trailarea Turracher Höhe"},
     city:{en:"Turracher Höhe, Kärnten / Steiermark border (Nockberge)"},
-    coords:[46.9140, 13.8760], vertM:348, vertFt:1142, vertEst:false, vertKind:'trail', trailRunKm:5.6, trailsLabel:"11",
+    coords:[46.9140, 13.8760], vertM:348, vertFt:1142, vertEst:false, vertKind:'trail', liftBaseM:1784, liftTopM:2197, trailRunKm:5.6, trailsLabel:"11",
     season:{en:"20 June – end of September 2026, weekends only from mid-September"},
     lift:{en:"Kornockbahn chairlift"},
     badges:["gravitycard"],
@@ -3455,10 +3477,11 @@ const PARKS = [
     url:"https://www.turracherhoehe.at/en/summer/mountain-biking/trails",
     mapUrl:"https://www.turracherhoehe.at/media/3493/download/Faltkarte%20MTB%20Turracher%20H%C3%B6he%20492x396%20TH%20CI_2025_SCREEN.pdf?v=1&inline=1",
     trailCount:11, trailKm:9.1, trailKmEst:true,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"trailKm is the sum of listed trail lengths (excluding the Teahouse Trail, which has none); the trail descriptions give some different lengths, e.g. 8 km for the Kornock Trail. The lift type (chairlift) is inferred from a steiermark.com page title naming the Kornockbahn 6-seater chairlift. Vertical is the published drop of the Kornock Flowtrail (5.6 km), which ends at the Kornockbahn valley station."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"trailKm is the sum of listed trail lengths (excluding the Teahouse Trail, which has none); the trail descriptions give some different lengths, e.g. 8 km for the Kornock Trail. The lift type (chairlift) is inferred from a steiermark.com page title naming the Kornockbahn 6-seater chairlift. Vertical is the published drop of the Kornock Flowtrail (5.6 km), which ends at the Kornockbahn valley station. Station heights are the Kornockbahn's (1,784 to 2,197 m) from lift-world.info."},
     sources:[
-      {label:"turracherhoehe.at", url:"https://www.turracherhoehe.at/en/summer/mountain-biking/trails"}
+      {label:"turracherhoehe.at", url:"https://www.turracherhoehe.at/en/summer/mountain-biking/trails"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/226/datas.htm"}
     ] },
 
   { id:25, province:'AT', slug:'wexl-trails',
@@ -3501,7 +3524,7 @@ const PARKS = [
   { id:254, province:'AT', slug:'muhlwald-trails-zoblen',
     name:{en:"Mühlwald Trails (Zöblen)"},
     city:{en:"Zöblen, Tannheimer Tal, Tirol"},
-    coords:[47.4982, 10.5241], vertM:null, vertFt:null, vertEst:false, trailsLabel:"3",
+    coords:[47.4982, 10.5241], vertM:null, vertFt:null, vertEst:false, liftBaseM:1120, liftTopM:1165, trailsLabel:"3",
     season:{en:"2025: Sundays, Tuesdays and Wednesdays 11:00–17:00 (2026 hours not found)"},
     lift:{en:"Mühlhanglift drag lift (Schlepplift), bikes only"},
     badges:["surf"],
@@ -3509,17 +3532,18 @@ const PARKS = [
     url:"https://www.tannheimertal.com/en/pontenline---muhlwaldtrails-t3722",
     mapUrl:null,
     trailCount:3, trailKm:1.5, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"Season hours and price are the 2025 figures; none were found for 2026. No vertical is published. The operator (Tannheimer Bergbahnen) has a pin on the easyLOOP system's map, but no page read says easyLOOP is on this lift, so there is no easyLOOP badge. The coordinates are that operator's pin in Tannheim, a few km from Zöblen, not the lift."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"Season hours and price are the 2025 figures; none were found for 2026. No vertical is published. The operator (Tannheimer Bergbahnen) has a pin on the easyLOOP system's map, but no page read says easyLOOP is on this lift, so there is no easyLOOP badge. The coordinates are that operator's pin in Tannheim, a few km from Zöblen, not the lift. Station heights are the Mühlhanglift's (1,120 to 1,165 m) from skiresort.com."},
     sources:[
       {label:"tannheimertal.com", url:"https://www.tannheimertal.com/en/pontenline---muhlwaldtrails-t3722"},
-      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"},
+      {label:"skiresort.com (Mühlhanglift)", url:"https://www.skiresort.com/en/ski-resort/wannenjoch-rohnenspitze-schattwald-zoeblen/ski-lifts/l90258/"}
     ] },
 
   { id:263, province:'AT', slug:'od-trails-oberndorf',
     name:{en:"OD Trails"},
     city:{en:"Oberndorf in Tirol, St. Johann in Tirol region, Kitzbühel Alps"},
-    coords:[47.4984, 12.3979], vertM:null, vertFt:null, vertEst:false, trailsLabel:"4",
+    coords:[47.4984, 12.3979], vertM:null, vertFt:null, vertEst:false, liftBaseM:708, liftTopM:792, trailsLabel:"4",
     season:{en:"1 May – 18 October 2026, daily 09:00–17:00; also Thursdays 17:00–20:00 from 5 June to 10 September"},
     lift:{en:"Tauwiesenlift, a T-bar for bikes fitted with the easyLOOP system (it tows any bike by the handlebars)"},
     badges:["surf", "loop"],
@@ -3527,13 +3551,14 @@ const PARKS = [
     url:"https://kitzbueheler-alpen.com/en/stjo/so/bike/od-trails.html",
     mapUrl:null,
     trailCount:4, trailKm:4, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The hours, prices, lift, lines and 4 km of trails come from the regional tourism board's pages; the lift company's own page was not read. No vertical is published. The trail count counts the Green, Blue, Red and Jump Lines, not the skills area. The map pin is the operator's pin on the easyLOOP system's map, not a surveyed lift base."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The hours, prices, lift, lines and 4 km of trails come from the regional tourism board's pages; the lift company's own page was not read. No vertical is published. The trail count counts the Green, Blue, Red and Jump Lines, not the skills area. The map pin is the operator's pin on the easyLOOP system's map, not a surveyed lift base. Station heights are the Tauwiesenlift's (708 to 792 m) from lift-world.info."},
     sources:[
       {label:"kitzbueheler-alpen.com", url:"https://kitzbueheler-alpen.com/en/stjo/so/bike/od-trails.html"},
       {label:"tt.com (July 2020)", url:"https://www.tt.com/artikel/17172699/od-trails-in-oberndorf-erster-schlepplift-in-tirol-fuer-biker"},
       {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"},
-      {label:"kitzbueheler-alpen.com (listing)", url:"https://kitzbueheler-alpen.com/en/stjo/infra/a-z/od-trails.html"}
+      {label:"kitzbueheler-alpen.com (listing)", url:"https://kitzbueheler-alpen.com/en/stjo/infra/a-z/od-trails.html"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/19150/datas.htm"}
     ] },
 
   // ─── BULGARIA ──────────────────────────────────────────────────────────
@@ -5906,7 +5931,7 @@ const PARKS = [
   { id:120, province:'IT', slug:'pila-bike-park',
     name:{en:"Pila Bike Park (Pila Bikeland)"},
     city:{en:"Pila / Aosta, Aosta Valley"},
-    coords:[45.7350, 7.3200], vertM:2100, vertFt:6890, vertEst:false, vertKind:'pub', trailsLabel:"17",
+    coords:[45.7350, 7.3200], vertM:2100, vertFt:6890, vertEst:false, vertKind:'pub', liftBaseM:1800, liftTopM:2723, trailsLabel:"17",
     season:{en:"13 June – 13 September 2026"},
     lift:{en:"Aosta–Pila gondola, new Pila–Stella cable car (top 2,723 m), Gorraz–Grand Grimod cable car and Chamolé chairlift"},
     badges:["wc", "new"],
@@ -5914,13 +5939,15 @@ const PARKS = [
     url:"https://pila.it/en/bike-park/",
     mapUrl:null,
     trailCount:17, trailKm:55, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The bike park page still says 'over 130 km of trails', which seems to include routes outside the park; 55 km and 17 trails come from 2026 news coverage. The 13 September closing date was called provisional."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The bike park page still says 'over 130 km of trails', which seems to include routes outside the park; 55 km and 17 trails come from 2026 news coverage. The 13 September closing date was called provisional. Station heights are the new two-section gondola's (Pila 1,800 m, Couis 2,165 m, Platta de Grevon 2,723 m) from skiresort.com."},
     sources:[
       {label:"pila.it", url:"https://pila.it/en/bike-park/"},
       {label:"pila.it", url:"https://pila.it/en/whats-new-for-the-2026-summer-season/"},
       {label:"ilsussidiario.net", url:"https://www.ilsussidiario.net/news/pila-la-montagna-oltre-lo-sci-bike-e-alta-quota-cambiano-lestate-in-valle-daosta/2973793/amp/"},
-      {label:"en.neveitalia.it", url:"https://en.neveitalia.it/ski/pila/news/pila-estate-da-record-fatturato-in-crescita-del-116-le-novita-per-l-inverno-2026-2027"}
+      {label:"en.neveitalia.it", url:"https://en.neveitalia.it/ski/pila/news/pila-estate-da-record-fatturato-in-crescita-del-116-le-novita-per-l-inverno-2026-2027"},
+      {label:"skiresort.com (Pila–Couis)", url:"https://www.skiresort.com/en/ski-resort/pila/ski-lifts/l110802/"},
+      {label:"skiresort.com (Couis–Platta de Grevon)", url:"https://www.skiresort.com/en/ski-resort/pila/ski-lifts/l110803/"}
     ] },
 
   { id:121, province:'IT', slug:'bormio-bike-park',
@@ -6022,7 +6049,7 @@ const PARKS = [
   { id:126, province:'IT', slug:'sauze-d-oulx-bike-park',
     name:{en:"Sauze d'Oulx Bike Park"},
     city:{en:"Sauze d'Oulx, Piedmont (Turin, Val di Susa, Vialattea)"},
-    coords:[45.0270, 6.8600], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', trailsLabel:"13",
+    coords:[45.0270, 6.8600], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', trailRunKm:3.4, trailDropM:525, trailName:{en:"Tippy's Witch"}, trailsLabel:"13",
     season:{en:"27 June – 30 August 2026, Rocce Nere chairlift 1 – 23 August"},
     lift:{en:"Sportinia 4-seat chairlift (from Piazzale Prariond) and Rocce Nere chairlift (trail start at 2,420 m)"},
     badges:[],
@@ -6030,8 +6057,8 @@ const PARKS = [
     url:"https://sauzedoulx.net/en/summer/freeride/",
     mapUrl:null,
     trailCount:13, trailKm:23, trailKmEst:true,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"Trail km is my sum of the listed trails. The Italian page lists 13 trails and the English page 12. The pages do not say explicitly that the chairlifts carry bikes. sauzedoulx.net may be a local portal rather than the lift operator."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"Trail km is my sum of the listed trails. The Italian page lists 13 trails and the English page 12. The pages do not say explicitly that the chairlifts carry bikes. sauzedoulx.net may be a local portal rather than the lift operator. The Steepness fan uses Tippy's Witch (3.4 km, 525 m on the resort's freeride page)."},
     sources:[
       {label:"sauzedoulx.net", url:"https://sauzedoulx.net/en/summer/freeride/"}
     ] },
@@ -6075,7 +6102,7 @@ const PARKS = [
   { id:129, province:'IT', slug:'san-martino-bike-arena',
     name:{en:"San Martino Bike Arena"},
     city:{en:"San Martino di Castrozza, Trentino (Primiero)"},
-    coords:[46.2620, 11.8020], vertM:700, vertFt:2297, vertEst:false, vertKind:'trail', trailRunKm:5, trailsLabel:"4",
+    coords:[46.2620, 11.8020], vertM:700, vertFt:2297, vertEst:false, vertKind:'trail', liftBaseM:1401, liftTopM:2139, trailRunKm:5, trailsLabel:"4",
     season:{en:"From 13 June 2026, daily"},
     lift:{en:"Tognola gondola (Alpe Tognola)"},
     badges:["gravitycard"],
@@ -6083,13 +6110,14 @@ const PARKS = [
     url:"https://www.sanmartino.com/EN/sanmartinobikearena/",
     mapUrl:null,
     trailCount:4, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The park page says \"three exciting tracks\" but names four, so the count shown is 4 (this card showed 6 before, including enduro and XC routes). The 700 m is the descent the page quotes for the arena."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The park page says \"three exciting tracks\" but names four, so the count shown is 4 (this card showed 6 before, including enduro and XC routes). The 700 m is the descent the page quotes for the arena. Station heights are the Tognola gondola's (1,401 to 2,139 m) from lift-world.info."},
     sources:[
       {label:"sanmartino.com", url:"https://www.sanmartino.com/EN/sanmartinobikearena/"},
       {label:"ildolomiti.it", url:"https://www.ildolomiti.it/societa/2026/riapre-malga-pala-e-tante-nuove-gestioni-in-montagna-lestate-in-primiero-e-pronta-a-partire-con-tante-novita-ce-anche-il-croda-granda-agner-wild-trek"},
       {label:"visittrentino.info", url:"https://www.visittrentino.info/en/articles/cycling-and-mountain-biking/bike-park-in-trentino"},
-      {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"}
+      {label:"gravity-card.com", url:"https://www.gravity-card.com/?lang=en"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/5192/datas.htm"}
     ] },
 
   { id:130, province:'IT', slug:'brenta-bike-park',
@@ -6341,7 +6369,7 @@ const PARKS = [
   { id:142, province:'IT', slug:'madebike-park',
     name:{en:"Madebike Park"},
     city:{en:"Madesimo, Lombardy (Sondrio, Valchiavenna)"},
-    coords:[46.4370, 9.3580], vertM:340, vertFt:1115, vertEst:false, vertKind:'trail', trailRunKm:2.4, trailsLabel:"—",
+    coords:[46.4370, 9.3580], vertM:340, vertFt:1115, vertEst:false, vertKind:'trail', liftBaseM:1541, liftTopM:1878, trailRunKm:2.4, trailsLabel:"—",
     season:{en:"4 July – 6 September 2026, weekends in late June"},
     lift:{en:"Larici cable car (Madesimo – Alpe Groppera)"},
     badges:[],
@@ -6349,19 +6377,20 @@ const PARKS = [
     url:"https://www.madesimo.eu/en/experiences/madebike-park",
     mapUrl:"https://trailforks.com/region/madesimo",
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Trail count, km and vertical not published. Bike carriage is implied by bike park tickets on the lift. The park page still links to the 2025 calendar; 2026 dates come from the ski area's summer price list."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail count, km and vertical not published. Bike carriage is implied by bike park tickets on the lift. The park page still links to the 2025 calendar; 2026 dates come from the ski area's summer price list. Station heights are the Madesimo–Larici 8-seat gondola's (1,541 to 1,878 m) from lift-world.info; the operator's 412 m height difference is not station to station."},
     sources:[
       {label:"madesimo.eu", url:"https://www.madesimo.eu/en/experiences/madebike-park"},
       {label:"skiareavalchiavenna.it", url:"https://www.skiareavalchiavenna.it/wp-content/uploads/2026/06/Calendario_prezzi_Estate2026_EN.pdf"},
       {label:"tuttobiciweb.it", url:"https://www.tuttobiciweb.it/article/2026/04/14/1776097035/cycling-downhill-mountain-bike-lombardy-world-cup-e-bike?lang=en"},
-      {label:"madesimo.eu", url:"https://www.madesimo.eu/app/uploads/2024/06/cartina_Madebike-2024.pdf"}
+      {label:"madesimo.eu", url:"https://www.madesimo.eu/app/uploads/2024/06/cartina_Madebike-2024.pdf"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/8843/datas.htm"}
     ] },
 
   { id:143, province:'IT', slug:'mottolino-bike-park',
     name:{en:"Mottolino Bike Park"},
     city:{en:"Livigno, Lombardy (Sondrio, Valtellina)"},
-    coords:[46.5380, 10.1360], vertM:566, vertFt:1857, vertEst:true, vertKind:'lift', trailsLabel:"14",
+    coords:[46.5380, 10.1360], vertM:566, vertFt:1857, vertEst:true, vertKind:'lift', liftBaseM:1830, liftTopM:2396, trailsLabel:"14",
     season:{en:"13 June – 27 September 2026"},
     lift:{en:"Mottolino gondola (cable car) from Livigno"},
     badges:["gravitycard"],
@@ -6369,8 +6398,8 @@ const PARKS = [
     url:"https://www.mottolino.com/en/summer/bikepark/",
     mapUrl:null,
     trailCount:14, trailKm:45, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Trail km comes from Livigno tourism sources, not the operator's page. Whether Blue Velvet and Wide Open opened during 2026 is not confirmed."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail km comes from Livigno tourism sources, not the operator's page. Whether Blue Velvet and Wide Open opened during 2026 is not confirmed. Station heights are the new Mottolino gondola's (2024; 1,830 to 2,396 m) from lift-world.info."},
     sources:[
       {label:"mottolino.com", url:"https://www.mottolino.com/en/summer/bikepark/"},
       {label:"livigno.eu", url:"https://www.livigno.eu/en/bike-park"},
@@ -6379,13 +6408,14 @@ const PARKS = [
       {label:"gravity-card.com", url:"https://www.gravity-card.com/bikeparks/mottolino-bikepark/?lang=en"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
       {label:"lift-world.info", url:"https://lift-world.info/en/lifts/24815/datas.htm"},
-      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/4416/datas.htm"}
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/4416/datas.htm"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/24815/datas.htm"}
     ] },
 
   { id:144, province:'IT', slug:'paganella-bike-park',
     name:{en:"Paganella Bike Park (Dolomiti Paganella Bike)"},
     city:{en:"Andalo / Fai della Paganella / Molveno, Trentino (Altopiano della Paganella)"},
-    coords:[46.1650, 11.0040], vertM:1093, vertFt:3586, vertEst:false, vertKind:'area', trailsLabel:"25",
+    coords:[46.1650, 11.0040], vertM:1093, vertFt:3586, vertEst:false, vertKind:'area', trailRunKm:6.8, trailDropM:1070, trailName:{en:"Giada Line"}, liftBaseM:1750, liftTopM:2125, trailsLabel:"25",
     season:{en:"Late May – September (Molveno zone April – October)"},
     lift:{en:"9 lifts on the Bike Pass across Andalo, Fai and Molveno zones"},
     badges:["gravitycard"],
@@ -6393,19 +6423,21 @@ const PARKS = [
     url:"https://www.paganellabikepark.com/en",
     mapUrl:"https://www.paganellabikepark.com/en/trails-and-lifts",
     trailCount:25, trailKm:100, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The site header says 100 km but the meta text says 80 km. Vertical (1,093 m from Cima Paganella to Santel) is the organiser's figure quoted by mtb-news. How many of the 9 lifts carry bikes is not stated. Season months are from bike-magazin."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The site header says 100 km but the meta text says 80 km. Vertical (1,093 m from Cima Paganella to Santel) is the organiser's figure quoted by mtb-news. How many of the 9 lifts carry bikes is not stated. Season months are from bike-magazin. The Steepness fan uses the Giada Line (6.8 km, 1,070 m downhill on the park's trail page, from Cima Paganella at 2,125 m). Station heights are the Albi de Mezz–Cima Paganella chairlift's (1,750 to 2,125 m) from lift-world.info."},
     sources:[
       {label:"paganellabikepark.com", url:"https://www.paganellabikepark.com/en"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=391257"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/en/trentino-8-bike-parks-with-dolomite-scenery-and-world-champion-flair/"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
+      {label:"paganellabikepark.com (Giada Line)", url:"https://www.paganellabikepark.com/en/trail/giada-line"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/5885/datas.htm"}
     ] },
 
   { id:145, province:'IT', slug:'schoneben-haideralm',
     name:{en:"Schöneben / Haideralm (3 Länder, Italy)"},
     city:{en:"Reschen / St. Valentin auf der Haide (Resia / San Valentino alla Muta), South Tyrol (Upper Val Venosta, Reschenpass)"},
-    coords:[46.8300, 10.5200], vertM:null, vertFt:null, vertEst:false, trailsLabel:"31",
+    coords:[46.8300, 10.5200], vertM:null, vertFt:null, vertEst:false, liftBaseM:1495, liftTopM:2110, trailsLabel:"31",
     season:{en:"29 May – 11 October 2026, Piz-Schöneben gondola to 16 August"},
     lift:{en:"Piz-Schöneben gondola and Haideralm gondola (bike transport for a fee)"},
     badges:["gravitycard"],
@@ -6413,19 +6445,20 @@ const PARKS = [
     url:"https://www.schoeneben.it/de/sommer-aktiv/gravity-card",
     mapUrl:null,
     trailCount:31, trailKm:64, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The 16 August end date for the Piz-Schöneben gondola is as published by the Reschensee tourism board and may be an error. The 31 trails and 64 km cover the full network including the Austrian side. The Schöneben page does not state a Gravity Card year (the partner list names '3 Länder Enduro Trails' for 2026 and 2027). The lift database skiresort.com lists a new 10-seat gondola that replaced the Reschen–Piz Schöneben gondola for winter 2026/27; whether it carries bikes in summer 2027 is not yet stated. Trailforks gives 1,429 m for the 3-Länder Enduro Trails region across three countries, more than the lifts reach, and the Schöneben gondola's valley station height was not found, so no vertical is shown."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The 16 August end date for the Piz-Schöneben gondola is as published by the Reschensee tourism board and may be an error. The 31 trails and 64 km cover the full network including the Austrian side. The Schöneben page does not state a Gravity Card year (the partner list names '3 Länder Enduro Trails' for 2026 and 2027). The lift database skiresort.com lists a new 10-seat gondola that replaced the Reschen–Piz Schöneben gondola for winter 2026/27; whether it carries bikes in summer 2027 is not yet stated. Trailforks gives 1,429 m for the 3-Länder Enduro Trails region across three countries, more than the lifts reach, and the Schöneben gondola's valley station height was not found, so no vertical is shown. Station heights are the new Reschen–Piz Schöneben 10-seat gondola's (1,495 to 2,110 m) from lift-world.info."},
     sources:[
       {label:"schoeneben.it", url:"https://www.schoeneben.it/de/sommer-aktiv/gravity-card"},
       {label:"reschensee.com", url:"https://www.reschensee.com/en/activities/summer/biking-hiking-area-schoeneben-haideralm/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
-      {label:"skiresort.com (new gondola)", url:"https://www.skiresort.com/en/ski-resort/belpiano-schoeneben-malga-san-valentino-haideralm/ski-lifts/l114410/"}
+      {label:"skiresort.com (new gondola)", url:"https://www.skiresort.com/en/ski-resort/belpiano-schoeneben-malga-san-valentino-haideralm/ski-lifts/l114410/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/26940/datas.htm"}
     ] },
 
   { id:146, province:'IT', slug:'trail-arena-val-gardena',
     name:{en:"Trail Arena Val Gardena"},
     city:{en:"Selva di Val Gardena (Wolkenstein), South Tyrol (Val Gardena)"},
-    coords:[46.5557, 11.7679], vertM:645, vertFt:2116, vertEst:true, vertKind:'lift', liftBaseM:1646, liftTopM:2291, trailsLabel:"5",
+    coords:[46.5557, 11.7679], vertM:645, vertFt:2116, vertEst:true, vertKind:'lift', trailRunKm:3.13, trailDropM:568, trailName:{en:"Freeride Ciampinoi"}, liftBaseM:1646, liftTopM:2291, trailsLabel:"5",
     season:{en:"16 June – 8 October 2027"},
     lift:{en:"Dantercëpies gondola + Cir chairlift; Piz Seteur gondola + Gran Paradiso chairlift; Ciampinoi gondola (freeride route)"},
     badges:[],
@@ -6433,18 +6466,19 @@ const PARKS = [
     url:"https://www.valgardena.it/en/addresses/detail/base/poi/wolkenstein-groeden/trail-arena-val-gardena/E1202A979D91EFA4AB774F6A5621ED14/",
     mapUrl:null,
     trailCount:5, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Trail km and (Dolomiti Bike Galaxy: 6 lines, 14 km for Val Gardena). The page does not say explicitly that the lifts carry bikes. Vertical is an estimate from the Dantercëpies gondola's station heights, 1,646 to 2,291 m (lift-world.info). Trailforks gives 1,238 m for the area, more than the bike lifts can reach, so it is not used."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail km and (Dolomiti Bike Galaxy: 6 lines, 14 km for Val Gardena). The page does not say explicitly that the lifts carry bikes. Vertical is an estimate from the Dantercëpies gondola's station heights, 1,646 to 2,291 m (lift-world.info). Trailforks gives 1,238 m for the area, more than the bike lifts can reach, so it is not used. The Steepness fan uses Freeride Ciampinoi (3.13 km, 2,160 to 1,592 m on Val Gardena's page)."},
     sources:[
       {label:"valgardena.it", url:"https://www.valgardena.it/en/addresses/detail/base/poi/wolkenstein-groeden/trail-arena-val-gardena/E1202A979D91EFA4AB774F6A5621ED14/"},
       {label:"mydolomiti.dolomitisuperski.com", url:"https://mydolomiti.dolomitisuperski.com/dam/jcr:e8a9c98e-8eba-42b5-8bab-bfa80e5e1738/DolomitiBikeGalaxy_GUIDE_100x150_FINAL.pdf"},
-      {label:"lift-world.info", url:"https://lift-world.info/nl/lifts/place/wolkenstein_selva_gardena/index.htm"}
+      {label:"lift-world.info", url:"https://lift-world.info/nl/lifts/place/wolkenstein_selva_gardena/index.htm"},
+      {label:"val-gardena.com (Freeride Ciampinoi)", url:"https://www.val-gardena.com/de/adressen/detail/base/poi/wolkenstein-groeden/freeride-ciampinoi/BE488FFC88E148848F02913457A1DBB6/"}
     ] },
 
   { id:147, province:'IT', slug:'val-di-sole-bike-park',
     name:{en:"Val di Sole Bike Park"},
     city:{en:"Daolasa (Commezzadura), Trentino (Val di Sole)"},
-    coords:[46.3160, 10.8350], vertM:1261, vertFt:4137, vertEst:false, vertKind:'trail', trailsLabel:"4",
+    coords:[46.3160, 10.8350], vertM:1261, vertFt:4137, vertEst:false, vertKind:'trail', trailRunKm:12, trailDropM:1229, trailName:{en:"La Preda"}, liftBaseM:814, liftTopM:2043, trailsLabel:"4",
     season:{en:"27 June – 13 September 2026"},
     lift:{en:"Daolasa–Val Mastellina 8-seat gondola (Daolasa 1 & 2)"},
     badges:["wc", "worlds", "gravitycard"],
@@ -6452,8 +6486,8 @@ const PARKS = [
     url:"https://www.valdisolebikeland.com/en/valdisolebikeland/bike-experience/bike-park/bike-park-valdisole",
     mapUrl:null,
     trailCount:4, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Km not published. bike-magazin says 5 trails and 2 cable cars, against 4 trails plus the four-cross track on the official page. The 2008 World Cup start year is not on the official page. Vertical is the 1,261 m drop the tourism board publishes for the La Preda trail, which starts at 2,039 m near the top of the Daolasa gondola. Trailforks gives 2,184 m for the wider Val di Sole Bike Land region, which takes in other valleys."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Km not published. bike-magazin says 5 trails and 2 cable cars, against 4 trails plus the four-cross track on the official page. The 2008 World Cup start year is not on the official page. Vertical is the 1,261 m drop the tourism board publishes for the La Preda trail, which starts at 2,039 m near the top of the Daolasa gondola. Trailforks gives 2,184 m for the wider Val di Sole Bike Land region, which takes in other valleys. The Steepness fan uses La Preda (12 km, from 2,039 m to 810 m on the tourism board's page, which gives 1,243 m of total descent; the 1,261 m on this card is not on that page). Station heights are the two-section Daolasa gondola's (814 to 2,043 m) from lift-world.info."},
     sources:[
       {label:"valdisolebikeland.com", url:"https://www.valdisolebikeland.com/en/valdisolebikeland/bike-experience/bike-park/bike-park-valdisole"},
       {label:"valdisolebikeland.com", url:"https://www.valdisolebikeland.com/en/valdisolebikeland/live-info-bike-pass/opening-hours"},
@@ -6461,7 +6495,10 @@ const PARKS = [
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/en/trentino-8-bike-parks-with-dolomite-scenery-and-world-champion-flair/"},
       {label:"visittrentino.info", url:"https://www.visittrentino.info/en/articles/cycling-and-mountain-biking/bike-park-in-trentino"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
-      {label:"visitvaldisole.it", url:"https://visitvaldisole.it/en/val-di-sole-bike-park"}
+      {label:"visitvaldisole.it", url:"https://visitvaldisole.it/en/val-di-sole-bike-park"},
+      {label:"visitvaldisole.it (La Preda)", url:"https://www.visitvaldisole.it/en/activity/lapredatrail-9866"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/12319/datas.htm"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/12320/datas.htm"}
     ] },
 
   { id:261, province:'IT', slug:'domobianca-365-bike-park',
@@ -7457,7 +7494,7 @@ const PARKS = [
   { id:175, province:'SI', slug:'bike-park-krvavec',
     name:{en:"Bike Park Krvavec"},
     city:{en:"Cerklje na Gorenjskem (Krvavec), Upper Carniola (Gorenjska), Kamnik–Savinja Alps"},
-    coords:[46.3005, 14.5349], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', trailRunKm:10, trailsLabel:"6",
+    coords:[46.3005, 14.5349], vertM:1000, vertFt:3281, vertEst:false, vertKind:'trail', liftBaseM:1477, liftTopM:1594, trailRunKm:10, trailsLabel:"6",
     season:{en:"—"},
     lift:{en:"Gondola (cable car) from the valley + 'Tiha dolina' four-seat chairlift"},
     badges:[],
@@ -7465,20 +7502,21 @@ const PARKS = [
     url:"https://www.rtc-krvavec.si/bike-park-krvavec-en",
     mapUrl:"https://www.rtc-krvavec.si/assets/img/bike-park-krvavec-map.png",
     trailCount:6, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Season dates are not published on the bike park page. The page says 6 marked trails but names only five, and it does not say whether the Tiha dolina chairlift carries bikes (it is included in the bike park ticket). The listed prices date from 1 June 2024. The park's own page still says it joined the Gravity Card in 2023, but it is not among the destinations on gravity-card.com's list (read 12 and 15 December 2026), so it is not badged."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Season dates are not published on the bike park page. The page says 6 marked trails but names only five, and it does not say whether the Tiha dolina chairlift carries bikes (it is included in the bike park ticket). The listed prices date from 1 June 2024. The park's own page still says it joined the Gravity Card in 2023, but it is not among the destinations on gravity-card.com's list (read 12 and 15 December 2026), so it is not badged. Station heights are the Tiha dolina chairlift's (1,477 to 1,594 m) from lift-world.info."},
     sources:[
       {label:"rtc-krvavec.si", url:"https://www.rtc-krvavec.si/bike-park-krvavec-en"},
       {label:"gravity-card.com (bike parks list)", url:"https://www.gravity-card.com/gravity-card-bikeparks/?lang=en"},
       {label:"slovenia.info", url:"https://www.slovenia.info/en/things-to-do/active-holidays/biking/bike-parks"},
       {label:"slovenia-outdoor.com", url:"https://slovenia-outdoor.com/en/experiences/cycling/bike-parks/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Krvavec_Ski_Resort"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Krvavec_Ski_Resort"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/13323/datas.htm"}
     ] },
 
   { id:176, province:'SI', slug:'bike-park-pohorje-maribor',
     name:{en:"Bike Park Pohorje Maribor"},
     city:{en:"Maribor, Styria (Štajerska), Pohorje"},
-    coords:[46.5330, 15.5970], vertM:702, vertFt:2303, vertEst:false, vertKind:'pub', trailsLabel:"12",
+    coords:[46.5330, 15.5970], vertM:702, vertFt:2303, vertEst:false, vertKind:'pub', trailRunKm:5.2, trailDropM:702, trailName:{en:"Flow Line"}, liftBaseM:328, liftTopM:1042, trailsLabel:"12",
     season:{en:"April – November 2026, season passes valid 1 April – 30 November, Gravity Card valid 4 April – 8 November"},
     lift:{en:"Pohorska vzpenjača cable car (lower, mid and upper stations) + Ruška, Areh and Videc chairlifts/lifts (Areh also with EasyLoop), skills-park conveyor"},
     badges:["wc", "gravitycard", "loop"],
@@ -7486,21 +7524,22 @@ const PARKS = [
     url:"https://www.visitpohorje.si/en/bike-park-mariborsko-pohorje/",
     mapUrl:"https://www.visitpohorje.si/pdf/Bike%20park%20Pohorje%20Maribor%20-%20zmeljevid%20prog%202026%20-%20B1_tisk.pdf",
     trailCount:12, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Total km not published. The Mariborsko Pohorje page lists 11 bike trails plus the Panorama Trail and the skills park, so the count of 12 includes the Panorama Trail. The page also names the Poštela, Radvanje and Tower lifts without saying which carry bikes. The 2026 pass dates were not re-read today."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Total km not published. The Mariborsko Pohorje page lists 11 bike trails plus the Panorama Trail and the skills park, so the count of 12 includes the Panorama Trail. The page also names the Poštela, Radvanje and Tower lifts without saying which carry bikes. The 2026 pass dates were not re-read today. The Steepness fan uses the Flow Line (about 5.2 km and 702 m on the resort's page). Station heights are the Pohorska vzpenjača gondola's (328 to 1,042 m) from lift-world.info."},
     sources:[
       {label:"visitpohorje.si", url:"https://www.visitpohorje.si/en/bike-park-mariborsko-pohorje/"},
       {label:"visitpohorje.si", url:"https://www.visitpohorje.si/en/bike-park/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
       {label:"slovenia-outdoor.com", url:"https://slovenia-outdoor.com/en/experiences/cycling/bike-parks/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=205447"},
-      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/downhill-world-cup-2021-maribor-fotostory-qualifikation/"}
+      {label:"mtb-news.de", url:"https://www.mtb-news.de/news/downhill-world-cup-2021-maribor-fotostory-qualifikation/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/14299/datas.htm"}
     ] },
 
   { id:177, province:'SI', slug:'bike-park-kranjska-gora',
     name:{en:"Bike Park Kranjska Gora"},
     city:{en:"Kranjska Gora, Upper Carniola (Gorenjska), Julian Alps"},
-    coords:[46.4850, 13.7790], vertM:300, vertFt:984, vertEst:false, vertKind:'pub', trailsLabel:"—",
+    coords:[46.4850, 13.7790], vertM:300, vertFt:984, vertEst:false, vertKind:'pub', liftBaseM:810, liftTopM:1110, trailsLabel:"—",
     season:{en:"—"},
     lift:{en:"Vitranc 1 four-seat chairlift to the top of the park + Brsnina T-bar fitted with EasyLoop bike hooks"},
     badges:["new", "loop"],
@@ -7508,13 +7547,14 @@ const PARKS = [
     url:"https://kranjska-gora.si/en/activities/bike-park-kranjska-gora",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"No trail count or km published (the page describes 8 named trails plus a family flow trail and unnamed sections). A 2026 price list is published, but the 2026 season dates are not stated; lift hours of 9:00 to 16:00 were noted at an earlier check."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"No trail count or km published (the page describes 8 named trails plus a family flow trail and unnamed sections). A 2026 price list is published, but the 2026 season dates are not stated; lift hours of 9:00 to 16:00 were noted at an earlier check. Station heights are the Vitranc 1 chairlift's (810 to 1,110 m) from lift-world.info."},
     sources:[
       {label:"kranjska-gora.si", url:"https://kranjska-gora.si/en/activities/bike-park-kranjska-gora"},
       {label:"ski-kranjska-gora.com", url:"https://ski-kranjska-gora.com/en/summer/bike-park"},
       {label:"racement.com", url:"https://www.racement.com/en/the-grand-finale-of-the-ixs-edc-2025"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Kranjska_Gora_Ski_Resort"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Kranjska_Gora_Ski_Resort"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/9406/datas.htm"}
     ] },
 
   { id:178, province:'SI', slug:'bike-park-kope',
@@ -7538,7 +7578,7 @@ const PARKS = [
   { id:240, province:'SI', slug:'bike-park-rogla',
     name:{en:"Bike Park Rogla"},
     city:{en:"Zreče (Rogla), Styria (Štajerska), Pohorje"},
-    coords:[46.4605, 15.3376], vertM:171, vertFt:561, vertEst:true, vertKind:'lift', trailsLabel:"9",
+    coords:[46.4605, 15.3376], vertM:171, vertFt:561, vertEst:true, vertKind:'lift', trailRunKm:1.26, trailDropM:123, trailName:{en:"Proga 5"}, liftBaseM:1341, liftTopM:1512, trailsLabel:"9",
     season:{en:"May – autumn (Trailforks lists the park open from 7 May 2026)"},
     lift:{en:"Mašinžaga six-seat chairlift (Doppelmayr, 2023), which carries riders and bikes"},
     badges:[],
@@ -7546,13 +7586,15 @@ const PARKS = [
     url:"https://slovenia-outdoor.com/en/mountain-centers/mountain-center-rogla/",
     mapUrl:"https://www.trailforks.com/region/rogla/",
     trailCount:9, trailKm:4.7, trailKmEst:true,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"Trail count, length and the bike lift come from the Slovenia Outdoor guide; I found no official Rogla bike park page with 2026 dates or prices. The 7 May 2026 opening is Trailforks' status. Vertical is the Mašinžaga chairlift's 171 m rise from skiresort.com, an estimate."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"Trail count, length and the bike lift come from the Slovenia Outdoor guide; I found no official Rogla bike park page with 2026 dates or prices. The 7 May 2026 opening is Trailforks' status. Vertical is the Mašinžaga chairlift's 171 m rise from skiresort.com, an estimate. The Steepness fan uses Proga 5 (1.26 km, 123 m from start to end, Trailforks trail page). Station heights are the Mašinžaga chairlift's (1,341 to 1,512 m) from lift-world.info."},
     sources:[
       {label:"slovenia-outdoor.com", url:"https://slovenia-outdoor.com/en/mountain-centers/mountain-center-rogla/"},
       {label:"trailforks.com", url:"https://www.trailforks.com/region/rogla/"},
       {label:"bike-holidays.com", url:"https://www.bike-holidays.com/en/mtb-region/slovenia/mr/rogla-pohorje"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/rogla/ski-lifts/l112004/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/rogla/ski-lifts/l112004/"},
+      {label:"trailforks.com (Proga 5)", url:"https://www.trailforks.com/trails/proga-5/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/22975/datas.htm"}
     ] },
 
   { id:241, province:'SI', slug:'soriska-planina-bike-park',
