@@ -2888,6 +2888,7 @@ const T = {
       tap: 'Tap a mark to see its park.',
       none: 'No park in the current search or filters has the figures this view needs.',
       gradient: 'over {km}, average {g}% gradient',
+      fanTrail: 'one trail: {name}',
       stations: 'lift from {lo} to {hi}',
       sea: 'sea level',
       aria: {
@@ -2957,10 +2958,14 @@ const T = {
                 'lift' the bike lift's rise, 'area' highest lift-served point to lowest
                 trail end, 'tf' Trailforks' area figure, 'pub' as published with no method
                 given. Set only where vertM is set. Shown under the figure on every card.
-   trailRunKm   length in km of the one trail whose drop is vertM (vertKind 'trail' only),
-                where the card's sources give it. Draws the Steepness fan; null/absent = left out.
+   trailRunKm   length in km of one trail, where the card's sources give it: the trail whose
+                drop is vertM (vertKind 'trail'), or the trail in trailDropM. Draws the
+                Steepness fan; null/absent = left out.
+   trailDropM/trailName  one trail's drop in metres and its name ({en:…}), for parks whose
+                vertM measures something else (a lift, a whole area). The card keeps vertM;
+                the Steepness fan draws this trail instead (with trailRunKm as its length).
    liftBaseM/liftTopM  the bike lift's bottom and top station heights in metres, where the
-                card's sources give both (their difference is vertM). Draws Altitude columns.
+                card's sources give both (when vertKind is 'lift', their difference is vertM). Draws Altitude columns.
      trailsLabel  display string as published, e.g. '40+'   (text, not math)
      trailCount   integer trail count, or null if unpublished (data only today)
      trailKm      network length in km, or null if unpublished; used by the
@@ -4247,7 +4252,7 @@ const PARKS = [
   { id:47, province:'FR', slug:'bike-park-les-2-alpes',
     name:{en:"Bike Park Les 2 Alpes"},
     city:{en:"Les Deux Alpes, Isère (Oisans)"},
-    coords:[45.0072, 6.1217], vertM:2300, vertFt:7546, vertEst:false, vertKind:'pub', trailsLabel:"29",
+    coords:[45.0072, 6.1217], vertM:2300, vertFt:7546, vertEst:false, vertKind:'pub', trailRunKm:1.8, trailDropM:500, trailName:{en:"The Black Garden"}, trailsLabel:"29",
     season:{en:"13 June – 30 August 2026, with expert trails to Venosc from 11 April and bike weekends in May and early June"},
     lift:{en:"Jandri gondola system and resort chairlifts (4–6 lifts per official page); Venosc gondola to the valley"},
     badges:[],
@@ -4255,11 +4260,12 @@ const PARKS = [
     url:"https://www.les2alpes.com/summer/discover/the-high-altitude-area/bike-park/",
     mapUrl:null,
     trailCount:29, trailKm:103, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The official page gives both 103 km and 138 km of trails and both 4 and 6 lifts. Individual bike lifts are not named. The opening of the Blueberry trail was not confirmed."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The official page gives both 103 km and 138 km of trails and both 4 and 6 lifts. Individual bike lifts are not named. The opening of the Blueberry trail was not confirmed. The Steepness fan uses The Black Garden, an elite trail in the Venosc sector (1.8 km, 500 m drop on the resort's MTB page), the only trail with both figures published; it may not be the longest."},
     sources:[
       {label:"les2alpes.com", url:"https://www.les2alpes.com/summer/discover/the-high-altitude-area/bike-park/"},
-      {label:"les2alpes.com", url:"https://www.les2alpes.com/app/uploads/les-deux-alpes/2026/05/CP-VTT-Les-2-Alpes-depuis-le-11-avril-2026.pdf"}
+      {label:"les2alpes.com", url:"https://www.les2alpes.com/app/uploads/les-deux-alpes/2026/05/CP-VTT-Les-2-Alpes-depuis-le-11-avril-2026.pdf"},
+      {label:"les2alpes.com (MTB trails)", url:"https://www.les2alpes.com/summer/discover/explore-les-2-alpes-and-the-surrounding-area/ride-your-mtb/"}
     ] },
 
   { id:48, province:'FR', slug:'cauterets-bike-park',
@@ -4372,17 +4378,18 @@ const PARKS = [
     name:{en:"Bike Park La Rosière"},
     city:{en:"La Rosière (Montvalezan), Savoie (Haute-Tarentaise, Espace San Bernardo)"},
     coords:[45.6288, 6.8479], vertM:1200, vertFt:3937, vertEst:false, vertKind:'trail', trailsLabel:"4",
-    season:{en:"27 June – 4 September 2026, Eucherts chairlift closed on Saturdays"},
-    lift:{en:"Eucherts chairlift"},
+    season:{en:"27 June – 4 September 2026, Eucherts Express closed on Saturdays"},
+    lift:{en:"Roches Noires and Eucherts Express chairlifts"},
     badges:[],
     note:{en:"Sunny Haute-Tarentaise resort on the Little St Bernard Pass road, with four downhill trails and six enduro and e-bike circuits. A marked MTB and e-bike trail now links to the Italian side of the Espace San Bernardo."},
     url:"https://www.larosiere.net/en/bike-park/",
     mapUrl:"https://www.larosiere.net/wp-content/uploads/2026/06/WEB_PLAN_ETE_2026-DSR.pdf",
     trailCount:4, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The 1,200 m figure is the page's maximum vertical for the enduro and e-bike circuits. The page names only the Eucherts chairlift (closed on Saturdays) and does not say which lifts carry bikes."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 1,200 m figure is the page's maximum vertical for the enduro and e-bike circuits; the trail behind it is not named. The resort's booking page lists the Roches Noires and Eucherts Express chairlifts as open for the bike park (Eucherts Express closed on Saturdays) but does not say in words that they carry bikes."},
     sources:[
-      {label:"larosiere.net", url:"https://www.larosiere.net/en/bike-park/"}
+      {label:"larosiere.net", url:"https://www.larosiere.net/en/bike-park/"},
+      {label:"booking.larosiere.net (2026)", url:"https://booking.larosiere.net/la-rosiere-summer-experiences.html"}
     ] },
 
   { id:55, province:'FR', slug:'les-orres-bike-park',
@@ -4570,7 +4577,7 @@ const PARKS = [
   { id:65, province:'FR', slug:'bike-park-isola-2000',
     name:{en:"Bike Park Isola 2000"},
     city:{en:"Isola 2000, Alpes-Maritimes (Tinée)"},
-    coords:[44.1867, 7.1583], vertM:370, vertFt:1214, vertEst:false, vertKind:'trail', trailsLabel:"12",
+    coords:[44.1867, 7.1583], vertM:370, vertFt:1214, vertEst:false, vertKind:'trail', trailRunKm:2.8, liftBaseM:1922, liftTopM:2291, trailsLabel:"12",
     season:{en:"4 July – 31 August 2026, with weekends on 20–21 and 27–28 June and 5–6 and 12–13 September"},
     lift:{en:"Mercantour gondola and Combe Grosse chairlift, both with bike racks"},
     badges:[],
@@ -4578,13 +4585,14 @@ const PARKS = [
     url:"https://isola2000.com/bike-park/",
     mapUrl:null,
     trailCount:12, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"The official page gives the bike park dates without a year; the weekdays match 2026. Vertical is the largest published trail drop (Rising Sun and Sierra Grande, 370 m)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The official page gives the bike park dates without a year; the weekdays match 2026. Vertical is the largest published trail drop (Rising Sun, 2.8 km, and Sierra Grande, 1.2 km, both 370 m); the trail length shown is Rising Sun's. Station heights are the Combe Grosse chairlift's (1,922 to 2,291 m) from skiresort.com; the Mercantour gondola's were not found."},
     sources:[
       {label:"isola2000.com", url:"https://isola2000.com/bike-park/"},
       {label:"explorenicecotedazur.com", url:"https://explorenicecotedazur.com/en/fiche/bike-park-isola-2000-en"},
       {label:"provence-alpes-cotedazur.com", url:"https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/coupe-de-france-de-vtt-enduro-isola-2000-isola-en-6349514"},
-      {label:"isola2000.com (trails)", url:"https://isola2000.com/en/isola-2000-bike-park/"}
+      {label:"isola2000.com (trails)", url:"https://isola2000.com/en/isola-2000-bike-park/"},
+      {label:"skiresort.com (Combe Grosse)", url:"https://www.skiresort.com/en/ski-resort/isola-2000/ski-lifts/l89585/"}
     ] },
 
   { id:66, province:'FR', slug:'bike-park-les-angles',
@@ -7532,7 +7540,7 @@ const PARKS = [
   { id:228, province:'ES', slug:'la-molina-bike-park',
     name:{en:"La Molina Bike Park"},
     city:{en:"La Molina, Alp (Girona)"},
-    coords:[42.3370, 1.9530], vertM:678, vertFt:2224, vertEst:false, vertKind:'trail', trailRunKm:6.12, trailsLabel:"7",
+    coords:[42.3370, 1.9530], vertM:678, vertFt:2224, vertEst:false, vertKind:'trail', trailRunKm:6.12, liftBaseM:1655, liftTopM:2537, trailsLabel:"7",
     season:{en:"20 June – 6 September 2026, then 11 September, some weekends and 2 to 4 October"},
     lift:{en:"Cadí-Moixeró gondola and Cap de Comella chairlift"},
     badges:["new"],
@@ -7540,12 +7548,13 @@ const PARKS = [
     url:"https://www.pirineu365.cat/en/summer/lamolina/experiences/bike-park/",
     mapUrl:null,
     trailCount:7, trailKm:31, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The 678 m is the Guineu trail's drop, not a full lift vertical. The page's heading says 8 downhill trails, but its text says 7 and names 7, which is the count shown. It says where the trails start at the lifts without spelling out that the lifts carry bikes."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The 678 m is the Guineu trail's drop, not a full lift vertical. The page's heading says 8 downhill trails, but its text says 7 and names 7, which is the count shown. It says where the trails start at the lifts without spelling out that the lifts carry bikes. Station heights are the Cadí-Moixeró gondola's (1,655 to 2,537 m) from skiresort.com; the Cap de Comella chairlift's were not found."},
     sources:[
       {label:"pirineu365.cat (2026)", url:"https://www.pirineu365.cat/en/summer/lamolina/experiences/bike-park/"},
       {label:"uec.ch (August 2026)", url:"https://www.uec.ch/en/actu/388/eurodhi26-scarsi-and-revelli-crowned-in-vitosha"},
-      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"}
+      {label:"picuco.com (2026)", url:"https://www.picuco.com/es-es/blog/bike-parks-y-descenso-en-bici-en-espana-8-estaciones-de"},
+      {label:"skiresort.com (Cadí-Moixeró)", url:"https://www.skiresort.com/en/ski-resort/la-molina-masella-alp2500/ski-lifts/l94130/"}
     ] },
 
   { id:229, province:'ES', slug:'baqueira-beret',
@@ -8824,7 +8833,7 @@ const PARKS = [
   { id:233, province:'GB', slug:'nevis-range',
     name:{en:"Nevis Range"},
     city:{en:"Fort William, Highlands"},
-    coords:[56.8430, -5.0040], vertM:555, vertFt:1821, vertEst:false, vertKind:'trail', trailRunKm:2.82, trailsLabel:"3",
+    coords:[56.8430, -5.0040], vertM:555, vertFt:1821, vertEst:false, vertKind:'trail', trailRunKm:2.82, liftBaseM:100, liftTopM:650, trailsLabel:"3",
     season:{en:"Gondola uplift in the summer season; dates set each year (lower forest trails year-round)"},
     lift:{en:"Gondola with bike uplift"},
     badges:["wc", "worlds"],
@@ -8832,13 +8841,14 @@ const PARKS = [
     url:"https://www.nevisrange.co.uk/bike/",
     mapUrl:null,
     trailCount:3, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Season dates aren't on the bike page. The vertical is the 555 m drop of the 2.82 km World Cup downhill track from the gondola's top station at 655 m, as given by Undiscovered Scotland, not by the resort."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Season dates aren't on the bike page. The vertical is the 555 m drop of the 2.82 km World Cup downhill track from the gondola's top station at 655 m, as given by Undiscovered Scotland, not by the resort. The resort's gondola page puts the stations at 100 m and 650 m, which are the heights shown."},
     sources:[
       {label:"nevisrange.co.uk", url:"https://www.nevisrange.co.uk/bike/"},
       {label:"uci.org (2023 Worlds)", url:"https://www.uci.org/pressrelease/2023-uci-cycling-world-championships-fort-william-to-host-mountain-bike/2Wl5LHD1Zg0KZpbgpvXsT8"},
       {label:"uci.org (2026 calendar)", url:"https://www.uci.org/pressrelease/the-uci-and-warner-bros-discovery-unveil-the-calendar-for-the-2026-whoop-uci/6FU08VZbYOFKIftHZjLPO7"},
-      {label:"undiscoveredscotland.co.uk", url:"https://www.undiscoveredscotland.co.uk/fortwilliam/nevisrange/index.html"}
+      {label:"undiscoveredscotland.co.uk", url:"https://www.undiscoveredscotland.co.uk/fortwilliam/nevisrange/index.html"},
+      {label:"nevisrange.co.uk (gondola)", url:"https://www.nevisrange.co.uk/activities/mountain-gondola/"}
     ] },
 
   { id:234, province:'GB', slug:'glencoe-mountain',
@@ -10768,9 +10778,12 @@ function useStyleGrid(container) {
   if (bar) bar.outerHTML = styleGridHtml();
 }
 
+/* The drop the Steepness fan draws: a separate trail's (trailDropM) where the card's vertical
+   measures something else, otherwise the vertical itself when it is one trail's drop. */
+function fanDropM(p) { return p.trailDropM != null ? p.trailDropM : (p.vertKind === 'trail' ? p.vertM : null); }
 function xsParks(key, from) {   // from: the list to narrow; default, what the search and filters leave
   var ps = from || MV.parks();
-  if (key === 'fan') ps = ps.filter(function(p) { return p.vertKind === 'trail' && p.trailRunKm; });
+  if (key === 'fan') ps = ps.filter(function(p) { return p.trailRunKm && fanDropM(p) != null; });
   if (key === 'altitude') ps = ps.filter(function(p) { return p.liftBaseM != null && p.liftTopM != null; });
   return ps;
 }
@@ -10807,10 +10820,10 @@ function drawExtraStyle() {
 function xsDisp(m) { return units === 'imperial' ? m * FT_PER_M : m; }          // metres → shown unit
 function xsUnit() { return units === 'imperial' ? T[lang].unit.ft : T[lang].unit.m; }
 function xsStep() { return units === 'imperial' ? 2000 : 500; }                  // axis step, shown unit
-function xsMark(p, extra) {
+function xsMark(p, extra, figure) {   // figure: what the mark shows, when not the card's vertical
   var cls = 'xs-mark' + (p.slug === xsSel ? ' xs-on' : '');
   return ' class="' + cls + '" data-slug="' + p.slug + '" tabindex="0" role="button" aria-label="'
-    + mvEsc(parkName(p) + ', ' + formatVert(p)) + '"' + (extra || '');
+    + mvEsc(parkName(p) + ', ' + (figure || formatVert(p))) + '"' + (extra || '');
 }
 function xsCountries(parks) { return PROVINCE_ORDER.filter(function(c) { return parks.some(function(p) { return p.province === c; }); }); }
 function xsCountryLabel(c, W) { return W < XS_NARROW ? c : provName(c); }   // narrow: the two-letter country code
@@ -10922,7 +10935,7 @@ function drawMosaic(parks, W) {
 function drawFan(parks, W) {
   var imp = units === 'imperial', L = 48, B = 34, T0 = 12, R = W < XS_NARROW ? 10 : 180, ex = XS_FAN_STRETCH;
   var maxKm = Math.max.apply(null, parks.map(function(p) { return p.trailRunKm; })) * 1.04;
-  var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(function(p) { return p.vertM; }));
+  var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(fanDropM));
   var H = Math.round(T0 + B + maxV * sx * ex + 10);
   if (R > 100) H = Math.max(H, T0 + B + 16 + parks.length * 13);   // room for one label line per trail
   var X = function(m) { return L + m * sx; }, Y = function(m) { return H - B - m * sx * ex; };
@@ -10938,10 +10951,11 @@ function drawFan(parks, W) {
     html += '<text class="xs-dim" x="' + (L - 4) + '" y="' + (Y(m) + 4).toFixed(1) + '" text-anchor="end">' + fmtNum(v) + '</text>';
   }
   var labs = [];
-  parks.slice().sort(function(a, b) { return b.vertM / b.trailRunKm - a.vertM / a.trailRunKm; }).forEach(function(p) {
-    html += '<line' + xsMark(p) + ' x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p.trailRunKm * 1000).toFixed(1) + '" y2="' + Y(p.vertM).toFixed(1)
+  parks.slice().sort(function(a, b) { return fanDropM(b) / b.trailRunKm - fanDropM(a) / a.trailRunKm; }).forEach(function(p) {
+    var fig = p.trailDropM != null ? (p.trailName ? txt(p.trailName) + ' ' : '') + formatHeight(p.trailDropM) : '';
+    html += '<line' + xsMark(p, '', fig) + ' x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p.trailRunKm * 1000).toFixed(1) + '" y2="' + Y(fanDropM(p)).toFixed(1)
       + '" stroke="' + provColor(p.province) + '" stroke-width="3" stroke-linecap="round"/>';
-    labs.push({ p: p, g: p.vertM / (p.trailRunKm * 10), y: Y(p.vertM) });
+    labs.push({ p: p, g: fanDropM(p) / (p.trailRunKm * 10), y: Y(fanDropM(p)) });
   });
   if (R > 100) {
     labs.sort(function(a, b) { return a.y - b.y; });
@@ -10980,12 +10994,13 @@ function xsShowInfo() {
   var tx = T[lang], p = xsSel ? parkBySlug(xsSel) : null;
   if (!p) { info.className = 'mv-info mv-empty'; info.textContent = tx.xs.tap; return; }
   var bits = [provName(p.province) + ' · ' + txt(p.city).split(',')[0]];
-  var kind = vertKindLabel(p);
+  var ownTrail = mountainStyle === 'fan' && p.trailDropM != null;   // fan drawn from a trail other than the card's vertical
+  var kind = ownTrail ? (p.trailName ? fill(tx.xs.fanTrail, { name: txt(p.trailName) }) : tx.vertKinds.trail.label) : vertKindLabel(p);
   if (kind) bits.push(kind);
-  if (mountainStyle === 'fan') bits.push(fill(tx.xs.gradient, { km: formatTrailDistance(p.trailRunKm, false), g: (p.vertM / (p.trailRunKm * 10)).toFixed(1) }));
+  if (mountainStyle === 'fan') bits.push(fill(tx.xs.gradient, { km: formatTrailDistance(p.trailRunKm, false), g: (fanDropM(p) / (p.trailRunKm * 10)).toFixed(1) }));
   if (mountainStyle === 'altitude') bits.push(fill(tx.xs.stations, { lo: formatHeight(p.liftBaseM), hi: formatHeight(p.liftTopM) }));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + provColor(p.province) + '">' + mvEsc(formatVert(p)) + '</span>'
+  info.innerHTML = '<span class="mv-info-v" style="color:' + provColor(p.province) + '">' + mvEsc(ownTrail ? formatHeight(p.trailDropM) : formatVert(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(parkName(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-xs-open="' + p.slug + '">' + tx.vizOpenCard + '</button>';
