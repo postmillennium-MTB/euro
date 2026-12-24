@@ -1472,10 +1472,15 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 .card-city { font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
 /* Card header: name and town on the left, then the favorite / share / copy buttons, the same
    three the Patent Atlas cards carry. Share copies a link that opens the guide at this card;
-   copy puts the park's name, town, vertical and trails on the clipboard. */
-.card-head { display: flex; align-items: flex-start; gap: 0.5rem; }
-.card-head-text { flex: 1; min-width: 0; }
-.card-actions { display: flex; gap: 4px; flex: 0 0 auto; margin: -3px -4px 0 0; }
+   copy puts the park's name, town, vertical and trails on the clipboard.
+   On a narrow card a long word used to run under the buttons. The text column is now never
+   narrower than its longest word, so the buttons drop below the town instead. Don't add
+   min-width:0 back to .card-head-text: that is what allowed the overlap. max-width and
+   break-word only matter for a word wider than the whole card. */
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; }
+.card-head-text { flex: 1; max-width: 100%; }
+.card-name { overflow-wrap: break-word; }
+.card-actions { display: flex; gap: 4px; flex: 0 0 auto; margin: -3px -4px 0 auto; }
 .card-icon-btn {
   width: 30px; height: 30px; padding: 0; border-radius: 50%;
   border: 1px solid var(--border); background: var(--bg-raised); color: var(--text-muted);
