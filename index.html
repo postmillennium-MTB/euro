@@ -4204,7 +4204,7 @@ const PARKS = [
   { id:45, province:'FI', slug:'tahko-bike-park',
     name:{en:"Tahko Bike Park"},
     city:{en:"Tahko (Kuopio / Nilsiä), North Savo"},
-    coords:[63.2900, 28.0300], vertM:200, vertFt:656, vertEst:true, vertKind:'area', trailRunKm:1.42, trailDropM:146, trailName:{en:"Bee"}, liftBaseM:101, liftTopM:270, trailsLabel:"9",
+    coords:[63.2900, 28.0300], vertM:169, vertFt:554, vertEst:true, vertKind:'lift', trailRunKm:1.42, trailDropM:146, trailName:{en:"Bee"}, liftBaseM:101, liftTopM:270, trailsLabel:"9",
     season:{en:"25 June – 31 July 2027, Friday and Saturday 11:00–18:00, plus some event weekends in August and September"},
     lift:{en:"Panorama four-seat chairlift (Doppelmayr, 1990), a button lift and a covered carpet lift"},
     badges:["lim"],
@@ -4213,7 +4213,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:9, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-24',
-    unconfirmed:{en:"Trail count and the list of lifts come from the Tahko destination site; the operator's summer page gives only dates and says the scenic lift serves the park. On 18–19 June 2027 the bike park is open to race entrants only, and the August and September event dates are still to be announced. Total km and vertical not published; the longest lift-served track is 1.5 km. The new Tahko Mountain Express (six-seat, 2026) replaced the main T-bars, and no source says whether it will carry bikes. The Steepness fan uses Bee (1.42 km, 146 m from start to end, Trailforks trail page). Station heights are the Panorama chairlift's (101 to 270 m) from skiresort.com."},
+    unconfirmed:{en:"Trail count and the list of lifts come from the Tahko destination site; the operator's summer page gives only dates and says the scenic lift serves the park. On 18–19 June 2027 the bike park is open to race entrants only, and the August and September event dates are still to be announced. Total km not published. The vertical is an estimate: the Panorama chairlift's top minus base station heights (101 m to 270 m, skiresort.com), replacing the ski area's 200 m on 24 December 2026; the longest lift-served track is 1.5 km. The new Tahko Mountain Express (six-seat, 2026) replaced the main T-bars, and no source says whether it will carry bikes. The Steepness fan uses Bee (1.42 km, 146 m from start to end, Trailforks trail page). Station heights are the Panorama chairlift's (101 to 270 m) from skiresort.com."},
     sources:[
       {label:"tahkomountain.fi", url:"https://www.tahkomountain.fi/kesa/"},
       {label:"tahko.com", url:"https://www.tahko.com/en/companies/tahko-bike-park/"},
@@ -7841,7 +7841,7 @@ const PARKS = [
   { id:211, province:'SE', slug:'ramundberget-bike-park',
     name:{en:"Ramundberget bike park"},
     city:{en:"Ramundberget, Funäsfjällen, Härjedalen"},
-    coords:[62.7030, 12.3910], vertM:300, vertFt:984, vertEst:true, vertKind:'area', trailRunKm:4.02, trailDropM:204, trailName:{en:"Helagsflytet"}, trailsLabel:"16",
+    coords:[62.7030, 12.3910], vertM:242, vertFt:794, vertEst:true, vertKind:'lift', trailRunKm:4.02, trailDropM:204, trailName:{en:"Helagsflytet"}, trailsLabel:"16",
     season:{en:"1 July – 16 August 2026 (Funäsfjällen summer lift pass)"},
     lift:{en:"Fjällgårdsbanan detachable four-seat chairlift (Doppelmayr, 2013); kids' area at the Lillramis lift"},
     badges:[],
@@ -7850,7 +7850,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:16, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-24',
-    unconfirmed:{en:"The newest official source on trails is the resort's 2023 release, so the trail count may have changed. The 2017 trail starts at the top of the Fjällgårdsbanan, but no 2026 page names it as the bike lift. Vertical is the ski area's range from skiresort.info. That Trail Solution's Ulf Olofsson is the 'Uffe Olofsson' of Åre's bike park history is likely but not stated in one source. The Steepness fan uses Helagsflytet (4.02 km, 204 m from start to end, Trailforks trail page)."},
+    unconfirmed:{en:"The newest official source on trails is the resort's 2023 release, so the trail count may have changed. The 2017 trail starts at the top of the Fjällgårdsbanan, but no 2026 page names it as the bike lift. The vertical is an estimate: the Fjällgårdsbanan chairlift's rise (242 m) from skiresort.com and lift-world.info. It replaced the ski area's range (300 m) on 24 December 2026. That Trail Solution's Ulf Olofsson is the 'Uffe Olofsson' of Åre's bike park history is likely but not stated in one source. The Steepness fan uses Helagsflytet (4.02 km, 204 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"mynewsdesk.com (Ramundberget, 2023)", url:"https://www.mynewsdesk.com/se/ramundberget/pressreleases/ramundbergets-sommarnyheter-2023-aeventyr-foer-alla-3250845"},
       {label:"tanndalen.com (lift pass 2026)", url:"https://www.tanndalen.com/en/cycling/lift-pass"},
@@ -7860,13 +7860,15 @@ const PARKS = [
       {label:"trailforks.com (Trail Solution)", url:"https://www.trailforks.com/directory/12397"},
       {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/ramundberget/ski-lifts/"},
       {label:"funasdalen.se", url:"https://funasdalen.se/en/mountain-biking-four-mountains/"},
-      {label:"trailforks.com (Helagsflytet)", url:"https://www.trailforks.com/trails/helagsflytet/"}
+      {label:"trailforks.com (Helagsflytet)", url:"https://www.trailforks.com/trails/helagsflytet/"},
+      {label:"skiresort.com (Fjällgårdsbanan)", url:"https://www.skiresort.com/en/ski-resort/ramundberget/ski-lifts/l101334/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/25879/datas.htm"}
     ] },
 
   { id:212, province:'SE', slug:'lofsdalen-fjallpark-mtb',
     name:{en:"Lofsdalen Fjällpark MTB"},
     city:{en:"Lofsdalen, Härjedalen"},
-    coords:[62.1200, 13.2800], vertM:492, vertFt:1614, vertEst:true, vertKind:'area', trailRunKm:3.22, trailDropM:242, trailName:{en:"Skogsleden"}, trailsLabel:"—",
+    coords:[62.1200, 13.2800], vertM:247, vertFt:810, vertEst:true, vertKind:'lift', trailRunKm:3.22, trailDropM:242, trailName:{en:"Skogsleden"}, trailsLabel:"—",
     season:{en:"22 June – 16 August 2026 (weeks 26–33), Tuesday to Saturday, 10:00–16:00"},
     lift:{en:"Lången Express six-seat chairlift (Leitner, 2006); the separate downhill Lofsdalen Bike Park also runs off a six-seat chairlift"},
     badges:["lim"],
@@ -7875,7 +7877,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:null, trailKm:16, trailKmEst:false,
     conf:'m', checked:'2026-12-24',
-    unconfirmed:{en:"The resort publishes the season as weeks 26–33; the calendar dates are worked out from those week numbers. Trail count not published. Vertical is the whole ski area's range from skiresort.info; the bike lift may not cover all of it. Happyride's 2024 result was announced in January 2025 and its 2025 result in May 2026. The Fjällpark had 12 km of trail in 2022 against 20 km planned; no current total was found. Which six-seater serves the downhill park is not stated. The Steepness fan uses Skogsleden (3.22 km, 242 m from start to end, Trailforks trail page); the resort calls it 3.6 km."},
+    unconfirmed:{en:"The resort publishes the season as weeks 26–33; the calendar dates are worked out from those week numbers. Trail count not published. The vertical is an estimate: the Lången Express chairlift's rise from skiresort.com (247 m; the resort says the lift takes riders 250 metres up). It replaced the whole ski area's range (492 m) on 24 December 2026. Happyride's 2024 result was announced in January 2025 and its 2025 result in May 2026. The Fjällpark had 12 km of trail in 2022 against 20 km planned; no current total was found. Which six-seater serves the downhill park is not stated. The Steepness fan uses Skogsleden (3.22 km, 242 m from start to end, Trailforks trail page); the resort calls it 3.6 km."},
     sources:[
       {label:"lofsdalen.com", url:"https://www.lofsdalen.com/en/lofsdalen-fjallpark-mtb"},
       {label:"skiresort.info (ski area range)", url:"https://www.skiresort.info/ski-resorts/sweden/sorted/altitude-difference/"},
@@ -7884,7 +7886,9 @@ const PARKS = [
       {label:"lofsdalen.com (downhill)", url:"https://lofsdalen.com/en/downhill"},
       {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/lofsdalen/ski-lifts/"},
       {label:"en.wikipedia.org (Lofsdalen)", url:"https://en.wikipedia.org/wiki/Lofsdalen"},
-      {label:"trailforks.com (Skogsleden)", url:"https://www.trailforks.com/trails/skogsleden/"}
+      {label:"trailforks.com (Skogsleden)", url:"https://www.trailforks.com/trails/skogsleden/"},
+      {label:"skiresort.com (Lången Express)", url:"https://www.skiresort.com/en/ski-resort/lofsdalen/ski-lifts/l94660/"},
+      {label:"lofsdalen.com (summer lift)", url:"https://lofsdalen.com/en/lift-summer"}
     ] },
 
   { id:213, province:'SE', slug:'jarvso-bergscykelpark',
@@ -7940,7 +7944,7 @@ const PARKS = [
   { id:215, province:'SE', slug:'salen-bike-park',
     name:{en:"Sälen Bike Park (Lindvallen)"},
     city:{en:"Lindvallen, Sälen, Dalarna"},
-    coords:[61.1550, 13.1700], vertM:308, vertFt:1010, vertEst:true, vertKind:'area', trailRunKm:2.74, trailDropM:236, trailName:{en:"Rosa Leden"}, trailsLabel:"8",
+    coords:[61.1550, 13.1700], vertM:237, vertFt:778, vertEst:true, vertKind:'lift', trailRunKm:2.74, trailDropM:236, trailName:{en:"Rosa Leden"}, trailsLabel:"8",
     season:{en:"Daily from 18 June 2026 (closing date not published); needs a SälenPasset Medium or Large"},
     lift:{en:"Gustav Express eight-seat chairlift (Doppelmayr, 2007)"},
     badges:[],
@@ -7949,7 +7953,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:8, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-24',
-    unconfirmed:{en:"Closing date not published. The lift name and opening date come from SkiStar's summer opening page, not the bike park page. Vertical is Lindvallen's ski range from skiresort.info, not a published bike figure. The Steepness fan uses Rosa Leden (2.74 km, 236 m from start to end, Trailforks trail page)."},
+    unconfirmed:{en:"Closing date not published. The lift name and opening date come from SkiStar's summer opening page, not the bike park page. The vertical is an estimate: the Gustav Express chairlift's rise (237 m) from skiresort.com and lift-world.info. It replaced Lindvallen's ski range (308 m) on 24 December 2026. The Steepness fan uses Rosa Leden (2.74 km, 236 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"skistar.com", url:"https://www.skistar.com/en/ski-destinations/salen/summer-in-salen/activities/cycling/downhill/"},
       {label:"skistar.com (summer opening 2026)", url:"https://www.skistar.com/en/Summer/summer-opening/"},
@@ -7961,7 +7965,8 @@ const PARKS = [
       {label:"skistar.com (Cykelvasan)", url:"https://www.skistar.com/en/ski-destinations/salen/summer-in-salen/summer-events/cykelvasan/"},
       {label:"skistar.com (by car)", url:"https://skistar.com/en/ski-destinations/salen/winter-in-salen/travelling-here/Travel-by-car"},
       {label:"skistar.com (airport)", url:"https://www.skistar.com/en/inspiration/scandinavian-mountains-airport/"},
-      {label:"trailforks.com (Rosa Leden)", url:"https://www.trailforks.com/trails/rosa-leden-55564/"}
+      {label:"trailforks.com (Rosa Leden)", url:"https://www.trailforks.com/trails/rosa-leden-55564/"},
+      {label:"skiresort.com (Gustav Express)", url:"https://www.skiresort.com/en/ski-resort/lindvallen-hoegfjaellet-saelen/ski-lifts/l94966/"}
     ] },
 
   { id:216, province:'SE', slug:'kungsberget-bike-park',
@@ -8169,7 +8174,7 @@ const PARKS = [
   { id:250, province:'SE', slug:'skibikehike-ulricehamn',
     name:{en:"SkiBikeHike Ulricehamn"},
     city:{en:"Ulricehamn, Västra Götaland"},
-    coords:[57.8202, 13.4129], vertM:140, vertFt:459, vertEst:true, vertKind:'area', trailRunKm:1.18, trailDropM:111, trailName:{en:"Simba"}, trailsLabel:"16",
+    coords:[57.8202, 13.4129], vertM:111, vertFt:364, vertEst:true, vertKind:'trail', trailRunKm:1.18, trailDropM:111, trailName:{en:"Simba"}, trailsLabel:"16",
     season:{en:"May – October (season pass period), BikePass for lift-served riding"},
     lift:{en:"T-bars (Vistaliften 1–2 and Bogeliften are among the ski area's seven lifts); which one carries bikes, with the easyLOOP system, is not stated"},
     badges:["surf", "loop"],
@@ -8178,7 +8183,7 @@ const PARKS = [
     mapUrl:null,
     trailCount:16, trailKm:null, trailKmEst:false,
     conf:'m', checked:'2026-12-24',
-    unconfirmed:{en:"Which lift carries bikes is not stated on the pages read, and trail lengths are not published. Vertical is the ski area's range on freeride.com (164 m to 304 m), not a bike figure. The easyLOOP badge rests on the system's own map and an Ulricehamn logo on its site; the resort's pages do not mention easyLOOP. The trail page numbers 15 trails in its list and its footer says 16; tourism pages say 12. Gravity Logic's client list credits it with the feasibility study and master plan; a retailer blog says it built the trails. Another source names the owner as Karl Frisk. The Steepness fan uses Simba (1.18 km, 111 m from start to end, Trailforks trail page)."},
+    unconfirmed:{en:"Which lift carries bikes is not stated on the pages read, and trail lengths are not published. The vertical is the drop of the Simba trail from start to end on Trailforks (290 m to 179 m). It replaced the ski area's range on freeride.com (140 m) on 24 December 2026. The easyLOOP badge rests on the system's own map and an Ulricehamn logo on its site; the resort's pages do not mention easyLOOP. The trail page numbers 15 trails in its list and its footer says 16; tourism pages say 12. Gravity Logic's client list credits it with the feasibility study and master plan; a retailer blog says it built the trails. Another source names the owner as Karl Frisk. The Steepness fan uses Simba (1.18 km, 111 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"skibikehike.se (prices)", url:"https://skibikehike.se/bike-hike/priser/"},
       {label:"skibikehike.se (trails)", url:"https://skibikehike.se/bike-hike/cykelleder/"},
