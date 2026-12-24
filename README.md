@@ -121,7 +121,7 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 
 | Badge | Meaning | Parks |
 |---|---|---|
-| 🚫 Closed | Not operating, temporarily or for good | 2 |
+| 🚫 Closed | Not operating, temporarily or for good | 3 |
 | ⚡ New | Opened or added a major new section in 2025 or 2026 | 18 |
 | 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 16 |
 | 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 9 |
@@ -132,6 +132,13 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 | 🎟 Gravity Card / Magic Pass / Portes du Soleil | See "Lift passes" | |
 
 The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.badges` / `T.en.badgeDesc`.
+
+## Park list (park-list.csv)
+
+`park-list.csv` is a spreadsheet copy of every park in the guide, one row per park: country, name, link slug, status (Open or Closed), place, card vertical and what it measures, the Steepness fan trail, lift station heights, lift, trail count and km, badges, confidence, last-checked date, the card's note and unconfirmed text, website and sources. It opens in Excel, Numbers or Google Sheets.
+
+- **Keep it current.** Rebuild it with `node tools/park-list.js` after every change to park data, and commit it in the same change. `node tools/park-list.js --check` says whether it is out of date.
+- **Closed parks stay in.** A park that stops running is never deleted. It keeps its card with the Closed badge, and its note says what closed it, when, and which source said so (dated where the source is), as with Špindlerův Mlýn, Polevsko and Wurbauerkogel. In the list it shows as Closed with that note. If it reopens, the badge comes off and the note says when. A park that is removed from the guide for another reason (no longer lift-served, never confirmed) moves to "Set aside" below with the reason, so it is still on record.
 
 ## What this tool does not do
 
