@@ -2888,6 +2888,7 @@ const T = {
       tap: 'Tap a mark to see its park.',
       none: 'No park in the current search or filters has the figures this view needs.',
       gradient: 'over {km}, average {g}% gradient',
+      fanTrail: 'one trail: {name}',
       stations: 'lift from {lo} to {hi}',
       sea: 'sea level',
       aria: {
@@ -2957,8 +2958,12 @@ const T = {
                 'lift' the bike lift's rise, 'area' highest lift-served point to lowest
                 trail end, 'tf' Trailforks' area figure, 'pub' as published with no method
                 given. Set only where vertM is set. Shown under the figure on every card.
-   trailRunKm   length in km of the one trail whose drop is vertM (vertKind 'trail' only),
-                where the card's sources give it. Draws the Steepness fan; null/absent = left out.
+   trailRunKm   length in km of one trail, where the card's sources give it: the trail whose
+                drop is vertM (vertKind 'trail'), or the trail in trailDropM. Draws the
+                Steepness fan; null/absent = left out.
+   trailDropM/trailName  one trail's drop in metres and its name ({en:…}), for parks whose
+                vertM measures something else (a lift, a whole area). The card keeps vertM;
+                the Steepness fan draws this trail instead (with trailRunKm as its length).
    liftBaseM/liftTopM  the bike lift's bottom and top station heights in metres, where the
                 card's sources give both (when vertKind is 'lift', their difference is vertM). Draws Altitude columns.
      trailsLabel  display string as published, e.g. '40+'   (text, not math)
@@ -4247,7 +4252,7 @@ const PARKS = [
   { id:47, province:'FR', slug:'bike-park-les-2-alpes',
     name:{en:"Bike Park Les 2 Alpes"},
     city:{en:"Les Deux Alpes, Isère (Oisans)"},
-    coords:[45.0072, 6.1217], vertM:2300, vertFt:7546, vertEst:false, vertKind:'pub', trailsLabel:"29",
+    coords:[45.0072, 6.1217], vertM:2300, vertFt:7546, vertEst:false, vertKind:'pub', trailRunKm:1.8, trailDropM:500, trailName:{en:"The Black Garden"}, trailsLabel:"29",
     season:{en:"13 June – 30 August 2026, with expert trails to Venosc from 11 April and bike weekends in May and early June"},
     lift:{en:"Jandri gondola system and resort chairlifts (4–6 lifts per official page); Venosc gondola to the valley"},
     badges:[],
@@ -4255,11 +4260,12 @@ const PARKS = [
     url:"https://www.les2alpes.com/summer/discover/the-high-altitude-area/bike-park/",
     mapUrl:null,
     trailCount:29, trailKm:103, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The official page gives both 103 km and 138 km of trails and both 4 and 6 lifts. Individual bike lifts are not named. The opening of the Blueberry trail was not confirmed."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The official page gives both 103 km and 138 km of trails and both 4 and 6 lifts. Individual bike lifts are not named. The opening of the Blueberry trail was not confirmed. The Steepness fan uses The Black Garden, an elite trail in the Venosc sector (1.8 km, 500 m drop on the resort's MTB page), the only trail with both figures published; it may not be the longest."},
     sources:[
       {label:"les2alpes.com", url:"https://www.les2alpes.com/summer/discover/the-high-altitude-area/bike-park/"},
-      {label:"les2alpes.com", url:"https://www.les2alpes.com/app/uploads/les-deux-alpes/2026/05/CP-VTT-Les-2-Alpes-depuis-le-11-avril-2026.pdf"}
+      {label:"les2alpes.com", url:"https://www.les2alpes.com/app/uploads/les-deux-alpes/2026/05/CP-VTT-Les-2-Alpes-depuis-le-11-avril-2026.pdf"},
+      {label:"les2alpes.com (MTB trails)", url:"https://www.les2alpes.com/summer/discover/explore-les-2-alpes-and-the-surrounding-area/ride-your-mtb/"}
     ] },
 
   { id:48, province:'FR', slug:'cauterets-bike-park',
@@ -10772,9 +10778,12 @@ function useStyleGrid(container) {
   if (bar) bar.outerHTML = styleGridHtml();
 }
 
+/* The drop the Steepness fan draws: a separate trail's (trailDropM) where the card's vertical
+   measures something else, otherwise the vertical itself when it is one trail's drop. */
+function fanDropM(p) { return p.trailDropM != null ? p.trailDropM : (p.vertKind === 'trail' ? p.vertM : null); }
 function xsParks(key, from) {   // from: the list to narrow; default, what the search and filters leave
   var ps = from || MV.parks();
-  if (key === 'fan') ps = ps.filter(function(p) { return p.vertKind === 'trail' && p.trailRunKm; });
+  if (key === 'fan') ps = ps.filter(function(p) { return p.trailRunKm && fanDropM(p) != null; });
   if (key === 'altitude') ps = ps.filter(function(p) { return p.liftBaseM != null && p.liftTopM != null; });
   return ps;
 }
@@ -10811,10 +10820,10 @@ function drawExtraStyle() {
 function xsDisp(m) { return units === 'imperial' ? m * FT_PER_M : m; }          // metres → shown unit
 function xsUnit() { return units === 'imperial' ? T[lang].unit.ft : T[lang].unit.m; }
 function xsStep() { return units === 'imperial' ? 2000 : 500; }                  // axis step, shown unit
-function xsMark(p, extra) {
+function xsMark(p, extra, figure) {   // figure: what the mark shows, when not the card's vertical
   var cls = 'xs-mark' + (p.slug === xsSel ? ' xs-on' : '');
   return ' class="' + cls + '" data-slug="' + p.slug + '" tabindex="0" role="button" aria-label="'
-    + mvEsc(parkName(p) + ', ' + formatVert(p)) + '"' + (extra || '');
+    + mvEsc(parkName(p) + ', ' + (figure || formatVert(p))) + '"' + (extra || '');
 }
 function xsCountries(parks) { return PROVINCE_ORDER.filter(function(c) { return parks.some(function(p) { return p.province === c; }); }); }
 function xsCountryLabel(c, W) { return W < XS_NARROW ? c : provName(c); }   // narrow: the two-letter country code
@@ -10926,7 +10935,7 @@ function drawMosaic(parks, W) {
 function drawFan(parks, W) {
   var imp = units === 'imperial', L = 48, B = 34, T0 = 12, R = W < XS_NARROW ? 10 : 180, ex = XS_FAN_STRETCH;
   var maxKm = Math.max.apply(null, parks.map(function(p) { return p.trailRunKm; })) * 1.04;
-  var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(function(p) { return p.vertM; }));
+  var sx = (W - L - R) / (maxKm * 1000), maxV = Math.max.apply(null, parks.map(fanDropM));
   var H = Math.round(T0 + B + maxV * sx * ex + 10);
   if (R > 100) H = Math.max(H, T0 + B + 16 + parks.length * 13);   // room for one label line per trail
   var X = function(m) { return L + m * sx; }, Y = function(m) { return H - B - m * sx * ex; };
@@ -10942,10 +10951,11 @@ function drawFan(parks, W) {
     html += '<text class="xs-dim" x="' + (L - 4) + '" y="' + (Y(m) + 4).toFixed(1) + '" text-anchor="end">' + fmtNum(v) + '</text>';
   }
   var labs = [];
-  parks.slice().sort(function(a, b) { return b.vertM / b.trailRunKm - a.vertM / a.trailRunKm; }).forEach(function(p) {
-    html += '<line' + xsMark(p) + ' x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p.trailRunKm * 1000).toFixed(1) + '" y2="' + Y(p.vertM).toFixed(1)
+  parks.slice().sort(function(a, b) { return fanDropM(b) / b.trailRunKm - fanDropM(a) / a.trailRunKm; }).forEach(function(p) {
+    var fig = p.trailDropM != null ? (p.trailName ? txt(p.trailName) + ' ' : '') + formatHeight(p.trailDropM) : '';
+    html += '<line' + xsMark(p, '', fig) + ' x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p.trailRunKm * 1000).toFixed(1) + '" y2="' + Y(fanDropM(p)).toFixed(1)
       + '" stroke="' + provColor(p.province) + '" stroke-width="3" stroke-linecap="round"/>';
-    labs.push({ p: p, g: p.vertM / (p.trailRunKm * 10), y: Y(p.vertM) });
+    labs.push({ p: p, g: fanDropM(p) / (p.trailRunKm * 10), y: Y(fanDropM(p)) });
   });
   if (R > 100) {
     labs.sort(function(a, b) { return a.y - b.y; });
@@ -10984,12 +10994,13 @@ function xsShowInfo() {
   var tx = T[lang], p = xsSel ? parkBySlug(xsSel) : null;
   if (!p) { info.className = 'mv-info mv-empty'; info.textContent = tx.xs.tap; return; }
   var bits = [provName(p.province) + ' · ' + txt(p.city).split(',')[0]];
-  var kind = vertKindLabel(p);
+  var ownTrail = mountainStyle === 'fan' && p.trailDropM != null;   // fan drawn from a trail other than the card's vertical
+  var kind = ownTrail ? (p.trailName ? fill(tx.xs.fanTrail, { name: txt(p.trailName) }) : tx.vertKinds.trail.label) : vertKindLabel(p);
   if (kind) bits.push(kind);
-  if (mountainStyle === 'fan') bits.push(fill(tx.xs.gradient, { km: formatTrailDistance(p.trailRunKm, false), g: (p.vertM / (p.trailRunKm * 10)).toFixed(1) }));
+  if (mountainStyle === 'fan') bits.push(fill(tx.xs.gradient, { km: formatTrailDistance(p.trailRunKm, false), g: (fanDropM(p) / (p.trailRunKm * 10)).toFixed(1) }));
   if (mountainStyle === 'altitude') bits.push(fill(tx.xs.stations, { lo: formatHeight(p.liftBaseM), hi: formatHeight(p.liftTopM) }));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + provColor(p.province) + '">' + mvEsc(formatVert(p)) + '</span>'
+  info.innerHTML = '<span class="mv-info-v" style="color:' + provColor(p.province) + '">' + mvEsc(ownTrail ? formatHeight(p.trailDropM) : formatVert(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(parkName(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-xs-open="' + p.slug + '">' + tx.vizOpenCard + '</button>';

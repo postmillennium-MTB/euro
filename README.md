@@ -20,7 +20,7 @@ A single-file interactive guide to mountain bike parks in Europe where a lift ca
   - **Ridgeline** (Europe only): one ridge per country, north at the back and south at the front; each peak is a park, placed west to east. Scrolls sideways on phones.
   - **Country columns** (Europe only): a dot per park in a column per country, ordered by the country's median, with a bar at the median. Hollow dots are estimates.
   - **Country mosaic** (Europe only): a tile per park sized by its vertical, grouped by country. It adds up figures that measure different things, and says so.
-  - **Steepness fan** (Europe only): each trail as a line from its length and drop, so the angle shows its average gradient (height stretched five times). Only parks whose card gives one trail's length and drop (`trailRunKm`, 40 parks) appear.
+  - **Steepness fan** (Europe only): each trail as a line from its length and drop, so the angle shows its average gradient (height stretched five times). Only parks whose card gives one trail's length and drop appear (`trailRunKm`, 41 parks). Where the card's vertical measures a lift or a whole area, a separate trail can feed the fan (`trailDropM`, `trailName`) while the card keeps its vertical.
   - **Altitude columns** (Europe only): a bar per bike lift from its bottom to its top station. Only parks whose card gives both station heights (`liftBaseM`, `liftTopM`, 50 parks) appear.
   Every style but Classic follows the search, country, lift-pass and Badge filters, and draws every park on one shared scale. Spike map and Summit crown are the same block in all four PMR park guides; only the `MV` settings object above it differs. The icon grid and the five Europe-only styles live outside that block (`STYLE GRID + FIVE MORE STYLES` in the script), so the other guides keep their three Style buttons.
 - "Other bike parks:" row under the title, with flag links to the USA, Canada and New Zealand guides
@@ -103,7 +103,7 @@ Parks publish very different things as "vertical", so every figure carries a `ve
 | `area` | Whole area | Highest lift-served point to the lowest trail end, across the area | 25 |
 | `tf` | Trailforks | Trailforks' figure for the park's trail area | 18 |
 
-When adding or changing a vertical, set `vertKind` too; parks with no vertical have none. Where a card's sources give them, also set `trailRunKm` (the length of the one trail whose drop is the vertical) and `liftBaseM` / `liftTopM` (the bike lift's station heights); the Steepness fan and Altitude columns draw from them, and gain a park each time one is added.
+When adding or changing a vertical, set `vertKind` too; parks with no vertical have none. Where a card's sources give them, also set `trailRunKm` (the length of the one trail whose drop is the vertical, or, where the vertical measures a lift or an area, of a separate trail given in `trailDropM` and `trailName`) and `liftBaseM` / `liftTopM` (the bike lift's station heights); the Steepness fan and Altitude columns draw from them, and gain a park each time one is added.
 
 ## Lift passes
 
