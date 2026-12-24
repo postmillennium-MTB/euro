@@ -4395,7 +4395,7 @@ const PARKS = [
   { id:55, province:'FR', slug:'les-orres-bike-park',
     name:{en:"Les Orres Bike Park"},
     city:{en:"Les Orres, Hautes-Alpes (Embrunais)"},
-    coords:[44.5147, 6.5514], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', trailsLabel:"13",
+    coords:[44.5147, 6.5514], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', trailRunKm:3, trailDropM:780, trailName:{en:"Magic Woods"}, trailsLabel:"13",
     season:{en:"20 June – 30 August 2026, with a pre-opening weekend on 13–14 June and weekends on 5–6 and 12–13 September"},
     lift:{en:"Prélongis, Pousterle and Pic Vert chairlifts (+ Préclaux conveyor)"},
     badges:[],
@@ -4403,8 +4403,8 @@ const PARKS = [
     url:"https://www.lesorres.com/en/activities-and-entertainment/les-orres-bike-park-downhill-mountain-biking/the-orres-bike-park",
     mapUrl:null,
     trailCount:13, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The page headline says 13 downhill trails but its tabs list 15. The Pousterle chairlift opens from 27 June 2026, weather permitting."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The page headline says 13 downhill trails but its tabs list 15. The Pousterle chairlift opens from 27 June 2026, weather permitting. The Steepness fan uses Magic Woods, a black enduro trail (3.0 km, 780 m drop on the park page). Le Vallon drops more (830 m) but the page gives it as both 5.0 km and 2.9 km."},
     sources:[
       {label:"lesorres.com", url:"https://www.lesorres.com/en/activities-and-entertainment/les-orres-bike-park-downhill-mountain-biking/the-orres-bike-park"},
       {label:"lesorres.com", url:"https://www.lesorres.com/en/on-site/events-and-animations/opening-bike-park"}
@@ -4430,7 +4430,7 @@ const PARKS = [
   { id:57, province:'FR', slug:'valloire-galibier-bike-park',
     name:{en:"Valloire Galibier Bike Park"},
     city:{en:"Valloire, Savoie (Maurienne)"},
-    coords:[45.1658, 6.4292], vertM:870, vertFt:2854, vertEst:true, vertKind:'area', trailsLabel:"15",
+    coords:[45.1658, 6.4292], vertM:870, vertFt:2854, vertEst:true, vertKind:'area', trailRunKm:9.4, trailDropM:905, trailName:{en:"La Familiale"}, trailsLabel:"15",
     season:{en:"29 June – 30 August 2024 (last published dates)"},
     lift:{en:"1 gondola + 1 chairlift (Lac de la Vieille chairlift named)"},
     badges:[],
@@ -4438,11 +4438,12 @@ const PARKS = [
     url:"https://tourism.valloire.net/?p=81770",
     mapUrl:null,
     trailCount:15, trailKm:33, trailKmEst:false,
-    conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The official page still shows 2024 dates only, and 2026 operation is not confirmed on a dated page. Trail counts differ (8 downhill trails on the Valloire site against 15 slopes on the Savoie Mont Blanc listing). La Familiale is 9.4 km on the Valloire site and 9.2 km on the regional listing. The vertical is estimated from the 1,430–2,300 m lift range."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The official page still shows 2024 dates only, and 2026 operation is not confirmed on a dated page. Trail counts differ (8 downhill trails on the Valloire site against 15 slopes on the Savoie Mont Blanc listing). La Familiale is 9.4 km on the Valloire site and 9.2 km on the regional listing. The vertical is estimated from the 1,430–2,300 m lift range. The Steepness fan uses La Familiale, from the top of the Lac de la Vieille chairlift to Valloire (9.4 km, 905 m drop on the Valloire site); its drop is more than the estimated lift range, so the 870 m may be low."},
     sources:[
       {label:"tourism.valloire.net", url:"https://tourism.valloire.net/?p=81770"},
-      {label:"savoie-mont-blanc.com", url:"https://www.savoie-mont-blanc.com/en/moutain-bike/valloire-galibier-bike-park-4653377/"}
+      {label:"savoie-mont-blanc.com", url:"https://www.savoie-mont-blanc.com/en/moutain-bike/valloire-galibier-bike-park-4653377/"},
+      {label:"valloire.net", url:"https://www.valloire.net/sit/bike-park-valloire-galibier-4653377/"}
     ] },
 
   { id:58, province:'FR', slug:'le-corbier',
@@ -4769,7 +4770,7 @@ const PARKS = [
   { id:75, province:'FR', slug:'chamonix-domaine-de-balme',
     name:{en:"Chamonix – Domaine de Balme"},
     city:{en:"Argentière / Le Tour (Chamonix-Mont-Blanc), Haute-Savoie (Vallée de Chamonix)"},
-    coords:[46.0143, 6.9560], vertM:654, vertFt:2146, vertEst:false, vertKind:'trail', trailsLabel:"6",
+    coords:[46.0143, 6.9560], vertM:654, vertFt:2146, vertEst:false, vertKind:'trail', trailRunKm:3.71, trailsLabel:"6",
     season:{en:"19 June – 19 September 2027, to be confirmed"},
     lift:{en:"Balme-Charamillon gondola (Le Tour) and Vallorcine gondola; Planpraz also used for enduro"},
     badges:[],
@@ -4777,18 +4778,19 @@ const PARKS = [
     url:"https://en.chamonix.com/activities/summer/mountain-bike/mountain-bike-trails/downhill-mountain-biking-the-les-marmottes-charamillon-le-tour-descent",
     mapUrl:"https://www.chamonix.com/sites/default/files/media/brochures/Plan_VTT_2025_web.pdf",
     trailCount:6, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The official trail page now lists 2027 dates as to be confirmed. In 2026 the Charamillon gondola reopened on 20 June and the Vallorcine gondola on 4 July (chamonix.net). Bike carriage on the gondolas is implied by the Pass'VTT but not stated. Vertical is the published drop of the black Grande Ourse trail, from the top of the Vallorcine gondola to its base."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The official trail page now lists 2027 dates as to be confirmed. In 2026 the Charamillon gondola reopened on 20 June and the Vallorcine gondola on 4 July (chamonix.net). Bike carriage on the gondolas is implied by the Pass'VTT but not stated. Vertical is the published drop of the black Grande Ourse trail, from the top of the Vallorcine gondola to its base. The trail is 3.71 km long on the Domaines de Chamonix mountain bike page, from 1,935 m."},
     sources:[
       {label:"en.chamonix.com", url:"https://en.chamonix.com/activities/summer/mountain-bike/mountain-bike-trails/downhill-mountain-biking-the-les-marmottes-charamillon-le-tour-descent"},
       {label:"chamonix.net", url:"https://www.chamonix.net/francais/actualite/le-calendrier-ouverture-remontees-ete-2026"},
-      {label:"chamonix.com (Grande Ourse)", url:"https://www.chamonix.com/a-voir-a-faire/sports-et-outdoor/velo-et-vtt/itineraires-de-vtt-et-vttae/descente-vtt-piste-noire-de-la-grande-ourse-balme-secteur-vallorcine"}
+      {label:"chamonix.com (Grande Ourse)", url:"https://www.chamonix.com/a-voir-a-faire/sports-et-outdoor/velo-et-vtt/itineraires-de-vtt-et-vttae/descente-vtt-piste-noire-de-la-grande-ourse-balme-secteur-vallorcine"},
+      {label:"montblancnaturalresort.com", url:"https://domaineschamonix.montblancnaturalresort.com/en/page/mountain-bike"}
     ] },
 
   { id:76, province:'FR', slug:'chamrousse-bike-park',
     name:{en:"Chamrousse Bike Park"},
     city:{en:"Chamrousse, Isère (Belledonne)"},
-    coords:[45.1092, 5.8744], vertM:590, vertFt:1936, vertEst:false, vertKind:'trail', trailsLabel:"—",
+    coords:[45.1092, 5.8744], vertM:590, vertFt:1936, vertEst:false, vertKind:'trail', trailRunKm:3.6, trailsLabel:"—",
     season:{en:"4 July – 30 August 2026 daily, plus weekends in May and June and Bérangère chairlift weekends in September"},
     lift:{en:"La Croix gondola + Bérangère chairlift"},
     badges:[],
@@ -4796,11 +4798,12 @@ const PARKS = [
     url:"https://en.chamrousse.com/bike-park-mountain-bike.html",
     mapUrl:"https://www.chamrousse.com/medias/images/info_pages/plan-bike-park-vtt-engins-de-descente-vttae-et-vtt-cross-country-chamrousse-t-2026-3623.pdf",
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-15',
-    unconfirmed:{en:"Trail count and km not published. Vertical is the published drop of the black Tétras trail off the Croix gondola (the blue Chamroussienne drops 580 m)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Trail count and km not published. Vertical is the published drop of the black Tétras trail off the Croix gondola (the blue Chamroussienne drops 580 m). Tétras is 3.6 km long, from the top of the Croix gondola at 2,250 m."},
     sources:[
       {label:"en.chamrousse.com", url:"https://en.chamrousse.com/bike-park-mountain-bike.html"},
-      {label:"chamrousse.com", url:"https://www.chamrousse.com/chamrousse-bike-park-domaine-vtt.html"}
+      {label:"chamrousse.com", url:"https://www.chamrousse.com/chamrousse-bike-park-domaine-vtt.html"},
+      {label:"chamrousse.com (Tétras)", url:"https://en.chamrousse.com/route/mtb/mtb-track-tetras.html"}
     ] },
 
   { id:77, province:'FR', slug:'courchevel',
@@ -5074,7 +5077,7 @@ const PARKS = [
   { id:91, province:'FR', slug:'super-vtt-bike-park-super-besse',
     name:{en:"Super VTT – Bike Park Super-Besse"},
     city:{en:"Super-Besse (Besse-et-Saint-Anastaise), Puy-de-Dôme (Massif du Sancy, Massif Central)"},
-    coords:[45.5107, 2.8568], vertM:500, vertFt:1640, vertEst:false, vertKind:'pub', trailsLabel:"9",
+    coords:[45.5107, 2.8568], vertM:500, vertFt:1640, vertEst:false, vertKind:'pub', liftBaseM:1320, liftTopM:1800, trailsLabel:"9",
     season:{en:"From 19 June 2027 (only the first period is listed)"},
     lift:{en:"Téléphérique de la Perdrix and Télésiège de la Falaise"},
     badges:[],
@@ -5082,11 +5085,12 @@ const PARKS = [
     url:"https://www.sancy.com/destination/ete/velo/vtt-de-descente/",
     mapUrl:null,
     trailCount:9, trailKm:23, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The tourism listing (updated 19 October 2026) shows only a first 2027 period, 19 – 30 June 2027. 2026 dates were not found. Neither page states bike carriage on the lifts. The 23 km total is given as approximate. The Super Besse Bike Festival was not mentioned on the pages read."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The tourism listing (updated 19 October 2026) shows only a first 2027 period, 19 – 30 June 2027. 2026 dates were not found. Neither page states bike carriage on the lifts. The 23 km total is given as approximate. The Super Besse Bike Festival was not mentioned on the pages read. Station heights are the Perdrix cable car's (1,320 to 1,800 m) from the Sancy lifts page."},
     sources:[
       {label:"sancy.com", url:"https://www.sancy.com/destination/ete/velo/vtt-de-descente/"},
-      {label:"sancy.com", url:"https://www.sancy.com/fr/fiche/equipement/super-vtt-super-besse_TFO4717734/"}
+      {label:"sancy.com", url:"https://www.sancy.com/fr/fiche/equipement/super-vtt-super-besse_TFO4717734/"},
+      {label:"sancy.com (lifts)", url:"https://www.sancy.com/voir-faire/lieux-de-visite/telepheriques-funiculaire/"}
     ] },
 
   { id:92, province:'FR', slug:'val-cenis',
@@ -8079,7 +8083,7 @@ const PARKS = [
   { id:180, province:'CH', slug:'alpenbikepark-chur',
     name:{en:"Alpenbikepark Chur"},
     city:{en:"Chur (Brambrüesch), Graubünden"},
-    coords:[46.8500, 9.5330], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', trailsLabel:"5",
+    coords:[46.8500, 9.5330], vertM:1000, vertFt:3281, vertEst:false, vertKind:'pub', liftBaseM:595, liftTopM:1595, trailsLabel:"5",
     season:{en:"Weekends 2–31 May, daily 5 June – 18 October, then weekends 24–25 October and 31 October – 1 November 2026"},
     lift:{en:"Aerial tramway Chur – Känzeli (bikes ride inside), then a 4-seat gondola Känzeli – Brambrüesch (bikes hung outside)"},
     badges:["comm"],
@@ -8087,8 +8091,8 @@ const PARKS = [
     url:"https://www.bikekingdom.ch/en/Bikeparks/Alpenbikepark-Chur",
     mapUrl:"https://www.chur.graubuenden.ch/sites/chur/files/d7/alpenbikepark-karte.pdf",
     trailCount:5, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The lift types come from the city's summer brochure and a railway-guide site (bahndampf.de), not the lift company. The 2009 history comes from the city page (Swiss championships) and Cyclingnews (iXS Swiss Downhill Cup results); whether they were one event is not stated. Who built the trails and when the association was founded were not found."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The lift types come from the city's summer brochure and a railway-guide site (bahndampf.de), not the lift company. The 2009 history comes from the city page (Swiss championships) and Cyclingnews (iXS Swiss Downhill Cup results); whether they were one event is not stated. Who built the trails and when the association was founded were not found. Station heights are the two-section lift's ends (595 m and 1,595 m, with Känzeli at 1,170 m) from the park's own page."},
     sources:[
       {label:"bikekingdom.ch", url:"https://www.bikekingdom.ch/en/Bikeparks/Alpenbikepark-Chur"},
       {label:"bikekingdom.ch", url:"https://www.bikekingdom.ch/en/Bikeparks"},
@@ -8099,13 +8103,14 @@ const PARKS = [
       {label:"bahndampf.de", url:"https://www.bahndampf.de/erlebnisbahnen/schweiz/brambrueesch"},
       {label:"myswitzerland.com", url:"https://www.myswitzerland.com/en-us/experiences/brambrueesch-churs-local-mountain/"},
       {label:"myswitzerland.com", url:"https://www.myswitzerland.com/en-gb/destinations/chur/"},
-      {label:"cyclingnews.com", url:"https://cyclingnews.com/races/ixs-swiss-downhill-cup-chur-2/results"}
+      {label:"cyclingnews.com", url:"https://cyclingnews.com/races/ixs-swiss-downhill-cup-chur-2/results"},
+      {label:"alpenbikepark.ch", url:"https://www.alpenbikepark.ch/bikepark"}
     ] },
 
   { id:181, province:'CH', slug:'bikepark-champery-les-crosets',
     name:{en:"Bikepark Champéry – Les Crosets (Région Dents du Midi)"},
     city:{en:"Champéry / Les Crosets, Valais (Portes du Soleil)"},
-    coords:[46.1830, 6.8670], vertM:1000, vertFt:3281, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[46.1830, 6.8670], vertM:1000, vertFt:3281, vertEst:true, vertKind:'lift', liftBaseM:1037, liftTopM:1936, trailsLabel:"6",
     season:{en:"27 June – 30 August 2026"},
     lift:{en:"Croix de Culet cable car (Champéry), Grand Paradis chairlift (reserved for bikes), Les Crosets and Mossettes chairlifts"},
     badges:["wc", "worlds", "pds"],
@@ -8113,8 +8118,8 @@ const PARKS = [
     url:"https://www.regiondentsdumidi.ch/en/recreation/bike/bikepark",
     mapUrl:"https://www.regiondentsdumidi.ch/files/RDDM_BIKEPARK_2026_BD.pdf",
     trailCount:6, trailKm:14.4, trailKmEst:true,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"Vertical is estimated from station altitudes across the park; the Croix de Culet cable car alone rises 899 m (1,037 to 1,936 m). The trail length total is the sum of the published lengths for trails 01 to 06; the 6.3 km given for Sundance looks inconsistent with its 5-minute riding time. The page says four lifts are dedicated to mountain biking but does not name them. The 2024 season ran to late October, but the 2026 map gives 27 June – 30 August for the bike park."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Vertical is estimated from station altitudes across the park; the Croix de Culet cable car alone rises 899 m (1,037 to 1,936 m). The trail length total is the sum of the published lengths for trails 01 to 06; the 6.3 km given for Sundance looks inconsistent with its 5-minute riding time. The page says four lifts are dedicated to mountain biking but does not name them. The 2024 season ran to late October, but the 2026 map gives 27 June – 30 August for the bike park. Station heights shown are the Croix de Culet cable car's."},
     sources:[
       {label:"regiondentsdumidi.ch", url:"https://www.regiondentsdumidi.ch/en/recreation/bike/bikepark"},
       {label:"regiondentsdumidi.ch", url:"https://www.regiondentsdumidi.ch/files/RDDM_BIKEPARK_2026_BD.pdf"},
@@ -8412,7 +8417,7 @@ const PARKS = [
   { id:194, province:'CH', slug:'bike-kingdom-park-lenzerheide',
     name:{en:"Bike Kingdom Park Lenzerheide"},
     city:{en:"Lenzerheide, Graubünden"},
-    coords:[46.7407, 9.5557], vertM:402, vertFt:1319, vertEst:true, vertKind:'trail', trailsLabel:"5",
+    coords:[46.7407, 9.5557], vertM:402, vertFt:1319, vertEst:true, vertKind:'trail', liftBaseM:1495, liftTopM:1906, trailsLabel:"5",
     season:{en:"14 May 2026 – autumn, weekends first"},
     lift:{en:"Lifts from the Rothorn valley station plus the Urdenbahn (full bike-lift list not published on the park page)"},
     badges:["wc", "worlds", "gravitycard"],
@@ -8420,8 +8425,8 @@ const PARKS = [
     url:"https://www.bikekingdom.ch/en/Bikeparks/Bike-Kingdom-Park",
     mapUrl:"https://www.bikekingdom.ch/en/Tours-and-Trails/Trail-map",
     trailCount:5, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The 14 May 2026 opening is on the official Bike Kingdom page; when daily operation began and the closing date were not found there. The vertical is an estimate. Who built the lines and when the park opened were not found."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 14 May 2026 opening is on the official Bike Kingdom page; when daily operation began and the closing date were not found there. The vertical is an estimate. Who built the lines and when the park opened were not found. Station heights are the Rothornbahn 1 gondola's (Canols to Scharmoin, 1,495 to 1,906 m) from skiresort.com."},
     sources:[
       {label:"bikekingdom.ch", url:"https://www.bikekingdom.ch/en/Bikeparks/Bike-Kingdom-Park"},
       {label:"bikekingdom.ch", url:"https://www.bikekingdom.ch/en/Bikeparks"},
@@ -8436,13 +8441,14 @@ const PARKS = [
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/en/events/people-and-types/nino-schurter-says-goodbye-the-most-successful-mountain-biker-ends-his-unique-career/"},
       {label:"cyclingnews.com (2023)", url:"https://cyclingnews.com/races/uci-mtb-world-cup-lenzerheide-2023/elite-men-cross-country/results"},
       {label:"ucimtbworldseries.com", url:"https://www.ucimtbworldseries.com/events/lenzerheide-2026"},
-      {label:"arosalenzerheide.swiss (2026)", url:"https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/News/Anniversary-Edition-X-thrills-Lenzerheide_n_24206058"}
+      {label:"arosalenzerheide.swiss (2026)", url:"https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/News/Anniversary-Edition-X-thrills-Lenzerheide_n_24206058"},
+      {label:"skiresort.com (Rothornbahn 1)", url:"https://www.skiresort.com/en/ski-resort/arosa-lenzerheide/ski-lifts/l95827/"}
     ] },
 
   { id:195, province:'CH', slug:'bike-park-bellwald',
     name:{en:"Bike Park Bellwald"},
     city:{en:"Bellwald, Valais (Goms)"},
-    coords:[46.4330, 8.1500], vertM:433, vertFt:1421, vertEst:false, vertKind:'pub', trailsLabel:"7",
+    coords:[46.4330, 8.1500], vertM:433, vertFt:1421, vertEst:false, vertKind:'pub', liftBaseM:1621, liftTopM:2081, trailsLabel:"7",
     season:{en:"23 May – October 2026"},
     lift:{en:"6-seat chairlift with bubbles, Bellwald – Richinen (Doppelmayr, December 2022); bikes on dedicated carriers"},
     badges:["comm"],
@@ -8450,8 +8456,8 @@ const PARKS = [
     url:"https://www.bikeparkbellwald.com/",
     mapUrl:"https://www.bikeparkbellwald.com/map",
     trailCount:7, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The 433 m is as published; Doppelmayr gives 458 m as the new lift's rise. The 2026 closing date is not given beyond ‘May to October’. The 370 figures come from an undated Walliser Bote report (about 2019)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 433 m is as published; Doppelmayr gives 458 m as the new lift's rise. The 2026 closing date is not given beyond ‘May to October’. The 370 figures come from an undated Walliser Bote report (about 2019). Station heights are the chairlift's (1,621 to 2,081 m) from skiresort.com."},
     sources:[
       {label:"bikeparkbellwald.com", url:"https://www.bikeparkbellwald.com/"},
       {label:"valais.ch", url:"https://www.valais.ch/en/explore/activities/mountain-bike/bikeparks/bikepark-bellwald"},
@@ -8461,7 +8467,8 @@ const PARKS = [
       {label:"valais.ch (story)", url:"https://www.valais.ch/en/explore/inspiration/stories/from-mountain-village-to-biking-paradise"},
       {label:"1815.ch", url:"https://1815.ch/news/newsletter/wb/downhillbell"},
       {label:"vitalmtb.com", url:"https://www.vitalmtb.com/forums/hub/2026-aletsch-arena-uci-mtb-edr-world-cup"},
-      {label:"mtb-news.de (2025 Worlds)", url:"https://www.mtb-news.de/news/enduro-wm-2025-valais-rude-und-hoskin-holen-die-titel-in-der-aletsch-arena"}
+      {label:"mtb-news.de (2025 Worlds)", url:"https://www.mtb-news.de/news/enduro-wm-2025-valais-rude-und-hoskin-holen-die-titel-in-der-aletsch-arena"},
+      {label:"skiresort.com (chairlift)", url:"https://www.skiresort.com/en/ski-resort/bellwald/ski-lifts/l106848/"}
     ] },
 
   { id:196, province:'CH', slug:'bikepark-morgins',
@@ -8492,7 +8499,7 @@ const PARKS = [
   { id:197, province:'CH', slug:'bikepark-wiriehorn',
     name:{en:"Bikepark Wiriehorn"},
     city:{en:"Diemtigtal (Zwischenflüh), Bern (Bernese Oberland)"},
-    coords:[46.6121, 7.5319], vertM:434, vertFt:1424, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[46.6121, 7.5319], vertM:434, vertFt:1424, vertEst:true, vertKind:'lift', trailRunKm:2.5, trailDropM:324, trailName:{en:"The Mutz"}, liftBaseM:984, liftTopM:1418, trailsLabel:"6",
     season:{en:"14 May – 15 November 2026, Thursday to Sunday to 28 June, daily 2 July – 11 October, weekends 17 October – 15 November"},
     lift:{en:"Wiriehornbahn Riedli – Nüegg, 6-seat detachable chairlift (Doppelmayr, 2007)"},
     badges:["magic"],
@@ -8500,8 +8507,8 @@ const PARKS = [
     url:"http://wiriehorn.ch/bikepark",
     mapUrl:"https://www.wiriehorn.ch/de/planen/karte-uebersicht/",
     trailCount:6, trailKm:9.7, trailKmEst:true,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The trail length total is the sum of the six published lengths. The three pump tracks and the 2026 dates come from interlaken.swiss, not the park page; interlaken.swiss calls the iXS run Weryhorny, a name not on the park's 2026 trail list. How bikes ride the chair is not stated."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The trail length total is the sum of the six published lengths. The three pump tracks and the 2026 dates come from interlaken.swiss, not the park page; interlaken.swiss calls the iXS run Weryhorny, a name not on the park's 2026 trail list. How bikes ride the chair is not stated. Station heights are from skiresort.com (984 to 1,418 m). The Steepness fan uses The Mutz (2.5 km, 324 m drop, refurbished in spring 2026) from the Swiss parks network page."},
     sources:[
       {label:"wiriehorn.ch", url:"http://wiriehorn.ch/bikepark"},
       {label:"interlaken.swiss", url:"https://www.interlaken.swiss/en/experiences/poi/bikepark-wiriehorn"},
@@ -8511,13 +8518,14 @@ const PARKS = [
       {label:"plattformj.ch (2009)", url:"https://www.plattformj.ch/artikel/96328/"},
       {label:"cyclingnews.com (2013)", url:"https://www.cyclingnews.com/races/ixs-european-downhill-cup-2013-2/results"},
       {label:"plattformj.ch (2017)", url:"https://www.plattformj.ch/artikel/157241/"},
-      {label:"plattformj.ch (2022)", url:"https://www.plattformj.ch/artikel/201943/"}
+      {label:"plattformj.ch (2022)", url:"https://www.plattformj.ch/artikel/201943/"},
+      {label:"parks.swiss (The Mutz)", url:"https://www.parks.swiss/en/commitment/projects/offer-detail/downhill-trail-at-wiriehorn-the-mutz-46593"}
     ] },
 
   { id:198, province:'CH', slug:'bikertrails-flumserberg',
     name:{en:"BikerTrails Flumserberg (BikerBerg)"},
     city:{en:"Flumserberg, St. Gallen"},
-    coords:[47.0900, 9.2970], vertM:719, vertFt:2359, vertEst:true, vertKind:'trail', trailsLabel:"4",
+    coords:[47.0900, 9.2970], vertM:719, vertFt:2359, vertEst:true, vertKind:'trail', trailRunKm:3.5, trailDropM:363, trailName:{en:"RedFox"}, trailsLabel:"4",
     season:{en:"—"},
     lift:{en:"SeeJet gondola from Unterterzen station and BergJet to Tannenboden; Prodalp-Express gondola (from Tannenheim) and Prodkamm 8-seat chairlift"},
     badges:[],
@@ -8525,8 +8533,8 @@ const PARKS = [
     url:"https://www.flumserberg.ch/en/Experience-summer/Biking-on-Flumserberg/BikerTrails",
     mapUrl:"https://www.flumserberg.ch/PDFs/Prospekte-und-Tarife/Sommerprospekte/BikerGuide_Flumserberg.pdf",
     trailCount:4, trailKm:12.8, trailKmEst:true,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"Vertical is estimated as the difference between Prodkamm (1,939 m) and Tannenheim (1,220 m), riding RedFox and then BlueSalamander. The trail length total is the sum of the four published lengths. Season dates are not on the page."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Vertical is estimated as the difference between Prodkamm (1,939 m) and Tannenheim (1,220 m), riding RedFox and then BlueSalamander. The trail length total is the sum of the four published lengths. Season dates are not on the page. The Steepness fan uses RedFox alone (3.5 km, 363 m, Prodkamm to Prodalp)."},
     sources:[
       {label:"flumserberg.ch", url:"https://www.flumserberg.ch/en/Experience-summer/Biking-on-Flumserberg/BikerTrails"},
       {label:"flumserberg.ch (by train)", url:"https://flumserberg.ch/en/information/Getting-here/by-train"},
