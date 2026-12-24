@@ -306,7 +306,9 @@ author rode somewhere unless they say so.
 **What makes a park different.** Cover what applies and skip what doesn't:
 
 - the nearest big city, and how far it is in a straight line
-- a lift worth knowing about, such as a funicular or an easyLOOP
+- **Funiculars and easyLOOP systems: call them out in almost every case.** Funiculars above all,
+  because they are relatively unique. An easyLOOP is a tow hook that lets a drag lift pull bikes
+  by the stem. Mention any other lift only when it's worth knowing about
 - a well-known racer from the town or the area
 - bike and component makers nearby (in Germany, for example, YT, Tune, Intend, Rohloff,
   Trickstuff, Sixpack Racing, Newmen, 77designz and Reverse Components)
