@@ -3620,7 +3620,7 @@ const PARKS = [
   { id:26, province:'CZ', slug:'trail-enduro-park-kralicak',
     name:{en:"Trail & Enduro Park Kraličák"},
     city:{en:"Staré Město (Stříbrnice / Štvanice), Olomouc Region (Olomoucký kraj), Králický Sněžník"},
-    coords:[50.1700, 16.9000], vertM:215, vertFt:705, vertEst:true, vertKind:'trail', trailsLabel:"11",
+    coords:[50.1700, 16.9000], vertM:215, vertFt:705, vertEst:true, vertKind:'trail', trailRunKm:1.2, liftBaseM:626, liftTopM:872, trailsLabel:"11",
     season:{en:"—"},
     lift:{en:"Six-seat chairlift from Stříbrnice (D-line), about 1 km long, with bike hooks"},
     badges:[],
@@ -3628,20 +3628,21 @@ const PARKS = [
     url:"https://www.mujkralicak.cz/traily.htm",
     mapUrl:null,
     trailCount:11, trailKm:22, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Full 2026 summer dates are not published; the opening-hours page lists only September 2026 (weekends plus 18 and 28 September, 9:00 to 17:00) and shows October and November as closed. Vertical is the largest published drop of a single enduro stage (RZ-3, 215 m), not a lift-to-base figure."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Full 2026 summer dates are not published; the opening-hours page lists only September 2026 (weekends plus 18 and 28 September, 9:00 to 17:00) and shows October and November as closed. Vertical is the largest published drop of a single enduro stage (RZ-3, 215 m), not a lift-to-base figure. Enduro RZ-3 is 1.2 km long on the park's trail page. Station heights are the Štvanice chairlift's (626 to 872 m) from lift-world.info."},
     sources:[
       {label:"mujkralicak.cz", url:"https://www.mujkralicak.cz/traily.htm"},
       {label:"mujkralicak.cz", url:"https://www.mujkralicak.cz/provozni-doba.htm"},
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/trail-enduro-park-kralicak"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-us/news/2025/04/n-mtb-in-the-olomouc-region"},
-      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"}
+      {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/20479/datas.htm"}
     ] },
 
   { id:27, province:'CZ', slug:'bikepark-kares',
     name:{en:"Bikepark Kareš"},
     city:{en:"Kouty nad Desnou (Rejhotice, Loučná nad Desnou), Olomouc Region (Olomoucký kraj), Hrubý Jeseník"},
-    coords:[50.0950, 17.1250], vertM:92, vertFt:302, vertEst:true, vertKind:'lift', liftBaseM:558, liftTopM:650, trailsLabel:"6",
+    coords:[50.0950, 17.1250], vertM:92, vertFt:302, vertEst:true, vertKind:'lift', trailRunKm:0.65, trailDropM:102, trailName:{en:"North Shourek"}, liftBaseM:558, liftTopM:650, trailsLabel:"6",
     season:{en:"March – November"},
     lift:{en:"Tow lift (drag lift) with self-attach handlebar hook"},
     badges:["surf"],
@@ -3649,19 +3650,20 @@ const PARKS = [
     url:"https://www.skiarealkares.cz/bikepark-1",
     mapUrl:null,
     trailCount:6, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The vertical is an estimate: the Kareš 1 drag lift's top minus base station heights from skiresort.com (558 m to 650 m). No source says which of the resort's three drag lifts carries bikes; Kareš 1 is the longest (the others rise 75 m and 43 m). The official site does not describe the lift; the tow lift detail is from Kudy z nudy (national tourism portal). Dates for 2026 not published, only the March to November range."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Kareš 1 drag lift's top minus base station heights from skiresort.com (558 m to 650 m). No source says which of the resort's three drag lifts carries bikes; Kareš 1 is the longest (the others rise 75 m and 43 m). The official site does not describe the lift; the tow lift detail is from Kudy z nudy (national tourism portal). Dates for 2026 not published, only the March to November range. The Steepness fan uses North Shourek (0.65 km, 102 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"skiarealkares.cz", url:"https://www.skiarealkares.cz/bikepark-1"},
       {label:"skiarealkares.cz", url:"https://www.skiarealkares.cz/letni-sezona"},
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-kares-v-koutech-nad-desnou"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/kares/ski-lifts/l113490/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/kares/ski-lifts/l113490/"},
+      {label:"trailforks.com (North Shourek)", url:"https://www.trailforks.com/trails/north-shourek/"}
     ] },
 
   { id:28, province:'CZ', slug:'bikepark-kliny',
     name:{en:"Bikepark Klíny"},
     city:{en:"Loučná pod Klínovcem (Klíny), Ústí nad Labem Region (Ústecký kraj), Ore Mountains"},
-    coords:[50.5850, 13.5350], vertM:130, vertFt:427, vertEst:true, vertKind:'lift', liftBaseM:592, liftTopM:722, trailsLabel:"—",
+    coords:[50.5850, 13.5350], vertM:130, vertFt:427, vertEst:true, vertKind:'lift', trailRunKm:1.8, trailDropM:122, trailName:{en:"Zelená"}, liftBaseM:592, liftTopM:722, trailsLabel:"—",
     season:{en:"May – October, Friday to Sunday in May, June and September, daily in July and August, weekends in October"},
     lift:{en:"Four-seat chairlift carrying riders and bikes"},
     badges:[],
@@ -3669,19 +3671,20 @@ const PARKS = [
     url:"https://kliny.cz/en/bike-park-eng/",
     mapUrl:"https://frame.mapy.cz/s/jobarufemu",
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The vertical is an estimate: the Klíny chairlift's top minus base station heights from lift-world.info (592 m to 722 m); skiresort.com gives the same 130 m. Trail count and km not published. Dates for 2026 not published; only the monthly operating pattern (chairlift 10:00 to 18:00 on operating days) is shown."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Klíny chairlift's top minus base station heights from lift-world.info (592 m to 722 m); skiresort.com gives the same 130 m. Trail count and km not published. Dates for 2026 not published; only the monthly operating pattern (chairlift 10:00 to 18:00 on operating days) is shown. The Steepness fan uses Zelená (1.8 km, 122 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"kliny.cz", url:"https://kliny.cz/en/bike-park-eng/"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"},
       {label:"lift-world.info", url:"https://lift-world.info/en/lifts/15997/datas.htm"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/rasov-kliny/ski-lifts/l100752/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/rasov-kliny/ski-lifts/l100752/"},
+      {label:"trailforks.com (Zelená)", url:"https://www.trailforks.com/trails/zelena-844190/"}
     ] },
 
   { id:29, province:'CZ', slug:'bikepark-koprivna',
     name:{en:"Bikepark Kopřivná"},
     city:{en:"Malá Morávka, Moravian-Silesian Region (Moravskoslezský kraj), Hrubý Jeseník"},
-    coords:[50.0377, 17.2806], vertM:186, vertFt:610, vertEst:true, vertKind:'lift', liftBaseM:695, liftTopM:881, trailsLabel:"9",
+    coords:[50.0377, 17.2806], vertM:186, vertFt:610, vertEst:true, vertKind:'lift', trailRunKm:1.54, trailDropM:183, trailName:{en:"Spicy Freeride"}, liftBaseM:695, liftTopM:881, trailsLabel:"9",
     season:{en:"Late April – 29 October 2026, mostly Friday to Sunday plus public holidays, then November if the weather allows"},
     lift:{en:"Chairlift carrying riders and bikes to the top of the hill"},
     badges:[],
@@ -3689,8 +3692,8 @@ const PARKS = [
     url:"https://www.koprivna.cz/en/bikepark/information-about-bikepark-koprivna/",
     mapUrl:"https://www.koprivna.cz/en/bikepark/map-of-bikepark-koprivna/",
     trailCount:9, trailKm:17.5, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the Kopřivná six-seat chairlift's top minus base station heights from lift-world.info (695 m to 881 m), matching skiresort.com and the Hypa Hypa DH race line's drop of about 190 m. The exact 2026 opening date is not published (the park was already running in late April), and the operating days in July and August were not confirmed."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Kopřivná six-seat chairlift's top minus base station heights from lift-world.info (695 m to 881 m), matching skiresort.com and the Hypa Hypa DH race line's drop of about 190 m. The exact 2026 opening date is not published (the park was already running in late April), and the operating days in July and August were not confirmed. The Steepness fan uses Spicy Freeride (1.54 km, 183 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"koprivna.cz", url:"https://www.koprivna.cz/en/bikepark/information-about-bikepark-koprivna/"},
       {label:"koprivna.cz", url:"https://www.koprivna.cz/?p=4889"},
@@ -3698,13 +3701,14 @@ const PARKS = [
       {label:"koprivna.cz", url:"https://www.koprivna.cz/?p=4951"},
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-koprivna-v-jesenikach"},
       {label:"lift-world.info", url:"https://lift-world.info/en/lifts/18465/datas.htm"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/koprivna/ski-lifts/l105537/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/koprivna/ski-lifts/l105537/"},
+      {label:"trailforks.com (Spicy Freeride)", url:"https://www.trailforks.com/trails/spicy-freeride/"}
     ] },
 
   { id:30, province:'CZ', slug:'bikepark-lipno',
     name:{en:"Bikepark Lipno"},
     city:{en:"Lipno nad Vltavou, South Bohemian Region (Jihočeský kraj), Šumava / Lipno"},
-    coords:[48.6394, 14.2294], vertM:180, vertFt:591, vertEst:false, vertKind:'pub', trailsLabel:"2",
+    coords:[48.6394, 14.2294], vertM:180, vertFt:591, vertEst:false, vertKind:'pub', trailRunKm:1.8, trailDropM:180, trailName:{en:"Modrá trať"}, liftBaseM:712, liftTopM:902, trailsLabel:"2",
     season:{en:"May – October"},
     lift:{en:"Střecha four-seat chairlift carrying riders and bikes"},
     badges:[],
@@ -3712,13 +3716,15 @@ const PARKS = [
     url:"https://www.lipno.info/en/adventures/bikepark.html",
     mapUrl:null,
     trailCount:2, trailKm:3, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The official lipno.info page showed only winter content when loaded. Dates for 2026 not published, only the May to October range. Lift name, trail lengths and the 180 m drop are from a July 2026 news report."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The official lipno.info page showed only winter content when loaded. Dates for 2026 not published, only the May to October range. Lift name, trail lengths and the 180 m drop are from a July 2026 news report. Station heights are the Střecha chairlift's (712 to 902 m) from skiresort.com. The Steepness fan uses the blue trail (1.8 km; the resort gives 180 m for its trails)."},
     sources:[
       {label:"jiznicechy.cz", url:"https://jiznicechy.cz/en/targets/504-bikepark-lipno"},
       {label:"tn.nova.cz", url:"https://tn.nova.cz/zpravodajstvi/clanek/653417-bikeri-tady-se-ladi-technika-lipno-rozjelo-skill-centrum-a-bike-academy"},
       {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Lipno_nad_Vltavou"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Lipno_nad_Vltavou"},
+      {label:"skiresort.com (Střecha)", url:"https://www.skiresort.com/en/ski-resort/lipno/ski-lifts/l87890/"},
+      {label:"lipno.info", url:"https://www.lipno.info/zazitky/bikepark.html"}
     ] },
 
   { id:31, province:'CZ', slug:'bikepark-moninec',
@@ -3743,7 +3749,7 @@ const PARKS = [
   { id:32, province:'CZ', slug:'bikepark-tanvaldsky-spicak',
     name:{en:"Bikepark Tanvaldský Špičák"},
     city:{en:"Tanvald, Liberec Region (Liberecký kraj), Jizera Mountains"},
-    coords:[50.7450, 15.2900], vertM:270, vertFt:886, vertEst:true, vertKind:'lift', liftBaseM:543, liftTopM:813, trailsLabel:"12 km",
+    coords:[50.7450, 15.2900], vertM:270, vertFt:886, vertEst:true, vertKind:'lift', trailRunKm:3.5, trailDropM:250, trailName:{en:"Modrý"}, liftBaseM:543, liftTopM:813, trailsLabel:"12 km",
     season:{en:"23 May – September 2026, weekends in May, Friday to Sunday in June and September, daily from 29 June through August"},
     lift:{en:"Lanová dráha (lift) to the summit; 2026 press reports a new lift with bike carriers"},
     badges:[],
@@ -3751,20 +3757,21 @@ const PARKS = [
     url:"https://www.skijizerky.cz/cz/leto/bikepark-tanvaldsky-spicak",
     mapUrl:"https://www.skijizerky.cz/cz/leto/bikepark-tanvaldsky-spicak/mapa-bikeparku",
     trailCount:null, trailKm:12, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the new Špičák I chairlift's top minus base station heights (543 m to 813 m), which lift-world.info and skiresort.com agree on. The official page does not state the lift type or say explicitly that bikes ride it (press and Kudy z nudy describe lift access). The exact closing date in September 2026 is not published. Trail count not published."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the new Špičák I chairlift's top minus base station heights (543 m to 813 m), which lift-world.info and skiresort.com agree on. The official page does not state the lift type or say explicitly that bikes ride it (press and Kudy z nudy describe lift access). The exact closing date in September 2026 is not published. Trail count not published. The Steepness fan uses Modrý (3.5 km, 250 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"skijizerky.cz", url:"https://www.skijizerky.cz/cz/leto/bikepark-tanvaldsky-spicak"},
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-tanvaldsky-spicak"},
       {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
       {label:"lift-world.info", url:"https://www.lift-world.info/nl/lifts/26057/datas.htm"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/tanvaldsky-spicak/ski-lifts/l123820/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/tanvaldsky-spicak/ski-lifts/l123820/"},
+      {label:"trailforks.com (Modrý)", url:"https://www.trailforks.com/trails/modry-102759/"}
     ] },
 
   { id:33, province:'CZ', slug:'bikepark-spicak',
     name:{en:"Bikepark Špičák (Šumava)"},
     city:{en:"Železná Ruda – Špičák, Plzeň Region (Plzeňský kraj), Šumava / Bohemian Forest"},
-    coords:[49.1411, 13.2300], vertM:338, vertFt:1109, vertEst:true, vertKind:'lift', liftBaseM:864, liftTopM:1202, trailsLabel:"5",
+    coords:[49.1411, 13.2300], vertM:338, vertFt:1109, vertEst:true, vertKind:'lift', trailRunKm:2.3, trailDropM:331, trailName:{en:"Black Friday"}, liftBaseM:864, liftTopM:1202, trailsLabel:"5",
     season:{en:"13 June – 15 September 2026, then weekends to the end of October if conditions allow"},
     lift:{en:"Chairlift carrying riders and bikes (bike transport free)"},
     badges:["gravitycard"],
@@ -3772,8 +3779,8 @@ const PARKS = [
     url:"https://sumava.spicak.cz/en/bike-park/trails/",
     mapUrl:null,
     trailCount:5, trailKm:8.1, trailKmEst:true,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the four-seat chairlift's top minus base station heights (864 m to 1,202 m), which lift-world.info and skiresort.com agree on; the resort's lift page confirms this chairlift carries bikes. The km figure is the sum of the five listed downhill lines (about 8.1 km); a June 2026 news item says over 10 km of trails. The official trail page also lists a skills centre, an airbag and a 5 km climbing trail, which are not counted here. The lift is not named on the trail page."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the four-seat chairlift's top minus base station heights (864 m to 1,202 m), which lift-world.info and skiresort.com agree on; the resort's lift page confirms this chairlift carries bikes. The km figure is the sum of the five listed downhill lines (about 8.1 km); a June 2026 news item says over 10 km of trails. The official trail page also lists a skills centre, an airbag and a 5 km climbing trail, which are not counted here. The lift is not named on the trail page. The Steepness fan uses Black Friday (2.3 km, 331 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/en/bike-park/trails/"},
       {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/en/"},
@@ -3783,13 +3790,14 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/%C5%BDelezn%C3%A1_Ruda"},
       {label:"lift-world.info", url:"https://lift-world.info/en/lifts/7976/datas.htm"},
-      {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/cz/turistika/lanova-draha/"}
+      {label:"sumava.spicak.cz", url:"https://sumava.spicak.cz/cz/turistika/lanova-draha/"},
+      {label:"trailforks.com (Black Friday)", url:"https://www.trailforks.com/trails/black-friday/"}
     ] },
 
   { id:34, province:'CZ', slug:'jested-bikepark',
     name:{en:"JEŠTĚD Bikepark"},
     city:{en:"Liberec (Ještěd), Liberec Region (Liberecký kraj), Ještěd ridge"},
-    coords:[50.7322, 14.9853], vertM:351, vertFt:1152, vertEst:false, vertKind:'lift', liftBaseM:541, liftTopM:892, trailsLabel:"2",
+    coords:[50.7322, 14.9853], vertM:351, vertFt:1152, vertEst:false, vertKind:'lift', trailRunKm:1.9, trailDropM:316, trailName:{en:"El Masacre Downhill"}, liftBaseM:541, liftTopM:892, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Skalka chairlift (bike transport free)"},
     badges:[],
@@ -3797,12 +3805,13 @@ const PARKS = [
     url:"https://www.skijested.cz/fileadmin/user_upload/Provozni_rad_-_JESTED_Bikepark_2026.pdf",
     mapUrl:null,
     trailCount:2, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The 351 m is the Skalka chairlift's rise on the resort's own lift page (541 m to 892 m), not a measured trail drop. Trail lengths are not published."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 351 m is the Skalka chairlift's rise on the resort's own lift page (541 m to 892 m), not a measured trail drop. Trail lengths are not published. The Steepness fan uses El Masacre Downhill (1.9 km, 316 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"skijested.cz", url:"https://www.skijested.cz/fileadmin/user_upload/Provozni_rad_-_JESTED_Bikepark_2026.pdf"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Je%C5%A1t%C4%9Bd"},
-      {label:"skijested.cz", url:"https://www.skijested.cz/en/ski-resort/resort/chairlift-skalka"}
+      {label:"skijested.cz", url:"https://www.skijested.cz/en/ski-resort/resort/chairlift-skalka"},
+      {label:"trailforks.com (El Masacre Downhill)", url:"https://www.trailforks.com/trails/el-masacre-downhill/"}
     ] },
 
   { id:35, province:'CZ', slug:'kouty-bike-park',
@@ -3828,7 +3837,7 @@ const PARKS = [
   { id:36, province:'CZ', slug:'trail-park-dolni-morava',
     name:{en:"Trail Park Dolní Morava"},
     city:{en:"Dolní Morava, Pardubice Region (Pardubický kraj), Králický Sněžník"},
-    coords:[50.1225, 16.7994], vertM:369, vertFt:1211, vertEst:true, vertKind:'lift', liftBaseM:750, liftTopM:1119, trailsLabel:"7",
+    coords:[50.1225, 16.7994], vertM:369, vertFt:1211, vertEst:true, vertKind:'lift', trailRunKm:2, trailDropM:350, trailName:{en:"Downhill"}, liftBaseM:750, liftTopM:1119, trailsLabel:"7",
     season:{en:"—"},
     lift:{en:"Sněžník chairlift (summer chairlift)"},
     badges:[],
@@ -3836,8 +3845,8 @@ const PARKS = [
     url:"https://www.dolnimorava.cz/en/trail-park",
     mapUrl:"https://www.dolnimorava.cz/data/filemanager/mapy/L%C3%89TO%202026/Mapa%20TP%20CZ_page-0001.jpg",
     trailCount:7, trailKm:30.8, trailKmEst:true,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the 369 m the Sněžník chairlift climbs, from the resort's own summer chairlift page (750 m to 1,119 m per lift-world.info). Summer 2026 dates are on a separate chairlift page that was not loaded. The lift name is from the podnikatel.cz price table. The km figure is the sum of the listed trails (VisitCzechia says 30+ km). At the last check the finishing section of the blue and green trails was closed for surface repairs and the Specialized Enduro Trail was partly restricted."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the 369 m the Sněžník chairlift climbs, from the resort's own summer chairlift page (750 m to 1,119 m per lift-world.info). Summer 2026 dates are on a separate chairlift page that was not loaded. The lift name is from the podnikatel.cz price table. The km figure is the sum of the listed trails (VisitCzechia says 30+ km). At the last check the finishing section of the blue and green trails was closed for surface repairs and the Specialized Enduro Trail was partly restricted. The Steepness fan uses the Downhill trail (2 km, 350 m on the park's page)."},
     sources:[
       {label:"dolnimorava.cz", url:"https://www.dolnimorava.cz/en/trail-park"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-us/news/2025/04/n-mtb-in-the-olomouc-region"},
@@ -3849,7 +3858,7 @@ const PARKS = [
   { id:37, province:'CZ', slug:'trail-park-klinovec',
     name:{en:"Trail Park Klínovec"},
     city:{en:"Jáchymov / Loučná pod Klínovcem, Karlovy Vary Region (Karlovarský kraj), Ore Mountains (Krušné hory)"},
-    coords:[50.3961, 12.9678], vertM:458, vertFt:1503, vertEst:true, vertKind:'lift', liftBaseM:776, liftTopM:1234, trailsLabel:"24 km",
+    coords:[50.3961, 12.9678], vertM:458, vertFt:1503, vertEst:true, vertKind:'lift', trailRunKm:10.1, trailDropM:452, trailName:{en:"Azur"}, liftBaseM:776, liftTopM:1234, trailsLabel:"24 km",
     season:{en:"—"},
     lift:{en:"Mapy.com Express (A) cable car (VisitCzechia names the four-seat 'Prima Express') with bike-and-lift and trail park tickets"},
     badges:["gravitycard"],
@@ -3857,15 +3866,16 @@ const PARKS = [
     url:"https://klinovec.cz/en/price-list-summer/",
     mapUrl:null,
     trailCount:null, trailKm:24, trailKmEst:false,
-    conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is an estimate: the Mapy.com Express chairlift's top minus base station heights from lift-world.info (776 m to 1,234 m). Sources disagree: skiresort.com gives 481 m (its figure for the whole ski area) and a 2014 Czech TV report 281 m. The dedicated site trailpark.cz could not be loaded (its server timed out again on 13 December, after access to it was allowed). Trail count and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Mapy.com Express chairlift's top minus base station heights from lift-world.info (776 m to 1,234 m). Sources disagree: skiresort.com gives 481 m (its figure for the whole ski area) and a 2014 Czech TV report 281 m. The dedicated site trailpark.cz could not be loaded (its server timed out again on 13 December, after access to it was allowed). Trail count and 2026 dates not confirmed (the price list covers the summer 2026 season without dates). The km figure is from VisitCzechia. The Steepness fan uses Azur (10.1 km, 452 m from start to end, Trailforks trail page), with about 55 m of climbing along the way."},
     sources:[
       {label:"klinovec.cz", url:"https://klinovec.cz/en/price-list-summer/"},
       {label:"visitczechia.com", url:"https://www.visitczechia.com/en-US/Things-to-Do/Places/Summer-Sports/Cycling/s-trail-parks-ore-mountains"},
       {label:"podnikatel.cz", url:"https://www.podnikatel.cz/clanky/den-na-ceskych-horach-2026-horske-arealy-masivne-investuji-do-leta/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/gravity-card-2027/"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Kl%C3%ADnovec"},
-      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/17319/datas.htm"}
+      {label:"lift-world.info", url:"https://lift-world.info/en/lifts/17319/datas.htm"},
+      {label:"trailforks.com (Azur)", url:"https://www.trailforks.com/trails/azur/"}
     ] },
 
   { id:38, province:'CZ', slug:'spindl-bike-park',
@@ -3893,7 +3903,7 @@ const PARKS = [
   { id:242, province:'CZ', slug:'trailpark-plesivec',
     name:{en:"TrailPark Plešivec"},
     city:{en:"Abertamy / Merklín, Karlovy Vary Region (Karlovarský kraj), Ore Mountains (Krušné hory)"},
-    coords:[50.3500, 12.8400], vertM:291, vertFt:955, vertEst:false, vertKind:'trail', trailsLabel:"8",
+    coords:[50.3500, 12.8400], vertM:291, vertFt:955, vertEst:false, vertKind:'trail', trailRunKm:2.2, liftBaseM:707, liftTopM:1013, trailsLabel:"8",
     season:{en:"Opened 1 May 2026; weekends 10:00–17:00 in May, more days in summer; trails open only while the lift runs"},
     lift:{en:"Pstruží detachable four-seat chairlift (1,400 m); bikes hang on rear carriers on every second chair"},
     badges:['new'],
@@ -3901,19 +3911,20 @@ const PARKS = [
     url:"https://www.plesivec.cz/leto/trailpark-plesivec/",
     mapUrl:null,
     trailCount:8, trailKm:15, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is the published drop of the longest descent, Jelena Extreme (291 m). The whole lift spans about 319 m (707–1,026 m, skiresort.com). Daily summer hours for 2027 are not posted yet."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is the biggest published drop, Jelena Extreme (291 m); Helen is the longest trail at 5.5 km. The whole lift spans 306 m (707–1,013 m on skiresort.com in December 2026). Daily summer hours for 2027 are not posted yet. Jelena Extreme is 2.2 km long on the resort's page (Trailforks maps 1.7 km). Station heights are the Pstruží chairlift's (707 to 1,013 m) from skiresort.com."},
     sources:[
       {label:"plesivec.cz", url:"https://www.plesivec.cz/leto/trailpark-plesivec/"},
       {label:"plesivec.cz (prices)", url:"https://www.plesivec.cz/leto/cenik-leto/"},
       {label:"mtb-news.de forum", url:"https://www.mtb-news.de/forum/posts/20522624/"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/plesivec-abertamy/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/plesivec-abertamy/"},
+      {label:"skiresort.com (Pstruží)", url:"https://www.skiresort.com/en/ski-resort/plesivec-abertamy/ski-lifts/l100545/"}
     ] },
 
   { id:243, province:'CZ', slug:'bikepark-bila',
     name:{en:"Bikepark Bílá (Single Trails Bílá)"},
     city:{en:"Bílá, Moravian-Silesian Region (Moravskoslezský kraj), Beskydy"},
-    coords:[49.4430, 18.4520], vertM:229, vertFt:751, vertEst:true, vertKind:'lift', liftBaseM:544, liftTopM:773, trailsLabel:"2",
+    coords:[49.4430, 18.4520], vertM:229, vertFt:751, vertEst:true, vertKind:'lift', trailRunKm:2.7, trailDropM:224, trailName:{en:"Refresh Trail"}, liftBaseM:544, liftTopM:773, trailsLabel:"2",
     season:{en:"May–June Fri–Sun 9:00–17:00, daily in the school holidays (no 2026 dates on the page)"},
     lift:{en:"Zbojník six-seat chairlift (new in 2024); bikes ride free, staff hang them on the chair"},
     badges:[],
@@ -3921,17 +3932,18 @@ const PARKS = [
     url:"https://www.skibila.cz/leto/bikepark/",
     mapUrl:null,
     trailCount:2, trailKm:5.5, trailKmEst:true,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The vertical is an estimate: the Zbojník chairlift's top minus base station heights (544 m to 773 m, skiresort.com). Trail length adds the two trails and the 0.4 km connector. One tourism page still says the lift is closed for construction, which predates the 2024 chairlift. 2026 bike park dates are not on the official page."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Zbojník chairlift's top minus base station heights (544 m to 773 m, skiresort.com). Trail length adds the two trails and the 0.4 km connector. One tourism page still says the lift is closed for construction, which predates the 2024 chairlift. 2026 bike park dates are not on the official page. The Steepness fan uses Refresh Trail (2.7 km, 224 m from start to end, Trailforks trail page); the resort calls it 3 km."},
     sources:[
       {label:"skibila.cz", url:"https://www.skibila.cz/leto/bikepark/"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/bila/ski-lifts/l112507/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/bila/ski-lifts/l112507/"},
+      {label:"trailforks.com (Refresh Trail)", url:"https://www.trailforks.com/trails/refresh-trail/"}
     ] },
 
   { id:244, province:'CZ', slug:'bikepark-ricky',
     name:{en:"Bikepark Říčky v Orlických horách"},
     city:{en:"Říčky v Orlických horách, Hradec Králové Region (Královéhradecký kraj), Orlické hory"},
-    coords:[50.2120, 16.4680], vertM:245, vertFt:804, vertEst:true, vertKind:'lift', liftBaseM:747, liftTopM:992, trailsLabel:"3",
+    coords:[50.2120, 16.4680], vertM:245, vertFt:804, vertEst:true, vertKind:'lift', trailRunKm:2.3, trailDropM:219, trailName:{en:"Červený"}, liftBaseM:747, liftTopM:992, trailsLabel:"3",
     season:{en:"July–August, 9:00–17:00"},
     lift:{en:"Zakletý vrch six-seat chairlift carries riders and bikes"},
     badges:[],
@@ -3939,12 +3951,13 @@ const PARKS = [
     url:"https://www.kudyznudy.cz/aktivity/bikepark-ricky-v-orlickych-horach",
     mapUrl:null,
     trailCount:3, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The vertical is an estimate: the Zakletý vrch chairlift's top minus base station heights (747 m to 992 m, skiresort.com). The operator's own site has no summer page, so details come from the national tourism portal. Lengths of the black and blue trails are not published."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is an estimate: the Zakletý vrch chairlift's top minus base station heights (747 m to 992 m, skiresort.com). The operator's own site has no summer page, so details come from the national tourism portal. Lengths of the black and blue trails are not published. The Steepness fan uses Červený (2.3 km, 219 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"kudyznudy.cz", url:"https://www.kudyznudy.cz/aktivity/bikepark-ricky-v-orlickych-horach"},
       {label:"skiricky.cz", url:"https://www.skiricky.cz/"},
-      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/ricky-v-orlickych-horach/ski-lifts/l107945/"}
+      {label:"skiresort.com", url:"https://www.skiresort.com/en/ski-resort/ricky-v-orlickych-horach/ski-lifts/l107945/"},
+      {label:"trailforks.com (Červený)", url:"https://www.trailforks.com/trails/erveny-104975/"}
     ] },
 
   { id:245, province:'CZ', slug:'bikepark-polevsko',
@@ -3969,7 +3982,7 @@ const PARKS = [
   { id:255, province:'CZ', slug:'heipark-tosovice',
     name:{en:"Heipark Tošovice"},
     city:{en:"Tošovice, Moravian-Silesian Region (Oderské vrchy)"},
-    coords:[49.6932, 17.8390], vertM:null, vertFt:null, vertEst:false, trailsLabel:"—",
+    coords:[49.6932, 17.8390], vertM:null, vertFt:null, vertEst:false, trailRunKm:1.6, trailDropM:71, trailName:{en:"Shredik"}, trailsLabel:"—",
     season:{en:"From 27 March 2026 (partly open); Friday–Sunday 09:00–16:00 per a listing, Thursday–Sunday per the old resort site"},
     lift:{en:"Ski-area bike-park lift (type not confirmed); single rides and 2-hour passes sold"},
     badges:[],
@@ -3977,12 +3990,13 @@ const PARKS = [
     url:"https://www.heipark.cz/bikepark",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The current site describes the park as gravity downhill and names trails but does not name the lift or give trail counts, lengths or a vertical; the bike-lift ticket prices and hours come from the old resort site and a third-party listing (undated). A skiresort.info lift listing gives a T-bar with a 50 m rise, so the vertical is probably small. No easyLOOP mention was found; the operator's pin on the easyLOOP system's map is the only link."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The current site describes the park as gravity downhill and names trails but does not name the lift or give trail counts, lengths or a vertical; the bike-lift ticket prices and hours come from the old resort site and a third-party listing (undated). A skiresort.info lift listing gives a T-bar with a 50 m rise, so the vertical is probably small. No easyLOOP mention was found; the operator's pin on the easyLOOP system's map is the only link. The Steepness fan uses Shredik (1.6 km, 71 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"heipark.cz", url:"https://www.heipark.cz/bikepark"},
       {label:"heipark-old.spaneco.com (prices)", url:"https://www.heipark-old.spaneco.com/en/leto/cenik.php"},
-      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"}
+      {label:"easyloopsystem.at (bike park map)", url:"https://www.easyloopsystem.at/en/"},
+      {label:"trailforks.com (Shredik)", url:"https://www.trailforks.com/trails/shredik/"}
     ] },
 
   { id:267, province:'CZ', slug:'bike-park-opalena',
@@ -5215,7 +5229,7 @@ const PARKS = [
   { id:94, province:'DE', slug:'bikepark-hindelang',
     name:{en:"Bikepark Hindelang (Hornbahn)"},
     city:{en:"Bad Hindelang, Bavaria (Allgäu Alps)"},
-    coords:[47.4888, 10.3638], vertM:523, vertFt:1716, vertEst:false, vertKind:'pub', trailsLabel:"2",
+    coords:[47.4888, 10.3638], vertM:523, vertFt:1716, vertEst:false, vertKind:'pub', trailRunKm:2.1, trailDropM:455, trailName:{en:"Black Course"}, liftBaseM:798, liftTopM:1314, trailsLabel:"2",
     season:{en:"—"},
     lift:{en:"Hornbahn Hindelang gondola (cabins for up to three riders with bikes)"},
     badges:[],
@@ -5223,8 +5237,8 @@ const PARKS = [
     url:"https://www.hornbahn-hindelang.de/bikepark-allgaeu/",
     mapUrl:null,
     trailCount:2, trailKm:9, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The park confirms the two main descents and that the gondola carries bikes to 1,320 m, but the 523 m vertical and the 9 km total come from alpen-guide, not the park."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The park confirms the two main descents and that the gondola carries bikes to 1,320 m, but the 523 m vertical and the 9 km total come from alpen-guide, not the park. Station heights are from the Hornbahn's technical data (798 to 1,314 m, a 516 m rise, not 523 m). The Steepness fan uses the Black Course (2.1 km, 1,310 to 855 m, Trailforks trail page)."},
     sources:[
       {label:"hornbahn-hindelang.de", url:"https://www.hornbahn-hindelang.de/bikepark-allgaeu/"},
       {label:"alpen-guide.de", url:"https://www.alpen-guide.de/reisefuehrer/poi/bike-park-bad-hindelang"},
@@ -5232,13 +5246,15 @@ const PARKS = [
       {label:"bavaria.travel", url:"https://bavaria.travel/stories/roadbook-vintage-car-allgaeu/"},
       {label:"newmen-components.de", url:"https://www.newmen-components.de/Imprint"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/hausbesuch-propain"},
-      {label:"sixpack-racing.com", url:"https://www.sixpack-racing.com/en-GB/imprint"}
+      {label:"sixpack-racing.com", url:"https://www.sixpack-racing.com/en-GB/imprint"},
+      {label:"hornbahn-hindelang.de (lift data)", url:"https://www.hornbahn-hindelang.de/infos/technische-daten.html"},
+      {label:"trailforks.com (Black Course)", url:"https://www.trailforks.com/trails/black-course-bikepark-hindelang/"}
     ] },
 
   { id:95, province:'DE', slug:'bikepark-todtnau',
     name:{en:"Bikepark Todtnau"},
     city:{en:"Todtnau, Baden-Württemberg (Southern Black Forest)"},
-    coords:[47.8294, 7.9488], vertM:450, vertFt:1476, vertEst:false, vertKind:'pub', trailsLabel:"3",
+    coords:[47.8294, 7.9488], vertM:450, vertFt:1476, vertEst:false, vertKind:'pub', liftBaseM:662, liftTopM:1026, trailsLabel:"3",
     season:{en:"28 March – 1 November 2026, daily"},
     lift:{en:"Hasenhorn chairlift"},
     badges:[],
@@ -5246,8 +5262,8 @@ const PARKS = [
     url:"https://2-cycle.com/pages/bikepark-todtnau",
     mapUrl:null,
     trailCount:3, trailKm:7.9, trailKmEst:true,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"Some other sources give a lower vertical (from 364 m); the park gives 450 m for each trail. The 7.9 km is my sum of the three published lengths (2.7, 2.6 and 2.6 km)."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"Some other sources give a lower vertical (from 364 m); the park gives 450 m for each trail. The 7.9 km is my sum of the three published lengths (2.7, 2.6 and 2.6 km). Station heights are the Hasenhorn chairlift's (662 to 1,026 m) from skiresort.com; the 450 m vertical is the park's 'Tiefenmeter' (total descent) and is more than the lift's 364 m rise."},
     sources:[
       {label:"2-cycle.com", url:"https://2-cycle.com/pages/bikepark-todtnau"},
       {label:"schwarzwald-tourismus.info", url:"https://www.schwarzwald-tourismus.info/attraktionen/bikepark-todtnau-8ec9e970c3"},
@@ -5256,7 +5272,8 @@ const PARKS = [
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Sabine_Spitz"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/events/rennen/levin-klausmann-so-war-die-deutsche-downhill-meisterschaft-2026-fuer-mich/"},
       {label:"intend-bc.com", url:"https://www.intend-bc.com/impressum/"},
-      {label:"tune.de", url:"https://www.tune.de/policies/legal-notice"}
+      {label:"tune.de", url:"https://www.tune.de/policies/legal-notice"},
+      {label:"skiresort.com (lift)", url:"https://www.skiresort.com/en/ski-resort/hasenhorn-todtnau/ski-lifts/l92302/"}
     ] },
 
   { id:96, province:'DE', slug:'bikepark-braunlage',
@@ -5308,7 +5325,7 @@ const PARKS = [
   { id:98, province:'DE', slug:'mtb-zone-bikepark-willingen',
     name:{en:"MTB Zone Bikepark Willingen"},
     city:{en:"Willingen (Upland), Hesse (Upland / Sauerland)"},
-    coords:[51.2912, 8.6034], vertM:250, vertFt:820, vertEst:false, vertKind:'pub', trailsLabel:"8",
+    coords:[51.2912, 8.6034], vertM:250, vertFt:820, vertEst:false, vertKind:'pub', trailRunKm:1.6, trailDropM:250, trailName:{en:"Downhill"}, liftBaseM:590, liftTopM:830, trailsLabel:"8",
     season:{en:"April – 8 November 2026, daily"},
     lift:{en:"Ettelsberg gondola (Ettelsberg-Seilbahn) + Köhlerhagen 8-seat chairlift"},
     badges:["wc", "gravitycard"],
@@ -5316,8 +5333,8 @@ const PARKS = [
     url:"https://www.mtbzone-bikepark.com/willingen",
     mapUrl:null,
     trailCount:8, trailKm:15, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is from BIKE magazine (2020), not the park, and the lift names are from MTB-News and BIKE. The park says eight trails, but its menu lists 12 trail pages, practice areas included."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is from BIKE magazine (2020), not the park, and the lift names are from MTB-News and BIKE. The park says eight trails, but its menu lists 12 trail pages, practice areas included. Station heights are the Ettelsberg gondola's (590 to 830 m) from its operator. The Steepness fan uses the Downhill (1.6 km, 250 m on the park's trail page)."},
     sources:[
       {label:"mtbzone-bikepark.com", url:"https://www.mtbzone-bikepark.com/willingen"},
       {label:"mtbzone-bikepark.com", url:"https://mtbzone-bikepark.com/en/willingen/trails/four-cross?rCH=-2"},
@@ -5329,13 +5346,15 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=383158"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/516-bike-festival-willingenhochsauerland-11-juni-13-juni-2004"},
       {label:"continental-tires.com", url:"https://www.continental-tires.com/about-us/our-company/our-portfolio/Two-Wheel-Tires/"},
-      {label:"rohloff.de", url:"https://www.rohloff.de/en/sonderseiten/imprint"}
+      {label:"rohloff.de", url:"https://www.rohloff.de/en/sonderseiten/imprint"},
+      {label:"ettelsberg-seilbahn.de", url:"https://www.ettelsberg-seilbahn.de/seilbahn/hoch-hinaus-mit-der-ettelsberg-seilbahn/"},
+      {label:"mtbzone-bikepark.com (Downhill)", url:"https://www.mtbzone-bikepark.com/willingen/strecken/downhill"}
     ] },
 
   { id:99, province:'DE', slug:'rennsteig-bikearena-steinach',
     name:{en:"Rennsteig Bikearena Steinach (Bikepark Silbersattel)"},
     city:{en:"Steinach, Thuringia (Thuringian Forest / Rennsteig)"},
-    coords:[50.4571, 11.0940], vertM:250, vertFt:820, vertEst:false, vertKind:'pub', trailsLabel:"3",
+    coords:[50.4571, 11.0940], vertM:250, vertFt:820, vertEst:false, vertKind:'pub', liftBaseM:691, liftTopM:842, trailsLabel:"3",
     season:{en:"11 July – October 2026 (36 opening days)"},
     lift:{en:"Doppelmayr 6-seat chairlift with bike carriers (built 2025)"},
     badges:["lim"],
@@ -5343,8 +5362,8 @@ const PARKS = [
     url:"https://www.silbersattel.de/seite/869483/unsere-trails.html",
     mapUrl:null,
     trailCount:3, trailKm:4, trailKmEst:false,
-    conf:'m', checked:'2026-12-13',
-    unconfirmed:{en:"The park's trails page says 4 km in total, but its three listed trails add up to about 3.25 km. Lift details are from schneehoehen.de."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The park's trails page says 4 km in total, but its three listed trails add up to about 3.25 km. Lift details are from schneehoehen.de. Station heights are the Fellbergbahn's (691 to 842 m) from lift-world.info; that 151 m rise is well under the 250 m vertical shown."},
     sources:[
       {label:"silbersattel.de", url:"https://www.silbersattel.de/seite/869483/unsere-trails.html"},
       {label:"silbersattel.de", url:"https://www.silbersattel.de/"},
@@ -5355,13 +5374,14 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=245488"},
       {label:"de.wikipedia.org", url:"https://de.wikipedia.org/wiki/Nina_Hoffmann_(Radsportlerin)"},
-      {label:"mvp.de", url:"https://www.mvp.de/thueringen/entdecken/deutsches-schiefermuseum-steinach-thuer/"}
+      {label:"mvp.de", url:"https://www.mvp.de/thueringen/entdecken/deutsches-schiefermuseum-steinach-thuer/"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/26020/datas.htm"}
     ] },
 
   { id:100, province:'DE', slug:'rocky-mountain-bikepark-samerberg',
     name:{en:"Rocky Mountain Bikepark Samerberg"},
     city:{en:"Samerberg (Grainbach), Bavaria (Chiemgau Alps, Upper Bavaria)"},
-    coords:[47.7697, 12.2354], vertM:220, vertFt:722, vertEst:false, vertKind:'pub', trailsLabel:"2.15 km",
+    coords:[47.7697, 12.2354], vertM:220, vertFt:722, vertEst:false, vertKind:'pub', liftBaseM:715, liftTopM:916, trailsLabel:"2.15 km",
     season:{en:"March – 15 November 2026, lift Tuesday to Sunday"},
     lift:{en:"Hochriesbahn lower section chairlift (Grainbach – middle station at 916 m)"},
     badges:[],
@@ -5369,8 +5389,8 @@ const PARKS = [
     url:"https://www.bikepark-samerberg.de/",
     mapUrl:null,
     trailCount:null, trailKm:2.15, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The park has not said what changes for 2027. Its page quotes a 20% gradient without saying whether that is an average or a peak."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The park has not said what changes for 2027. Its page quotes a 20% gradient without saying whether that is an average or a peak. Station heights are the chairlift's lower section (Grainbach 715 m to Ebenwald 916 m, where the bike trails start) from the Hochriesbahn page."},
     sources:[
       {label:"bikepark-samerberg.de", url:"https://www.bikepark-samerberg.de/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-samerberg-saisonverlaengerung/"},
@@ -5379,13 +5399,14 @@ const PARKS = [
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
       {label:"bikepark-samerberg.de (park page)", url:"https://www.bikepark-samerberg.de/bikepark"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-samerberg-im-grossen-vergleichstest/"},
-      {label:"syntace.de", url:"https://www.syntace.de/policies/legal-notice"}
+      {label:"syntace.de", url:"https://www.syntace.de/policies/legal-notice"},
+      {label:"hochriesbahn.de", url:"https://www.hochriesbahn.de/service-information/bahnen/sesselbahn"}
     ] },
 
   { id:101, province:'DE', slug:'green-hill-bikepark',
     name:{en:"Green Hill Bikepark"},
     city:{en:"Schmallenberg-Gellinghausen, North Rhine-Westphalia (Sauerland)"},
-    coords:[51.2400, 8.3600], vertM:200, vertFt:656, vertEst:false, vertKind:'pub', trailsLabel:"11",
+    coords:[51.2400, 8.3600], vertM:200, vertFt:656, vertEst:false, vertKind:'pub', trailRunKm:2.9, trailDropM:182, trailName:{en:"Moose Cruise"}, trailsLabel:"11",
     season:{en:"Spring – 8 November 2026, Friday to Sunday"},
     lift:{en:"Two parallel drag lifts (easyLOOP T-bar per the tourism listing)"},
     badges:["surf", "lim", "loop"],
@@ -5393,8 +5414,8 @@ const PARKS = [
     url:"https://www.greenhill-bikepark.de/",
     mapUrl:null,
     trailCount:11, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The park's page gives 11 trails and two parallel lifts; the lift type and the vertical come from a tourism listing and a 2022 article."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The park's page gives 11 trails and two parallel lifts; the lift type and the vertical come from a tourism listing and a 2022 article. The Steepness fan uses Moose Cruise (2.9 km, 182 m from start to end, Trailforks trail page), with about 40 m of climbing along the way."},
     sources:[
       {label:"greenhill-bikepark.de", url:"https://www.greenhill-bikepark.de/"},
       {label:"sauerland.com", url:"https://www.sauerland.com/en/neusta-pois/green-hill-bike-park"},
@@ -5402,13 +5423,14 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"greenhill-bikepark.de (bike park)", url:"https://greenhill-bikepark.de/bikepark/"},
-      {label:"continental-tires.com", url:"https://www.continental-tires.com/about-us/our-company/our-portfolio/Two-Wheel-Tires/"}
+      {label:"continental-tires.com", url:"https://www.continental-tires.com/about-us/our-company/our-portfolio/Two-Wheel-Tires/"},
+      {label:"trailforks.com (Moose Cruise)", url:"https://www.trailforks.com/trails/moose-cruise/"}
     ] },
 
   { id:102, province:'DE', slug:'scott-bikepark-oberammergau',
     name:{en:"SCOTT Bikepark Oberammergau"},
     city:{en:"Oberammergau, Bavaria (Ammergau Alps, Upper Bavaria)"},
-    coords:[47.5986, 11.0489], vertM:200, vertFt:656, vertEst:false, vertKind:'pub', trailsLabel:"6",
+    coords:[47.5986, 11.0489], vertM:200, vertFt:656, vertEst:false, vertKind:'pub', trailRunKm:2, trailDropM:190, trailName:{en:"Flowtrail"}, trailsLabel:"6",
     season:{en:"April – 15 November 2026, mainly weekends (weekdays vary)"},
     lift:{en:"Two drag lifts (Schlepplifte) with easyLOOP"},
     badges:["surf", "lim", "loop"],
@@ -5416,8 +5438,8 @@ const PARKS = [
     url:"http://www.bikepark-oberammergau.de/",
     mapUrl:null,
     trailCount:6, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"ammergauer-alpen.de says 7 trails; the park's menu shows 6 plus a rookie course."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"ammergauer-alpen.de says 7 trails; the park's menu shows 6 plus a rookie course. The Steepness fan uses the Flowtrail, the longest trail (2 km, 190 m on the park's trail page)."},
     sources:[
       {label:"bikepark-oberammergau.de", url:"http://www.bikepark-oberammergau.de/"},
       {label:"ammergauer-alpen.de", url:"https://www.ammergauer-alpen.de/en/poi/scott-bikepark-oberammergau"},
@@ -5425,7 +5447,8 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
       {label:"bikepark-oberammergau.de", url:"https://www.bikepark-oberammergau.de/bikeparkpreise/"},
-      {label:"ammergauer-alpen.de", url:"https://www.ammergauer-alpen.de/en/passionsspiele-oberammergau"}
+      {label:"ammergauer-alpen.de", url:"https://www.ammergauer-alpen.de/en/passionsspiele-oberammergau"},
+      {label:"bikepark-oberammergau.de (trails)", url:"https://www.bikepark-oberammergau.de/trails/"}
     ] },
 
   { id:103, province:'DE', slug:'the-mother-bikepark-winterberg',
@@ -5454,7 +5477,7 @@ const PARKS = [
   { id:104, province:'DE', slug:'msb-x-trail-bikepark-st-andreasberg',
     name:{en:"MSB-X-Trail Bikepark St. Andreasberg"},
     city:{en:"Sankt Andreasberg (Braunlage), Lower Saxony (Harz)"},
-    coords:[51.7077, 10.5234], vertM:180, vertFt:591, vertEst:false, vertKind:'pub', trailsLabel:"—",
+    coords:[51.7077, 10.5234], vertM:180, vertFt:591, vertEst:false, vertKind:'pub', trailRunKm:1.39, trailDropM:99, trailName:{en:"MSB-X Enduro"}, trailsLabel:"—",
     season:{en:"Late March – 1 November 2026"},
     lift:{en:"Chairlift(s) on the Matthias-Schmidt-Berg, operated by Alberti-Lift (BIKE 2019: two chairlifts)"},
     badges:[],
@@ -5462,15 +5485,16 @@ const PARKS = [
     url:"https://www.bikepark-andreasberg.de/",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The park does not publish a trail count (BIKE said 6 in 2019). Its page says 'Seilbahn' without naming the lift type; chairlift is from harzinfo and BIKE."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The park does not publish a trail count (BIKE said 6 in 2019). Its page says 'Seilbahn' without naming the lift type; chairlift is from harzinfo and BIKE. The Steepness fan uses MSB-X Enduro (1.39 km, 99 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"bikepark-andreasberg.de", url:"https://www.bikepark-andreasberg.de/"},
       {label:"harzinfo.de", url:"https://www.harzinfo.de/en/experiences/poi/msb-x-trail-bikepark-st-andreasberg"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikeparks-in-deutschland-top-25-mtb-adressen/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikepark-saisonfinale-2026-closing-termine-partys/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Samson_Pit"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Samson_Pit"},
+      {label:"trailforks.com (MSB-X Enduro)", url:"https://www.trailforks.com/trails/msbx-enduro/"}
     ] },
 
   { id:105, province:'DE', slug:'racepark-schulenberg',
@@ -5503,7 +5527,7 @@ const PARKS = [
   { id:106, province:'DE', slug:'bikepark-albstadt',
     name:{en:"Bikepark Albstadt"},
     city:{en:"Albstadt-Tailfingen, Baden-Württemberg (Swabian Jura)"},
-    coords:[48.2539, 9.0308], vertM:140, vertFt:459, vertEst:false, vertKind:'trail', trailRunKm:1.61, trailsLabel:"8",
+    coords:[48.2539, 9.0308], vertM:140, vertFt:459, vertEst:false, vertKind:'trail', liftBaseM:810, liftTopM:935, trailRunKm:1.61, trailsLabel:"8",
     season:{en:"Late March – 1 November 2026, weekends and holidays (plus Fridays and bridge days May–September)"},
     lift:{en:"T-bar (per BIKE 2019; official site mentions a lift without naming its type)"},
     badges:["surf", "lim", "loop"],
@@ -5511,8 +5535,8 @@ const PARKS = [
     url:"https://www.bikepark-albstadt.de/",
     mapUrl:null,
     trailCount:8, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-23',
-    unconfirmed:{en:"The homepage says 5 trails; the trail page and the 2027 flyer list 8, which is the count shown. The T-bar is from a secondary source, and the easyLOOP badge rests on easyLOOP's park map: the park's site does not mention it."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The homepage says 5 trails; the trail page and the 2027 flyer list 8, which is the count shown. The T-bar is from a secondary source, and the easyLOOP badge rests on easyLOOP's park map: the park's site does not mention it. Station heights are the Skilift am Schloßberg's (810 to 935 m) from skiresort.com."},
     sources:[
       {label:"bikepark-albstadt.de", url:"https://www.bikepark-albstadt.de/"},
       {label:"bikepark-albstadt.de", url:"https://bikepark-albstadt.de/strecken/"},
@@ -5523,7 +5547,8 @@ const PARKS = [
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Marcus_Klausmann"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/send-it-deutschland-ride-mit-steffi-und-tobi-teil-4-rekordmeister-zeit-zu-besuch-bei-dh-ikone-marcus-klausmann"},
       {label:"magura.com", url:"https://magura.com/legal-notice/"},
-      {label:"reverse-components.com", url:"https://www.reverse-components.com/de/content/impressum"}
+      {label:"reverse-components.com", url:"https://www.reverse-components.com/de/content/impressum"},
+      {label:"skiresort.com (lift)", url:"https://www.skiresort.com/en/ski-resort/schlossberg-albstadt-tailfingen/ski-lifts/l95861/"}
     ] },
 
   { id:107, province:'DE', slug:'bikepark-hahnenklee',
@@ -5552,7 +5577,7 @@ const PARKS = [
   { id:108, province:'DE', slug:'trailpark-erbeskopf',
     name:{en:"Trailpark Erbeskopf"},
     city:{en:"Hilscheid (Morbach area), Rhineland-Palatinate (Hunsrück)"},
-    coords:[49.7297, 7.0897], vertM:140, vertFt:459, vertEst:false, vertKind:'pub', trailsLabel:"—",
+    coords:[49.7297, 7.0897], vertM:140, vertFt:459, vertEst:false, vertKind:'pub', trailRunKm:1.16, trailDropM:108, trailName:{en:"Blue Viper"}, trailsLabel:"—",
     season:{en:"Spring – 15 November 2026, Saturdays and Sundays"},
     lift:{en:"T-bar (per BIKE 2019)"},
     badges:["surf", "lim", "loop"],
@@ -5560,20 +5585,21 @@ const PARKS = [
     url:"https://www.trailpark-erbeskopf.de/",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The park's homepage does not state the lift type, trails or vertical, and the easyLOOP badge rests on easyLOOP's park map."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The park's homepage does not state the lift type, trails or vertical, and the easyLOOP badge rests on easyLOOP's park map. The Steepness fan uses Blue Viper (1.16 km, 108 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"trailpark-erbeskopf.de", url:"https://www.trailpark-erbeskopf.de/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikeparks-in-deutschland-top-25-mtb-adressen/"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Erbeskopf"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Hunsr%C3%BCck-Hochwald_National_Park"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Hunsr%C3%BCck-Hochwald_National_Park"},
+      {label:"trailforks.com (Blue Viper)", url:"https://www.trailforks.com/trails/blue-viper-456471/"}
     ] },
 
   { id:109, province:'DE', slug:'bikepark-osternohe',
     name:{en:"Bikepark Osternohe"},
     city:{en:"Schnaittach-Osternohe, Bavaria (Franconian Switzerland / Nürnberger Land)"},
-    coords:[49.5847, 11.3811], vertM:136, vertFt:446, vertEst:false, vertKind:'pub', trailsLabel:"6",
+    coords:[49.5847, 11.3811], vertM:136, vertFt:446, vertEst:false, vertKind:'pub', trailRunKm:1.07, trailDropM:132, trailName:{en:"Blue Line"}, trailsLabel:"6",
     season:{en:"April – 1 November 2026, weekends, plus winter days when conditions allow"},
     lift:{en:"Drag lift (Schlepplift) at the Schlossberg"},
     badges:["surf", "loop"],
@@ -5581,20 +5607,21 @@ const PARKS = [
     url:"https://www.bikepark-osternohe.de/",
     mapUrl:null,
     trailCount:6, trailKm:6.5, trailKmEst:true,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The 6.5 km is my sum of published trail lengths. The lift type is from Wikipedia and the site's keywords, and the easyLOOP badge rests on easyLOOP's park map: the park's site does not mention it."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 6.5 km is my sum of published trail lengths. The lift type is from Wikipedia and the site's keywords, and the easyLOOP badge rests on easyLOOP's park map: the park's site does not mention it. The Steepness fan uses Blue Line (1.07 km, 132 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"bikepark-osternohe.de", url:"https://www.bikepark-osternohe.de/"},
       {label:"de.wikipedia.org", url:"https://de.wikipedia.org/wiki/Osternohe"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
-      {label:"yt-industries.com", url:"https://www.yt-industries.com/Imprint/"}
+      {label:"yt-industries.com", url:"https://www.yt-industries.com/Imprint/"},
+      {label:"trailforks.com (Blue Line)", url:"https://www.trailforks.com/trails/blue-line-556803/"}
     ] },
 
   { id:110, province:'DE', slug:'bikewelt-schoneck',
     name:{en:"Bikewelt Schöneck"},
     city:{en:"Schöneck/Vogtl., Saxony (Vogtland)"},
-    coords:[50.3881, 12.3449], vertM:130, vertFt:427, vertEst:false, vertKind:'pub', trailsLabel:"—",
+    coords:[50.3881, 12.3449], vertM:130, vertFt:427, vertEst:false, vertKind:'pub', trailRunKm:1.01, trailDropM:113, trailName:{en:"Erich Popp Flowtrail"}, trailsLabel:"—",
     season:{en:"April – 25 October 2026, lift mainly on weekends"},
     lift:{en:"Chairlift with bike transport (Schönecker Bergbahnen)"},
     badges:["lim"],
@@ -5602,8 +5629,8 @@ const PARKS = [
     url:"https://schoeneck-vogtland.de/bike-und-wanderwelt/bikepark",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The trail count is from older BIKE articles (2016: 4 routes)."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The trail count is from older BIKE articles (2016: 4 routes). The Steepness fan uses Erich Popp Flowtrail (1.01 km, 113 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"schoeneck-vogtland.de", url:"https://schoeneck-vogtland.de/bike-und-wanderwelt/bikepark"},
       {label:"schoeneck-vogtland.de", url:"https://schoeneck-vogtland.de/sommer/radfahren/bikepark/oeffnungszeiten"},
@@ -5612,13 +5639,14 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"enduro-mtb.com", url:"https://enduro-mtb.com/racereport-die-deutsche-enduro-meisterschaft-2014-im-vogtland/"},
       {label:"enduro-mtb.com", url:"https://enduro-mtb.com/enduro-dm-finale-schoeneck-c-textor-und-r-richter-siegreich/"},
-      {label:"de.wikivoyage.org", url:"https://de.wikivoyage.org/wiki/Sch%C3%B6neck"}
+      {label:"de.wikivoyage.org", url:"https://de.wikivoyage.org/wiki/Sch%C3%B6neck"},
+      {label:"trailforks.com (Erich Popp Flowtrail)", url:"https://www.trailforks.com/trails/erich-popp-flowtrail/"}
     ] },
 
   { id:111, province:'DE', slug:'black-mountain-bikepark-elstra',
     name:{en:"Black Mountain Bikepark Elstra"},
     city:{en:"Elstra (Talpenberg), Saxony (Upper Lusatia, near Bautzen)"},
-    coords:[51.2169, 14.1176], vertM:125, vertFt:410, vertEst:false, vertKind:'pub', trailsLabel:"5",
+    coords:[51.2169, 14.1176], vertM:125, vertFt:410, vertEst:false, vertKind:'pub', trailRunKm:1.5, trailDropM:110, trailName:{en:"Flowline"}, trailsLabel:"5",
     season:{en:"April or May – 15 November 2026, Saturdays, Sundays and holidays"},
     lift:{en:"Drag lift (Schlepplift)"},
     badges:["surf", "lim", "loop"],
@@ -5626,8 +5654,8 @@ const PARKS = [
     url:"https://www.black-mountain-bikepark.de/",
     mapUrl:null,
     trailCount:5, trailKm:5.45, trailKmEst:true,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The 5.45 km is my sum of published trail lengths. The easyLOOP badge rests on easyLOOP's park map; the park's site only calls it a drag lift."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 5.45 km is my sum of published trail lengths. The easyLOOP badge rests on easyLOOP's park map; the park's site only calls it a drag lift. The Steepness fan uses the Flowline, the longest trail (1.5 km, 110 m)."},
     sources:[
       {label:"black-mountain-bikepark.de", url:"https://www.black-mountain-bikepark.de/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
@@ -5640,7 +5668,7 @@ const PARKS = [
   { id:112, province:'DE', slug:'bikepark-beerfelden',
     name:{en:"Bikepark Beerfelden"},
     city:{en:"Oberzent-Beerfelden, Hesse (Odenwald)"},
-    coords:[49.5638, 8.9883], vertM:120, vertFt:394, vertEst:false, vertKind:'pub', trailsLabel:"7",
+    coords:[49.5638, 8.9883], vertM:120, vertFt:394, vertEst:false, vertKind:'pub', liftBaseM:430, liftTopM:520, trailsLabel:"7",
     season:{en:"Spring – 1 November 2026, Friday to Sunday and holidays (Thursdays in August), plus selected winter days"},
     lift:{en:"T-bar (per BIKE 2019)"},
     badges:["surf", "lim"],
@@ -5648,21 +5676,22 @@ const PARKS = [
     url:"https://www.bikepark-beerfelden.de/",
     mapUrl:"https://www.bikepark-beerfelden.de/images/bikepark/streckenplan-gross.jpg",
     trailCount:7, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The lift type and vertical are from BIKE magazine (2019)."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The lift type and vertical are from BIKE magazine (2019). Station heights are the Beerfelden T-bar's (430 to 520 m) from lift-world.info; that 90 m rise is less than the 120 m the park gives for its trails."},
     sources:[
       {label:"bikepark-beerfelden.de", url:"https://www.bikepark-beerfelden.de/"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikeparks-in-deutschland-top-25-mtb-adressen/"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Beerfelden"},
-      {label:"rotwild.com", url:"https://www.rotwild.com/en/company"}
+      {label:"rotwild.com", url:"https://www.rotwild.com/en/company"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/4606/datas.htm"}
     ] },
 
   { id:113, province:'DE', slug:'miro-bikepark-lenggries',
     name:{en:"MIRO Bikepark Lenggries"},
     city:{en:"Lenggries, Bavaria (Brauneck, Tölzer Land)"},
-    coords:[47.6761, 11.5552], vertM:120, vertFt:394, vertEst:false, vertKind:'pub', trailsLabel:"—",
+    coords:[47.6761, 11.5552], vertM:120, vertFt:394, vertEst:false, vertKind:'pub', trailRunKm:0.7, trailDropM:114, trailName:{en:"Downhill"}, trailsLabel:"—",
     season:{en:"Late April or May – mid-October 2026, weekends (next season from May 2027)"},
     lift:{en:"Drag lift with easyLOOP bike system"},
     badges:["surf", "lim", "loop"],
@@ -5670,15 +5699,16 @@ const PARKS = [
     url:"https://www.bikepark-lenggries.com/",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The homepage gives no trail count (BIKE said 8 in 2019)."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The homepage gives no trail count (BIKE said 8 in 2019). The Steepness fan uses Downhill (0.7 km, 114 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"bikepark-lenggries.com", url:"https://www.bikepark-lenggries.com/"},
       {label:"alpen-guide.de", url:"https://www.alpen-guide.de/reisefuehrer/poi/bikepark-lenggries"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/?p=367152"},
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/bikeparks-in-deutschland-top-25-mtb-adressen/"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Hilde_Gerg"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Hilde_Gerg"},
+      {label:"trailforks.com (Downhill)", url:"https://www.trailforks.com/trails/downhill/"}
     ] },
 
   { id:114, province:'DE', slug:'lotto-thuringen-bikepark-oberhof',
@@ -5731,7 +5761,7 @@ const PARKS = [
   { id:116, province:'DE', slug:'bikepark-1024-ochsenkopf',
     name:{en:"Bikepark 1024 Ochsenkopf"},
     city:{en:"Warmensteinach (Fleckl) / Bischofsgrün, Bavaria (Fichtelgebirge, Upper Franconia)"},
-    coords:[50.0136, 11.8081], vertM:249, vertFt:817, vertEst:true, vertKind:'lift', trailsLabel:"11",
+    coords:[50.0136, 11.8081], vertM:249, vertFt:817, vertEst:true, vertKind:'lift', trailRunKm:2.9, trailDropM:235, trailName:{en:"fOXtrott"}, trailsLabel:"11",
     season:{en:"28 March – 8 November 2026 (lift summer season; Bikepark 1024 opened 28 August 2026)"},
     lift:{en:"Ochsenkopf Südbahn gondola (new 2024) with external bike racks"},
     badges:["new"],
@@ -5739,8 +5769,8 @@ const PARKS = [
     url:"https://www.bikepark1024.de/",
     mapUrl:null,
     trailCount:11, trailKm:20, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The official 'about 20 km' is more than the 18.2 km sum of the listed trails, which includes the 1.97 km climbing trail. No vertical is published; the longest descents drop about 225 to 235 m. A smaller Bikepark Ochsenkopf existed before the 'new' badge."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The official 'about 20 km' is more than the 18.2 km sum of the listed trails, which includes the 1.97 km climbing trail. No vertical is published; the longest descents drop about 225 to 235 m. A smaller Bikepark Ochsenkopf existed before the 'new' badge. The Steepness fan uses fOXtrott (2.9 km, 235 m on the park's trail page, which puts the gondola stations at 1,010 m and 755 m; other park pages give the base as 770 m or 775 m)."},
     sources:[
       {label:"bikepark1024.de", url:"https://www.bikepark1024.de/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/touren/deutschland/ochsenkopf-auftakt-fuer-den-neuen-bikepark-1024/"},
@@ -5750,13 +5780,14 @@ const PARKS = [
       {label:"bahndampf.de", url:"https://www.bahndampf.de/erlebnisbahnen/deutschland/ochsenkopf-seilbahnen"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/White_Main_Spring"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Cube_Bikes"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Johannes_Fischbach"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Johannes_Fischbach"},
+      {label:"bikepark1024.de (fOXtrott)", url:"https://bikepark1024.de/singletrail-foxtrott/"}
     ] },
 
   { id:117, province:'DE', slug:'bikepark-arber',
     name:{en:"Bikepark Arber"},
     city:{en:"Bayerisch Eisenstein, Bavaria (Bavarian Forest)"},
-    coords:[49.1240, 13.1404], vertM:153, vertFt:502, vertEst:true, vertKind:'lift', trailsLabel:"14",
+    coords:[49.1240, 13.1404], vertM:153, vertFt:502, vertEst:true, vertKind:'lift', trailRunKm:1.2, trailDropM:105, trailName:{en:"South Pacific"}, liftBaseM:1052, liftTopM:1205, trailsLabel:"14",
     season:{en:"May – 8 November 2026, daily"},
     lift:{en:"Easyloop drag lift (lower section) + Sonnenhangbahn 6-seat chairlift with bike clips (from August 2026); 3 lifts listed"},
     badges:["new", "gravitycard", "loop"],
@@ -5764,8 +5795,8 @@ const PARKS = [
     url:"https://www.bikepark-arber.de/",
     mapUrl:"https://bikepark-arber.de/trailmap/",
     trailCount:14, trailKm:null, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The vertical is unclear: the homepage headline says about 950 m, its page description 400 m. The 153 m shown is an estimate from the lift."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The vertical is unclear: the homepage headline says about 950 m, its page description 400 m. The 153 m shown is an estimate from the lift. Station heights are the Sonnenhangbahn's (1,052 to 1,205 m) from lift-world.info. The Steepness fan uses South Pacific, the park's longest trail (1.2 km, 105 m on its trail page)."},
     sources:[
       {label:"bikepark-arber.de", url:"https://www.bikepark-arber.de/"},
       {label:"bikepark-arber.de", url:"https://bikepark-arber.de/trailmap/"},
@@ -5775,13 +5806,14 @@ const PARKS = [
       {label:"mtb-news.de", url:"https://www.mtb-news.de/news/bikepark-oeffnungszeiten-herbst-2026/"},
       {label:"gravity-card.com (bike parks list)", url:"https://www.gravity-card.com/gravity-card-bikeparks/?lang=en"},
       {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/7362/datas.htm"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Great_Arber"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Great_Arber"},
+      {label:"bikepark-arber.de (South Pacific)", url:"https://bikepark-arber.de/trails/red-jumpline-south-pacific/"}
     ] },
 
   { id:118, province:'DE', slug:'bikepark-bodetal',
     name:{en:"Bikepark Bodetal"},
     city:{en:"Thale, Saxony-Anhalt (Harz)"},
-    coords:[51.7353, 11.0181], vertM:244, vertFt:801, vertEst:true, vertKind:'lift', trailsLabel:"6",
+    coords:[51.7353, 11.0181], vertM:244, vertFt:801, vertEst:true, vertKind:'lift', liftBaseM:187, liftTopM:437, trailsLabel:"6",
     season:{en:"March – 1 November 2026, daily (closed for the winter break until 25 December 2026)"},
     lift:{en:"Chairlift to the Rosstrappe"},
     badges:[],
@@ -5789,8 +5821,8 @@ const PARKS = [
     url:"https://www.bikepark-bodetal.de/",
     mapUrl:"https://trailforks.com/region/thale",
     trailCount:6, trailKm:7.6, trailKmEst:false,
-    conf:'v', checked:'2026-12-13',
-    unconfirmed:{en:"The 7.6 km total is from harzinfo, which counts three trails. The park publishes no vertical; the 244 m is an estimate from the chairlift."},
+    conf:'v', checked:'2026-12-24',
+    unconfirmed:{en:"The 7.6 km total is from harzinfo, which counts three trails. The park publishes no vertical; the 244 m is an estimate from the chairlift. Station heights are the Roßtrappe chairlift's (187 to 437 m) from lift-world.info."},
     sources:[
       {label:"bikepark-bodetal.de", url:"https://www.bikepark-bodetal.de/"},
       {label:"harzinfo.de", url:"https://www.harzinfo.de/en/experiences/poi/bodetal-bike-park"},
@@ -5799,13 +5831,14 @@ const PARKS = [
       {label:"bahndampf.de", url:"https://www.bahndampf.de/erlebnisbahnen/deutschland/sessellift-rosstrappe"},
       {label:"wikipedia.org", url:"https://en.wikipedia.org/wiki/Rosstrappe_Chair_Lift"},
       {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Rosstrappe"},
-      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Quedlinburg"}
+      {label:"en.wikipedia.org", url:"https://en.wikipedia.org/wiki/Quedlinburg"},
+      {label:"lift-world.info", url:"https://www.lift-world.info/en/lifts/5875/datas.htm"}
     ] },
 
   { id:119, province:'DE', slug:'bikepark-olpe',
     name:{en:"Bikepark Olpe (Fahlenscheid)"},
     city:{en:"Olpe, North Rhine-Westphalia (Sauerland)"},
-    coords:[51.0540, 7.9510], vertM:91, vertFt:299, vertEst:true, vertKind:'lift', trailsLabel:"—",
+    coords:[51.0540, 7.9510], vertM:91, vertFt:299, vertEst:true, vertKind:'lift', trailRunKm:0.76, trailDropM:95, trailName:{en:"Downhill"}, trailsLabel:"—",
     season:{en:"Lift on weekends, weather permitting (trails open daily with a club trail permit)"},
     lift:{en:"Drag lift (Schlepplift) of the Fahlenscheid ski area"},
     badges:["surf", "lim", "loop"],
@@ -5813,8 +5846,8 @@ const PARKS = [
     url:"https://www.bikeparkoe.com/",
     mapUrl:null,
     trailCount:null, trailKm:null, trailKmEst:false,
-    conf:'m', checked:'2026-12-23',
-    unconfirmed:{en:"The lift type is from MTB-News (2025); the park's pages do not name it, and the easyLOOP badge rests on easyLOOP's park map. Not badged community-run because a commercial ski-area partnership runs the lift."},
+    conf:'m', checked:'2026-12-24',
+    unconfirmed:{en:"The lift type is from MTB-News (2025); the park's pages do not name it, and the easyLOOP badge rests on easyLOOP's park map. Not badged community-run because a commercial ski-area partnership runs the lift. The Steepness fan uses Downhill (0.76 km, 95 m from start to end, Trailforks trail page)."},
     sources:[
       {label:"bikeparkoe.com", url:"https://www.bikeparkoe.com/"},
       {label:"sauerland.com", url:"https://sauerland.com/en/neusta-pois/bikepark-fahlenscheid"},
@@ -5823,7 +5856,8 @@ const PARKS = [
       {label:"lift-world.info", url:"https://lift-world.info/en/lifts/place/olpe_fahlenscheid/index.htm"},
       {label:"bikeparkoe.com", url:"https://bikeparkoe.com/liftistan/"},
       {label:"bike-magazin.de", url:"https://www.bike-magazin.de/en/events/people-and-types/team-player-christian-textor-germany-s-fastest-enduro-pro/"},
-      {label:"schwalbe.com", url:"https://www.schwalbe.com/en/schwalbe-international/"}
+      {label:"schwalbe.com", url:"https://www.schwalbe.com/en/schwalbe-international/"},
+      {label:"trailforks.com (Downhill)", url:"https://www.trailforks.com/trails/downhill-212117/"}
     ] },
 
   // ─── HUNGARY ───────────────────────────────────────────────────────────
