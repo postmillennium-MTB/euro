@@ -1541,6 +1541,8 @@ body[data-theme="alpine"] .prov-count { background: #1F4A14; color: #C9F5D6; }
 .card-flag.is-crest { border-radius: 0; box-shadow: none; }
 /* a faint light outline for a dark crest (Austria's black eagle) on the dark themes */
 .card-flag.has-halo { filter: drop-shadow(0 0 1px rgba(255,255,255,0.6)); }
+.mv-info .card-flag { margin-left: 0; }   /* on the mosaic's card it sits at the left, before the figure */
+.mv-info .card-flag:not(.is-crest) { width: 36px; height: 24px; }   /* France and Italy: 16 px looks lost there */
 .card-link {
   display: inline-flex; align-items: center; gap: 4px;
   font-family: var(--font-d); font-size: 0.78rem; font-weight: 600;
@@ -9090,7 +9092,8 @@ const PARKS = [
              around the country's parks plus 0.25 deg.
    zoomBtn — true puts a shortcut button in the map toolbar. */
 /* ══════════════════════════════════════════════════ COUNTRY FLAGS
-   Small country badge in the bottom-right corner of each park card. One entry
+   Small country badge in the bottom-right corner of each park card, and on the
+   picked park's card under the Mountain tab's mosaic. One entry
    per country in PROVINCES: w and h are the drawing size, svg is its inline
    drawing. Sixteen countries show their official coat of arms (Jon's choice,
    12 December 2026; Romania's added 21 December 2026); France and Italy keep their
@@ -10299,6 +10302,8 @@ var MV = {
   name: function(p) { return p.name[lang] || p.name.en; },
   shortName: function(p) { return shortParkName(p.name[lang] || p.name.en); },
   sub: function(p) { var c = p.city ? (p.city[lang] || p.city.en) : ''; return provName(p.province) + ' · ' + c.split(',')[0]; },
+  /* the country's crest (or flag) on the card under the mosaic */
+  emblem: function(p, style) { return style === 'mosaic' ? renderFlag(p.province) : ''; },
   tx: function() { return T[lang]; },
   rerender: function() { renderMountain(); },
   /* Open the park's card in the list below, clearing a search or filter that hides it. */
@@ -10355,6 +10360,7 @@ var MV = {
      ridgeInset(p)  true for outlying parks: the ridgeline gives them a strip at the left, off its scale
      nf(v)     number formatter        total(m)  a group's summed vertical, as text
      est(p)    true if the vertical is an estimate (hollow dot, fainter tile)
+     emblem(p, style)  HTML for a small flag or crest at the start of the picked park's card, '' for none
      kind(p)   what the figure measures, shown under the chart
      more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p),
                figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text */
@@ -10538,7 +10544,8 @@ function drawMountainViz() {
     return;
   }
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(sel, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(sel)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(MV.sub(sel)) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(sel.id) + '">' + tx.vizOpenCard + '</button>';
@@ -11122,7 +11129,8 @@ function xsShowInfo() {
   if (kind) bits.push(kind);
   if (more && more.info) bits.push(more.info(p));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(p, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(p.id) + '">' + tx.vizOpenCard + '</button>';
