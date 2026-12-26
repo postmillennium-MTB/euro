@@ -181,6 +181,7 @@ Bike Park Palenica (Ustroń), Sierra Nevada and Kanin may have stopped too, but 
 | Morillon family bike park (Grand Massif) | Renamed Morillon Enduro Bike Park (Grand Massif), December 2026 |
 | Bernex Bike Park | Same park, now listed as Bike Park Bernex, December 2026 |
 | Bike Park des Monts Jura – Domaine de la Faucille | Same park, now listed as Bike Park des Monts Jura, December 2026 |
+| Brenta Bike Park (Pinzolo, Italy) | Marked closed for the summers of 2023 and 2025, then redesigned with easier trails as the [Doss Bike Area](https://www.ski.it/en/activities/doss-bike-area); its card keeps the old name until lift-served trails there are confirmed, December 2026 |
 | Marbachegg flow trails | Same park, now listed as Marbachegg Flowtrail, December 2026 |
 | Skimore Kongsberg (summer bike lift) | Removed 13 December 2026: no source says bikes ride the chairlift. Not a closure; see "Set aside" below |
 
