@@ -47,7 +47,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Germany | 26 | 16 | 10 | 0 | four times |
 | Poland | 16 | 11 | 4 | 1 | four times |
 | France | 52 | 30 | 22 | 0 | three times |
-| Austria | 27 | 21 | 6 | 0 | twice |
+| Austria | 27 | 21 | 6 | 0 | three times |
 | Italy | 31 | 20 | 10 | 1 | twice |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
 | Norway | 10 | 7 | 3 | 0 | four times |
@@ -70,6 +70,8 @@ On 23 December 2026 the 33 Swiss cards were researched again and their notes rew
 Later on 23 December 2026 the 36 Swedish, Norwegian and Finnish cards got the same treatment: researched again, notes rewritten in the author's voice, a source on the card for every new fact, and figures corrected where the research showed them wrong. The biggest corrections: Hafjell's upper bike lift (Moseterheisen) is a drag lift fitted with easyLOOP, not a chairlift; Branäs and Kungsberget now show what their bike lift climbs (119 m and 184 m) instead of the whole ski area's range; Hovden's operator says to bring your own bike; Bollekollen is privately owned, so its Community badge was removed; Laajis, Flottsbro and Gustavsbergsbacken gained the Surface Lift badge; and Åre (a downhill World Cup in the mid-1990s and the 1999 Worlds) and Hafjell (World Cups in 2012 and 2013) gained the World Cup and Worlds badges they had earned. Bike makers were named only where the town is confirmed elsewhere: Pole in Jyväskylä (for Laajis), Thule's founding site, factory and test centre in Hillerstorp (for Isaberg), Allebike in Alingsås (for Ale), Sweet Protection's Trysil roots and Öhlins and POC in greater Stockholm (for Flottsbro). buyeuropeanbikes.com's town tags were wrong again for some Nordic brands (it lists DBS in Asker, but DBS is in Sandnes, and Allebike in Målilla), so it was used as a lead only. Riders are called local only where a source says so (Robin Wallner at Åre, Ari Kurvinen at Ounasvaara); Mille Johnset's link to Hafjell and Drammen comes from her own interview, and Brage Vestavik is named at Trysil for the B-Rage line he designed, not as a local (he is from Mysen).
 
 On 25 December 2026 the 26 German cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: Bodetal's trails add up to 10.7 km, not 7.6; Oberammergau has seven trails, not six; Osternohe was not 'built in 2014' (riders were discussing it in 2008); Treuchtlingen's easyLOOP lift is a re-used 1978 T-bar put up there in 2023/24, not a new one. Makers are named only where the town is confirmed: YT is in Hausen, next to Forchheim. Two parks both have a claim to be Germany's first, Geisskopf (1998/99, per the Mountain Bike Hall of Fame) and Todtnau (which dates itself to 1996); both cards say whose claim it is.
+
+On 25 December 2026 the 27 Austrian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: easyLOOP was missing at Petzen (the Quellenlift) and at the WEXL Trails in St. Corona, where the system was developed; both now carry the easyLOOP and Surface Lift badges. WEXL's lifts are named and its 17 trails counted from its 2025 map; Bike Park Zugspitze has about 6 km of trail, not 1.3; Peter Sagan is no longer called a local star at Lienz (Sagan is Slovakian); Crankworx Innsbruck is described as over (it ran from 2017 to 2024). Brandnertal, Kitzbühel-Kirchberg, Saalbach, Turracher Höhe, Petzen and WEXL gained the New badge for major trails or lifts opened in 2025 or 2026. Schneeberg's 370 m is now a published figure instead of an estimate.
 
 ## Data source and confidence
 
@@ -100,9 +102,9 @@ Parks publish very different things as "vertical", so every figure carries a `ve
 
 | `vertKind` | Shown as | Meaning | Parks |
 |---|---|---|---|
-| `lift` | Lift rise | How far the bike lift climbs, bottom station to top | 99 |
+| `lift` | Lift rise | How far the bike lift climbs, bottom station to top | 98 |
 | `trail` | One trail | Top to bottom of one trail, usually the park's longest | 72 |
-| `pub` | As published | The figure the park or a source gives, without saying how it was measured | 57 |
+| `pub` | As published | The figure the park or a source gives, without saying how it was measured | 58 |
 | `area` | Whole area | Highest lift-served point to the lowest trail end, across the area | 20 |
 | `tf` | Trailforks | Trailforks' figure for the park's trail area | 18 |
 
@@ -125,12 +127,12 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 | Badge | Meaning | Parks |
 |---|---|---|
 | 🚫 Closed | Not operating, temporarily or for good | 3 |
-| ⚡ New | Opened or added a major new section in 2025 or 2026 | 18 |
+| ⚡ New | Opened or added a major new section in 2025 or 2026 | 24 |
 | 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 16 |
 | 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 9 |
 | 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 5 |
-| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 38 |
-| easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 36 |
+| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 40 |
+| easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 38 |
 | ⏱ Limited Uplift | Specific days, times or ride counts only | 28 |
 | 🎟 Gravity Card / Magic Pass / Portes du Soleil | See "Lift passes" | |
 
