@@ -44,11 +44,11 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Country | Parks | ✓ Verified | ◐ Partly verified | ○ Draft | Research passes |
 |---|---|---|---|---|---|
 | Switzerland | 33 | 18 | 14 | 1 | three times |
-| Germany | 26 | 16 | 10 | 0 | three times |
+| Germany | 26 | 16 | 10 | 0 | four times |
 | Poland | 16 | 11 | 4 | 1 | four times |
 | France | 52 | 30 | 22 | 0 | four times |
-| Austria | 27 | 21 | 6 | 0 | twice |
-| Italy | 31 | 20 | 10 | 1 | twice |
+| Austria | 27 | 21 | 6 | 0 | three times |
+| Italy | 31 | 20 | 9 | 2 | three times |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
 | Norway | 10 | 7 | 3 | 0 | four times |
 | Andorra | 1 | 1 | 0 | 0 | three times |
@@ -61,13 +61,19 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Bulgaria | 4 | 0 | 4 | 0 | three times |
 | Hungary | 2 | 0 | 2 | 0 | three times |
 | Romania | 8 | 1 | 4 | 3 | once |
-| **Total** | **278** | **154** | **116** | **8** | |
+| **Total** | **278** | **154** | **115** | **9** | |
 
 Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones. Romania was added on 21 December 2026 after one research pass across the whole country (about 25 resorts and leads checked), so a smaller park may still be missing.
 
 On 23 December 2026 the 33 Swiss cards were researched again and their notes rewritten in the author's voice: what makes each park different (its lifts and their history, the races it has hosted, riders and bike makers with a sourced link to it, how you get there). Every new fact has a source on the card, and figures the research showed to be wrong were corrected (for example Chur's lower lift is an aerial tramway, Zermatt's trail total had two trails' figures swapped, and the Gornergrat railway no longer carries bikes). Bike makers were only named where the maker's own site or a reliable source confirms the town: buyeuropeanbikes.com's town tags were wrong for several Swiss brands (it lists DT Swiss in Zurich and Swiss Side in Sierre; DT Swiss is in Biel and Swiss Side in Thalwil), so it was used as a lead only.
 
 Later on 23 December 2026 the 36 Swedish, Norwegian and Finnish cards got the same treatment: researched again, notes rewritten in the author's voice, a source on the card for every new fact, and figures corrected where the research showed them wrong. The biggest corrections: Hafjell's upper bike lift (Moseterheisen) is a drag lift fitted with easyLOOP, not a chairlift; Branäs and Kungsberget now show what their bike lift climbs (119 m and 184 m) instead of the whole ski area's range; Hovden's operator says to bring your own bike; Bollekollen is privately owned, so its Community badge was removed; Laajis, Flottsbro and Gustavsbergsbacken gained the Surface Lift badge; and Åre (a downhill World Cup in the mid-1990s and the 1999 Worlds) and Hafjell (World Cups in 2012 and 2013) gained the World Cup and Worlds badges they had earned. Bike makers were named only where the town is confirmed elsewhere: Pole in Jyväskylä (for Laajis), Thule's founding site, factory and test centre in Hillerstorp (for Isaberg), Allebike in Alingsås (for Ale), Sweet Protection's Trysil roots and Öhlins and POC in greater Stockholm (for Flottsbro). buyeuropeanbikes.com's town tags were wrong again for some Nordic brands (it lists DBS in Asker, but DBS is in Sandnes, and Allebike in Målilla), so it was used as a lead only. Riders are called local only where a source says so (Robin Wallner at Åre, Ari Kurvinen at Ounasvaara); Mille Johnset's link to Hafjell and Drammen comes from her own interview, and Brage Vestavik is named at Trysil for the B-Rage line he designed, not as a local (he is from Mysen).
+
+On 25 December 2026 the 26 German cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: Bodetal's trails add up to 10.7 km, not 7.6; Oberammergau has seven trails, not six; Osternohe was not 'built in 2014' (riders were discussing it in 2008); Treuchtlingen's easyLOOP lift is a re-used 1978 T-bar put up there in 2023/24, not a new one. Makers are named only where the town is confirmed: YT is in Hausen, next to Forchheim. Two parks both have a claim to be Germany's first, Geisskopf (1998/99, per the Mountain Bike Hall of Fame) and Todtnau (which dates itself to 1996); both cards say whose claim it is.
+
+On 25 December 2026 the 27 Austrian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: easyLOOP was missing at Petzen (the Quellenlift) and at the WEXL Trails in St. Corona, where the system was developed; both now carry the easyLOOP and Surface Lift badges. WEXL's lifts are named and its 17 trails counted from its 2025 map; Bike Park Zugspitze has about 6 km of trail, not 1.3; Peter Sagan is no longer called a local star at Lienz (Sagan is Slovakian); Crankworx Innsbruck is described as over (it ran from 2017 to 2024). Brandnertal, Kitzbühel-Kirchberg, Saalbach, Turracher Höhe, Petzen and WEXL gained the New badge for major trails or lifts opened in 2025 or 2026. Schneeberg's 370 m is now a published figure instead of an estimate.
+
+On 25 December 2026 the 31 Italian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest correction: Brenta Bike Park is now called the Doss Bike Area. Its lift company dropped the hardest tracks (the old park was marked closed for the summers of 2023 and 2025) and publishes no trail list for the new area, so the card shows no trail count or km and went from partly verified to draft. It is not badged Closed, because the operator says the area has reopened. Others: Val Gardena has six trails, not five; Madesimo's six trails and 10.3 km were found on its map; the Black Snake in Val di Sole made its debut at the 2008 World Championships, not a World Cup; and San Domenico's new gondola opened in December 2024.
 
 On 25 December 2026 the 52 French cards got the same treatment (in English), and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: the Bourg-Saint-Maurice – Arc 1600 funicular is confirmed as carrying bikes; the Megavalanche is 21 km, not about 30; Courchevel has five downhill trails on its 2026 map, not two; and Valberg has seven trails, not six. La Bresse (2009, 2011 and 2018), Méribel (2014), Val d'Isère (2012) and Vars (2001) gained the World Cup badge for downhill rounds they hosted, and Métabief the Worlds badge for 1993. No source shows the funiculars at Tignes, Val d'Isère or Les 2 Alpes carrying bikes, so none is listed as a bike lift.
 
@@ -100,9 +106,9 @@ Parks publish very different things as "vertical", so every figure carries a `ve
 
 | `vertKind` | Shown as | Meaning | Parks |
 |---|---|---|---|
-| `lift` | Lift rise | How far the bike lift climbs, bottom station to top | 99 |
+| `lift` | Lift rise | How far the bike lift climbs, bottom station to top | 98 |
 | `trail` | One trail | Top to bottom of one trail, usually the park's longest | 72 |
-| `pub` | As published | The figure the park or a source gives, without saying how it was measured | 57 |
+| `pub` | As published | The figure the park or a source gives, without saying how it was measured | 58 |
 | `area` | Whole area | Highest lift-served point to the lowest trail end, across the area | 20 |
 | `tf` | Trailforks | Trailforks' figure for the park's trail area | 18 |
 
@@ -125,12 +131,12 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 | Badge | Meaning | Parks |
 |---|---|---|
 | 🚫 Closed | Not operating, temporarily or for good | 3 |
-| ⚡ New | Opened or added a major new section in 2025 or 2026 | 18 |
+| ⚡ New | Opened or added a major new section in 2025 or 2026 | 24 |
 | 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 20 |
 | 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 10 |
 | 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 5 |
-| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 38 |
-| easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 36 |
+| ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 40 |
+| easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 38 |
 | ⏱ Limited Uplift | Specific days, times or ride counts only | 28 |
 | 🎟 Gravity Card / Magic Pass / Portes du Soleil | See "Lift passes" | |
 
@@ -142,6 +148,50 @@ The list and its order live in `BADGE_ORDER`; labels and descriptions in `T.en.b
 
 - **Keep it current.** Rebuild it with `node tools/park-list.js` after every change to park data, and commit it in the same change. `node tools/park-list.js --check` says whether it is out of date.
 - **Closed parks stay in.** A park that stops running is never deleted. It keeps its card with the Closed badge, and its note says what closed it, when, and which source said so (dated where the source is), as with Špindlerův Mlýn, Polevsko and Wurbauerkogel. In the list it shows as Closed with that note. If it reopens, the badge comes off and the note says when. A park that is removed from the guide for another reason (no longer lift-served, never confirmed) moves to "Set aside" below with the reason, so it is still on record.
+
+## Closed parks
+
+<!-- CLOSED-PARKS:BEGIN -->
+**Closed parks stay on record** (Jon's rule, December 2026). A park that closes keeps its card,
+marked Closed, and gets a row here with the date, what closed and a source. Rows are never deleted:
+a park that reopens or changes its name moves to the last table. `tools/check-closed-parks.py`
+runs on GitHub after every change and fails if a park goes missing from these tables or from the
+guide. The check reports the problem; it can't stop a change made directly on `main`, so fix a red
+result when it appears.
+
+#### Closed or paused, still on the guide
+
+| Park | Location | Status | Since | What closed | Coming back? | Source |
+|---|---|---|---|---|---|---|
+| Bikepark Wurbauerkogel | Windischgarsten, Austria | Closed | By summer 2026; exact date not found | The lift, while a new four-seat chairlift is built; trails unmaintained | New lift listed to start 1 May 2027 | [Lift listing](https://www.360alpenland.com/oesterreich-poi/detail/430038502/4er-sesselbahn-wurbauerkogel.html), [Wurbauerkogel](https://www.wurbauerkogel.at/) |
+| Špindl Bike Park (Svatý Petr) | Špindlerův Mlýn, Czechia | Closed | 2022; exact date not found | The bike park, during works to link the two ski areas; lifts still carry bikes | No date found | [Kudy z nudy](https://www.kudyznudy.cz/aktivity/trek-bike-park-ve-svatem-petru), [town site](https://www.mestospindleruvmlyn.cz/en/spindl-bike-park) |
+| Bikepark Polevsko | Polevsko, Czechia | Closed | Before 2026; exact date not found | The bike park, still out of operation in May 2026 | No date found | [singltreky.cz, 6 May 2026](https://singltreky.cz/aktualne-z-trailovych-lokalit-6-5-2026/) |
+
+#### Closed, no card on the guide
+
+| Park | Location | Since | What closed | Source |
+|---|---|---|---|---|
+| Adventure Bikepark Bad Wildbad | Bad Wildbad, Germany | 31 December 2025 | The whole bike park, for good | [eMTB-News, 5 December 2025](https://www.emtb-news.de/news/?p=81815), [town site](https://www.bad-wildbad.de/en/bikepark) |
+| Bikepark Burladingen | Burladingen, Germany | 2026; exact date not found | The bike park, until further notice; whether it had a lift was never confirmed | From "Set aside" below; source not recorded |
+| La Pinilla | Riaza, Spain | March 2026 | The whole resort, bike park included; its operator is insolvent | [Nevasport, 11 September 2026](https://www.nevasport.com/noticias/art/71290/la-pinilla-no-podra-abrir-la-proxima-temporada-de-esqui-2026-2027/) |
+| Formigal | Sallent de Gállego, Spain | Summer 2026 | The bike sector, for that summer | From "Set aside" below; source not recorded |
+| Golte bike park | Mozirje, Slovenia | By June 2025; exact date not found | The bike park, reported closed by Trailforks users; the resort's site doesn't say | [Trailforks](https://trailforks.com/region/golte) |
+| Narvikfjellet | Narvik, Norway | 25 April 2026 | The gondola, while a new one is built; due back January 2027 | [Narvikfjellet](https://www.narvikfjellet.no/en/openinghours) |
+
+Bike Park Palenica (Ustroń), Sierra Nevada and Kanin may have stopped too, but no source settles it. They are under "Set aside" below.
+
+#### Reopened, renamed or removed
+
+| Park | What happened |
+|---|---|
+| Morillon family bike park (Grand Massif) | Renamed Morillon Enduro Bike Park (Grand Massif), December 2026 |
+| Bernex Bike Park | Same park, now listed as Bike Park Bernex, December 2026 |
+| Bike Park des Monts Jura – Domaine de la Faucille | Same park, now listed as Bike Park des Monts Jura, December 2026 |
+| Brenta Bike Park (Pinzolo, Italy) | Marked closed for the summers of 2023 and 2025, then redesigned with easier trails as the [Doss Bike Area](https://www.ski.it/en/activities/doss-bike-area); its card keeps the old name until lift-served trails there are confirmed, December 2026 |
+| Marbachegg flow trails | Same park, now listed as Marbachegg Flowtrail, December 2026 |
+| Skimore Kongsberg (summer bike lift) | Removed 13 December 2026: no source says bikes ride the chairlift. Not a closure; see "Set aside" below |
+
+<!-- CLOSED-PARKS:END -->
 
 ## What this tool does not do
 

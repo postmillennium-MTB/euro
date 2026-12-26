@@ -34,6 +34,11 @@ page needs at runtime.
   closed. Give it the `closed` badge and say in its note what closed it, when, and the source.
   After any change to park data, run `node tools/park-list.js` and commit `park-list.csv` with
   it, so the list in the repo matches the guide (README, "Park list").
+- **Every closed park is on record in the README, and stays there** (Jon, December 2026). When a park
+  closes, pauses, reopens or is renamed, update the tables under "Closed parks" in README.md in the same
+  change, with the date, what closed and a source. Never delete a row or a closed park's card. Then run
+  `python3 -I tools/check-closed-parks.py`; GitHub runs it too and fails if a park has gone missing.
+  The script is the same file in all four guides, so change it in all four.
 - **Set aside / Not yet checked:** the README keeps the parks that were considered and
   left out, with the reason. Check there before adding a park.
 - **Languages:** English only for now, but built for more. Reader-facing text lives in
