@@ -48,7 +48,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Poland | 16 | 11 | 4 | 1 | four times |
 | France | 52 | 30 | 22 | 0 | three times |
 | Austria | 27 | 21 | 6 | 0 | three times |
-| Italy | 31 | 20 | 10 | 1 | twice |
+| Italy | 31 | 20 | 9 | 2 | three times |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
 | Norway | 10 | 7 | 3 | 0 | four times |
 | Andorra | 1 | 1 | 0 | 0 | three times |
@@ -61,7 +61,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Bulgaria | 4 | 0 | 4 | 0 | three times |
 | Hungary | 2 | 0 | 2 | 0 | three times |
 | Romania | 8 | 1 | 4 | 3 | once |
-| **Total** | **278** | **154** | **116** | **8** | |
+| **Total** | **278** | **154** | **115** | **9** | |
 
 Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones. Romania was added on 21 December 2026 after one research pass across the whole country (about 25 resorts and leads checked), so a smaller park may still be missing.
 
@@ -72,6 +72,8 @@ Later on 23 December 2026 the 36 Swedish, Norwegian and Finnish cards got the sa
 On 25 December 2026 the 26 German cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: Bodetal's trails add up to 10.7 km, not 7.6; Oberammergau has seven trails, not six; Osternohe was not 'built in 2014' (riders were discussing it in 2008); Treuchtlingen's easyLOOP lift is a re-used 1978 T-bar put up there in 2023/24, not a new one. Makers are named only where the town is confirmed: YT is in Hausen, next to Forchheim. Two parks both have a claim to be Germany's first, Geisskopf (1998/99, per the Mountain Bike Hall of Fame) and Todtnau (which dates itself to 1996); both cards say whose claim it is.
 
 On 25 December 2026 the 27 Austrian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: easyLOOP was missing at Petzen (the Quellenlift) and at the WEXL Trails in St. Corona, where the system was developed; both now carry the easyLOOP and Surface Lift badges. WEXL's lifts are named and its 17 trails counted from its 2025 map; Bike Park Zugspitze has about 6 km of trail, not 1.3; Peter Sagan is no longer called a local star at Lienz (Sagan is Slovakian); Crankworx Innsbruck is described as over (it ran from 2017 to 2024). Brandnertal, Kitzbühel-Kirchberg, Saalbach, Turracher Höhe, Petzen and WEXL gained the New badge for major trails or lifts opened in 2025 or 2026. Schneeberg's 370 m is now a published figure instead of an estimate.
+
+On 25 December 2026 the 31 Italian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest correction: Brenta Bike Park is now called the Doss Bike Area. Its lift company dropped the hardest tracks (the old park was marked closed for the summers of 2023 and 2025) and publishes no trail list for the new area, so the card shows no trail count or km and went from partly verified to draft. It is not badged Closed, because the operator says the area has reopened. Others: Val Gardena has six trails, not five; Madesimo's six trails and 10.3 km were found on its map; the Black Snake in Val di Sole made its debut at the 2008 World Championships, not a World Cup; and San Domenico's new gondola opened in December 2024.
 
 ## Data source and confidence
 
@@ -183,6 +185,7 @@ Bike Park Palenica (Ustroń), Sierra Nevada and Kanin may have stopped too, but 
 | Morillon family bike park (Grand Massif) | Renamed Morillon Enduro Bike Park (Grand Massif), December 2026 |
 | Bernex Bike Park | Same park, now listed as Bike Park Bernex, December 2026 |
 | Bike Park des Monts Jura – Domaine de la Faucille | Same park, now listed as Bike Park des Monts Jura, December 2026 |
+| Brenta Bike Park (Pinzolo, Italy) | Marked closed for the summers of 2023 and 2025, then redesigned with easier trails as the [Doss Bike Area](https://www.ski.it/en/activities/doss-bike-area); its card keeps the old name until lift-served trails there are confirmed, December 2026 |
 | Marbachegg flow trails | Same park, now listed as Marbachegg Flowtrail, December 2026 |
 | Skimore Kongsberg (summer bike lift) | Removed 13 December 2026: no source says bikes ride the chairlift. Not a closure; see "Set aside" below |
 
