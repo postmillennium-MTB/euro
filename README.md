@@ -46,7 +46,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Switzerland | 33 | 18 | 14 | 1 | three times |
 | Germany | 26 | 16 | 10 | 0 | three times |
 | Poland | 16 | 11 | 4 | 1 | four times |
-| France | 52 | 30 | 22 | 0 | three times |
+| France | 52 | 30 | 22 | 0 | four times |
 | Austria | 27 | 21 | 6 | 0 | twice |
 | Italy | 31 | 20 | 10 | 1 | twice |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
@@ -68,6 +68,8 @@ Switzerland, Germany, Poland and France were researched first and checked twice 
 On 23 December 2026 the 33 Swiss cards were researched again and their notes rewritten in the author's voice: what makes each park different (its lifts and their history, the races it has hosted, riders and bike makers with a sourced link to it, how you get there). Every new fact has a source on the card, and figures the research showed to be wrong were corrected (for example Chur's lower lift is an aerial tramway, Zermatt's trail total had two trails' figures swapped, and the Gornergrat railway no longer carries bikes). Bike makers were only named where the maker's own site or a reliable source confirms the town: buyeuropeanbikes.com's town tags were wrong for several Swiss brands (it lists DT Swiss in Zurich and Swiss Side in Sierre; DT Swiss is in Biel and Swiss Side in Thalwil), so it was used as a lead only.
 
 Later on 23 December 2026 the 36 Swedish, Norwegian and Finnish cards got the same treatment: researched again, notes rewritten in the author's voice, a source on the card for every new fact, and figures corrected where the research showed them wrong. The biggest corrections: Hafjell's upper bike lift (Moseterheisen) is a drag lift fitted with easyLOOP, not a chairlift; Branäs and Kungsberget now show what their bike lift climbs (119 m and 184 m) instead of the whole ski area's range; Hovden's operator says to bring your own bike; Bollekollen is privately owned, so its Community badge was removed; Laajis, Flottsbro and Gustavsbergsbacken gained the Surface Lift badge; and Åre (a downhill World Cup in the mid-1990s and the 1999 Worlds) and Hafjell (World Cups in 2012 and 2013) gained the World Cup and Worlds badges they had earned. Bike makers were named only where the town is confirmed elsewhere: Pole in Jyväskylä (for Laajis), Thule's founding site, factory and test centre in Hillerstorp (for Isaberg), Allebike in Alingsås (for Ale), Sweet Protection's Trysil roots and Öhlins and POC in greater Stockholm (for Flottsbro). buyeuropeanbikes.com's town tags were wrong again for some Nordic brands (it lists DBS in Asker, but DBS is in Sandnes, and Allebike in Målilla), so it was used as a lead only. Riders are called local only where a source says so (Robin Wallner at Åre, Ari Kurvinen at Ounasvaara); Mille Johnset's link to Hafjell and Drammen comes from her own interview, and Brage Vestavik is named at Trysil for the B-Rage line he designed, not as a local (he is from Mysen).
+
+On 25 December 2026 the 52 French cards got the same treatment (in English), and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: the Bourg-Saint-Maurice – Arc 1600 funicular is confirmed as carrying bikes; the Megavalanche is 21 km, not about 30; Courchevel has five downhill trails on its 2026 map, not two; and Valberg has seven trails, not six. La Bresse (2009, 2011 and 2018), Méribel (2014), Val d'Isère (2012) and Vars (2001) gained the World Cup badge for downhill rounds they hosted, and Métabief the Worlds badge for 1993. No source shows the funiculars at Tignes, Val d'Isère or Les 2 Alpes carrying bikes, so none is listed as a bike lift.
 
 ## Data source and confidence
 
@@ -124,8 +126,8 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 |---|---|---|
 | 🚫 Closed | Not operating, temporarily or for good | 3 |
 | ⚡ New | Opened or added a major new section in 2025 or 2026 | 18 |
-| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 16 |
-| 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 9 |
+| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 20 |
+| 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 10 |
 | 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 5 |
 | ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 38 |
 | easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 36 |
