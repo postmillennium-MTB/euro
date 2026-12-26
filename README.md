@@ -156,8 +156,8 @@ result when it appears.
 | Park | Location | Status | Since | What closed | Coming back? | Source |
 |---|---|---|---|---|---|---|
 | Bikepark Wurbauerkogel | Windischgarsten, Austria | Closed | By summer 2026; exact date not found | The lift, while a new four-seat chairlift is built; trails unmaintained | New lift listed to start 1 May 2027 | [Lift listing](https://www.360alpenland.com/oesterreich-poi/detail/430038502/4er-sesselbahn-wurbauerkogel.html), [Wurbauerkogel](https://www.wurbauerkogel.at/) |
-| Špindl Bike Park (Svatý Petr) | Špindlerův Mlýn, Czechia | Closed | 2022; exact date not found | The bike park, during works to link the two ski areas; lifts still carry bikes | No date found | [Visit Czechia](https://visitczechia.com/en-us/things-to-do/places/summer-sports/cycling/s-spindleruv-mlyn-cycling) |
-| Bikepark Polevsko | Polevsko, Czechia | Closed | Summer 2026, and not the first closed season | The bike park; the ski area had no plan to run it in summer 2026 | No date found | [Ski area](https://www.polevsko.ski/), [singltreky.cz, 6 May 2026](https://singltreky.cz/aktualne-z-trailovych-lokalit-6-5-2026/) |
+| Špindl Bike Park (Svatý Petr) | Špindlerův Mlýn, Czechia | Closed | 2022; exact date not found | The bike park, during works to link the two ski areas; lifts still carry bikes | No date found | [Kudy z nudy](https://www.kudyznudy.cz/aktivity/trek-bike-park-ve-svatem-petru), [town site](https://www.mestospindleruvmlyn.cz/en/spindl-bike-park) |
+| Bikepark Polevsko | Polevsko, Czechia | Closed | Before 2026; exact date not found | The bike park, still out of operation in May 2026 | No date found | [singltreky.cz, 6 May 2026](https://singltreky.cz/aktualne-z-trailovych-lokalit-6-5-2026/) |
 
 #### Closed, no card on the guide
 
