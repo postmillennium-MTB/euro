@@ -48,7 +48,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Poland | 16 | 11 | 4 | 1 | four times |
 | France | 52 | 30 | 22 | 0 | three times |
 | Austria | 27 | 21 | 6 | 0 | twice |
-| Italy | 31 | 20 | 10 | 1 | twice |
+| Italy | 31 | 20 | 9 | 2 | three times |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
 | Norway | 10 | 7 | 3 | 0 | four times |
 | Andorra | 1 | 1 | 0 | 0 | three times |
@@ -61,13 +61,15 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Bulgaria | 4 | 0 | 4 | 0 | three times |
 | Hungary | 2 | 0 | 2 | 0 | three times |
 | Romania | 8 | 1 | 4 | 3 | once |
-| **Total** | **278** | **154** | **116** | **8** | |
+| **Total** | **278** | **154** | **115** | **9** | |
 
 Switzerland, Germany, Poland and France were researched first and checked twice before the 13 December review. The other thirteen countries had one research pass before it, so their lists are more likely to miss a smaller park (see "Not yet checked" below). The 13 December review re-checked the parks already listed; it did not search for new ones. Romania was added on 21 December 2026 after one research pass across the whole country (about 25 resorts and leads checked), so a smaller park may still be missing.
 
 On 23 December 2026 the 33 Swiss cards were researched again and their notes rewritten in the author's voice: what makes each park different (its lifts and their history, the races it has hosted, riders and bike makers with a sourced link to it, how you get there). Every new fact has a source on the card, and figures the research showed to be wrong were corrected (for example Chur's lower lift is an aerial tramway, Zermatt's trail total had two trails' figures swapped, and the Gornergrat railway no longer carries bikes). Bike makers were only named where the maker's own site or a reliable source confirms the town: buyeuropeanbikes.com's town tags were wrong for several Swiss brands (it lists DT Swiss in Zurich and Swiss Side in Sierre; DT Swiss is in Biel and Swiss Side in Thalwil), so it was used as a lead only.
 
 Later on 23 December 2026 the 36 Swedish, Norwegian and Finnish cards got the same treatment: researched again, notes rewritten in the author's voice, a source on the card for every new fact, and figures corrected where the research showed them wrong. The biggest corrections: Hafjell's upper bike lift (Moseterheisen) is a drag lift fitted with easyLOOP, not a chairlift; Branäs and Kungsberget now show what their bike lift climbs (119 m and 184 m) instead of the whole ski area's range; Hovden's operator says to bring your own bike; Bollekollen is privately owned, so its Community badge was removed; Laajis, Flottsbro and Gustavsbergsbacken gained the Surface Lift badge; and Åre (a downhill World Cup in the mid-1990s and the 1999 Worlds) and Hafjell (World Cups in 2012 and 2013) gained the World Cup and Worlds badges they had earned. Bike makers were named only where the town is confirmed elsewhere: Pole in Jyväskylä (for Laajis), Thule's founding site, factory and test centre in Hillerstorp (for Isaberg), Allebike in Alingsås (for Ale), Sweet Protection's Trysil roots and Öhlins and POC in greater Stockholm (for Flottsbro). buyeuropeanbikes.com's town tags were wrong again for some Nordic brands (it lists DBS in Asker, but DBS is in Sandnes, and Allebike in Målilla), so it was used as a lead only. Riders are called local only where a source says so (Robin Wallner at Åre, Ari Kurvinen at Ounasvaara); Mille Johnset's link to Hafjell and Drammen comes from her own interview, and Brage Vestavik is named at Trysil for the B-Rage line he designed, not as a local (he is from Mysen).
+
+On 25 December 2026 the 31 Italian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest correction: Brenta Bike Park is now called the Doss Bike Area. Its lift company dropped the hardest tracks (the old park was marked closed for the summers of 2023 and 2025) and publishes no trail list for the new area, so the card shows no trail count or km and went from partly verified to draft. It is not badged Closed, because the operator says the area has reopened. Others: Val Gardena has six trails, not five; Madesimo's six trails and 10.3 km were found on its map; the Black Snake in Val di Sole made its debut at the 2008 World Championships, not a World Cup; and San Domenico's new gondola opened in December 2024.
 
 ## Data source and confidence
 
