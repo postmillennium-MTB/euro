@@ -46,7 +46,7 @@ Open `index.html` in any modern browser. No server, build step or install. For G
 | Switzerland | 33 | 18 | 14 | 1 | three times |
 | Germany | 26 | 16 | 10 | 0 | four times |
 | Poland | 16 | 11 | 4 | 1 | four times |
-| France | 52 | 30 | 22 | 0 | three times |
+| France | 52 | 30 | 22 | 0 | four times |
 | Austria | 27 | 21 | 6 | 0 | three times |
 | Italy | 31 | 20 | 9 | 2 | three times |
 | Slovenia | 6 | 3 | 3 | 0 | three times |
@@ -74,6 +74,8 @@ On 25 December 2026 the 26 German cards got the same treatment, and the riskiest
 On 25 December 2026 the 27 Austrian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: easyLOOP was missing at Petzen (the Quellenlift) and at the WEXL Trails in St. Corona, where the system was developed; both now carry the easyLOOP and Surface Lift badges. WEXL's lifts are named and its 17 trails counted from its 2025 map; Bike Park Zugspitze has about 6 km of trail, not 1.3; Peter Sagan is no longer called a local star at Lienz (Sagan is Slovakian); Crankworx Innsbruck is described as over (it ran from 2017 to 2024). Brandnertal, Kitzbühel-Kirchberg, Saalbach, Turracher Höhe, Petzen and WEXL gained the New badge for major trails or lifts opened in 2025 or 2026. Schneeberg's 370 m is now a published figure instead of an estimate.
 
 On 25 December 2026 the 31 Italian cards got the same treatment, and the riskiest claims on each were then checked a second time against their sources. The biggest correction: Brenta Bike Park is now called the Doss Bike Area. Its lift company dropped the hardest tracks (the old park was marked closed for the summers of 2023 and 2025) and publishes no trail list for the new area, so the card shows no trail count or km and went from partly verified to draft. It is not badged Closed, because the operator says the area has reopened. Others: Val Gardena has six trails, not five; Madesimo's six trails and 10.3 km were found on its map; the Black Snake in Val di Sole made its debut at the 2008 World Championships, not a World Cup; and San Domenico's new gondola opened in December 2024.
+
+On 25 December 2026 the 52 French cards got the same treatment (in English), and the riskiest claims on each were then checked a second time against their sources. The biggest corrections: the Bourg-Saint-Maurice – Arc 1600 funicular is confirmed as carrying bikes; the Megavalanche is 21 km, not about 30; Courchevel has five downhill trails on its 2026 map, not two; and Valberg has seven trails, not six. La Bresse (2009, 2011 and 2018), Méribel (2014), Val d'Isère (2012) and Vars (2001) gained the World Cup badge for downhill rounds they hosted, and Métabief the Worlds badge for 1993. No source shows the funiculars at Tignes, Val d'Isère or Les 2 Alpes carrying bikes, so none is listed as a bike lift.
 
 ## Data source and confidence
 
@@ -130,8 +132,8 @@ French parks were checked on 15 December 2026. None is on the Gravity Card list.
 |---|---|---|
 | 🚫 Closed | Not operating, temporarily or for good | 3 |
 | ⚡ New | Opened or added a major new section in 2025 or 2026 | 24 |
-| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 16 |
-| 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 9 |
+| 🏆 UCI World Cup | Has hosted UCI Downhill World Cup rounds | 20 |
+| 🌍 UCI Worlds | Has hosted the UCI Mountain Bike World Championships | 10 |
 | 🤝 Community/Non-Profit | Community-owned, publicly operated, or club-run | 5 |
 | ⚠️ Surface Lift | Drag or surface lift, not a chairlift or gondola | 40 |
 | easyLOOP | Drag lift fitted with the easyLOOP system, which tows the bike by its stem | 38 |
