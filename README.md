@@ -81,6 +81,8 @@ On 25 December 2026 the 52 French cards got the same treatment (in English), and
 
 Every park was checked on 12 December 2026, and all but three re-checked on 13 December 2026, against its own website where it could be loaded, then against race reports (UCI, Cyclingnews, MTB-News, BIKE), regional tourism sites and Trailforks where the park doesn't publish a figure. Each card names its sources and lists what couldn't be confirmed.
 
+A source whose address stops working is replaced with a live one where one supports the same figures. Where none does, it stays on the card marked "link no longer works", and the card says what could not be re-checked. The source and trail-map addresses found dead in December 2026 were handled this way.
+
 On 23 December 2026 all 140 partly verified cards were re-checked. A card moved to verified (24 cards) where the park's or resort's own pages now show lift access and support its figures. Sentences added to cards that day are mostly average gradients worked out from published drop and length. 127 of the 140 were re-dated; 13 keep their older date because their own website did not load (Klínovec, Valloire Galibier, Val Cenis, Rennsteig Steinach, Bardonecchia, Pontedilegno-Tonale, San Domenico, Cerler, Panticosa, Tracouet, Bieltrail, Valbirse and The Lecht 2090).
 
 | Tier | Shown as | Meaning |

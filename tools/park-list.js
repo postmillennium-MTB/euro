@@ -59,7 +59,7 @@ const COLS = [
   ['Note', p => en(p.note)],
   ['Unconfirmed', p => en(p.unconfirmed)],
   ['Website', p => p.url],
-  ['Sources', p => (p.sources || []).map(s => s.url).join(' | ')],
+  ['Sources', p => (p.sources || []).map(s => s.url + (s.gone ? ' (link no longer works)' : '')).join(' | ')],
 ];
 
 const cell = v => {
